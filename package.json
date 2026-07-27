@@ -34,7 +34,9 @@
     "license": "node scripts/license.ts",
     "vendor2json": "node scripts/vendor2json.ts",
     "test": "tsx --test src/**/*.test.ts",
-    "dialogue:export": "cross-env NODE_ENV=prod TOONFLOW_SKIP_FIX_DB=1 tsx scripts/exportStructuredDialogues.ts"
+    "dialogue:export": "cross-env NODE_ENV=prod TOONFLOW_SKIP_FIX_DB=1 tsx scripts/exportStructuredDialogues.ts",
+    "media:timeline": "cross-env NODE_ENV=prod TOONFLOW_SKIP_FIX_DB=1 tsx scripts/buildMediaTimeline.ts",
+    "media:recover-webav": "cross-env NODE_ENV=prod TOONFLOW_SKIP_FIX_DB=1 tsx scripts/recoverWebavTimeline.ts"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.35",

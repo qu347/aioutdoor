@@ -106,3 +106,10 @@ test("adapter classifies unresolved group speaker and reports coverage", async (
     result.warnings.some((warning) => warning.code === "SPEAKER_UNRESOLVED"),
   );
 });
+
+test("structured dialogue pipeline uses ToonFlow data without WhisperX or ASR", async () => {
+  const result = await new StructuredScriptAdapter(repository).extract(10, 20);
+  assert.equal(result.provider, "toonflow-structured-script");
+  assert.equal(result.timingMode, "none");
+  assert.ok(result.dialogues.length > 0);
+});
