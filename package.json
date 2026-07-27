@@ -37,7 +37,8 @@
     "dialogue:export": "cross-env NODE_ENV=prod TOONFLOW_SKIP_FIX_DB=1 tsx scripts/exportStructuredDialogues.ts",
     "media:timeline": "cross-env NODE_ENV=prod TOONFLOW_SKIP_FIX_DB=1 tsx scripts/buildMediaTimeline.ts",
     "media:recover-webav": "cross-env NODE_ENV=prod TOONFLOW_SKIP_FIX_DB=1 tsx scripts/recoverWebavTimeline.ts",
-    "voice:mapping": "cross-env NODE_ENV=prod TOONFLOW_SKIP_FIX_DB=1 tsx scripts/generateCharacterVoiceMapping.ts"
+    "voice:mapping": "cross-env NODE_ENV=prod TOONFLOW_SKIP_FIX_DB=1 tsx scripts/generateCharacterVoiceMapping.ts",
+    "voice:production-readiness": "cross-env NODE_ENV=prod TOONFLOW_SKIP_FIX_DB=1 tsx scripts/generateProductionVoiceReadiness.ts"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.35",

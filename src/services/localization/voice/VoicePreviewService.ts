@@ -3,6 +3,7 @@ import { access, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 import VoiceCatalogService from "@/services/localization/voice/VoiceCatalogService";
+import { resolveMediaExecutable } from "@/services/localization/tts/executables";
 import type {
   VoicePreviewRequest,
   VoicePreviewResult,
@@ -104,8 +105,7 @@ export default class VoicePreviewService {
       });
       return { stdout: result.stdout, stderr: result.stderr };
     },
-    private readonly ffprobePath =
-      process.env.FFPROBE_PATH?.trim() || "ffprobe",
+    private readonly ffprobePath = resolveMediaExecutable("ffprobe"),
   ) {}
 
   async create(request: VoicePreviewRequest): Promise<VoicePreviewResult> {
