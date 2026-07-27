@@ -1,10 +1,18 @@
 # AI Short Drama Globalization Studio
 
+> **版本说明：这里是 Phase 3.1a 当前快照。**
+>
+> 来源 commit：`4535774`。本版本在 Phase 2.5b 基础上加入 Character Voice Mapping、SiliconFlow Structured TTS Provider、English Voice Catalog、短试听与 Phase 3B readiness 校验。旧版请查看 [`../2.5b`](../2.5b/)，版本总览和运行方法请查看 [`../README.md`](../README.md)。
+
+当前状态：SiliconFlow 鉴权及 8/8 候选试听已验证，试听统一为 48 kHz、mono、PCM WAV；林寒暂选 Alex、苏瑶暂选 Bella、护卫首领暂选 Charles、group fallback 暂选 David，均为可后续修改的人工测试映射。Structured TTS 路径未调用 WhisperX、ASR 或 Demucs。
+
+本版本尚未生成全部 18 条 TTS，也未进行整集混音、MP4 音轨替换或自动永久选角。
+
 个人使用的 AI 短剧生产与海外本地化项目。
 
 项目以 ToonFlow 作为短剧主应用，以独立的 VideoLingo FastAPI 服务作为本地化 Worker。目前已完成结构化台词提取、英文翻译、媒体时间线恢复、英文字幕生成和字幕成片验证。
 
-> 当前 GitHub `main` 对应 Phase 2.5 稳定版本。项目按个人本地环境设计，不提供 SaaS、账户、支付或云 Worker。
+> 此快照对应 Phase 3.1a。项目按个人本地环境设计，不提供 SaaS、账户、支付或云 Worker。
 
 ## 当前成果
 
@@ -13,8 +21,9 @@
 | Phase 1：VideoLingo API 集成 | 已完成 | 外部 MP4 可完成 ASR、翻译、字幕和成片；取消任务已验收 |
 | Phase 2：Structured Dialogue | 已完成 | ToonFlow 自产短剧可直接提取角色台词并翻译，不经过 WhisperX |
 | Phase 2.5：媒体时间线 | 已完成 | 可生成 Shot 媒体边界、English SRT 和英文字幕成片 |
-| Phase 3：Character Voice Mapping | 规划中 | 角色到英文声音的映射合同与预览 |
-| 多角色 TTS | 未开始 | 等 Voice Mapping 稳定后实施 |
+| Phase 3：Character Voice Mapping | 已完成 | 使用 `characterId` 作为稳定键，支持 manual/suggested、fallback 与 readiness 校验 |
+| Phase 3.1a：SiliconFlow Provider | 已完成生产准备验证 | Structured TTS、Catalog、8/8 短试听、48 kHz mono PCM 标准化与 ffprobe 验证 |
+| 整集多角色 TTS | 未开始 | 当前仅完成人工选角准备，未生成全部台词或进行混音 |
 
 已验收的真实项目：
 

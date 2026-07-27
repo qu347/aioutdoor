@@ -1,10 +1,14 @@
 # AI Short Drama Globalization Studio
 
+> **版本说明：这里是 Phase 2.5b 冻结快照。**
+>
+> 来源 commit：`5bd4303`。此目录保留 Phase 3.1a 之前的稳定版本，不包含 Character Voice Mapping 或 SiliconFlow Structured TTS Provider。当前版本请查看 [`../3.1a`](../3.1a/)，版本总览和运行方法请查看 [`../README.md`](../README.md)。
+
 个人使用的 AI 短剧生产与海外本地化项目。
 
 项目以 ToonFlow 作为短剧主应用，以独立的 VideoLingo FastAPI 服务作为本地化 Worker。目前已完成结构化台词提取、英文翻译、媒体时间线恢复、英文字幕生成和字幕成片验证。
 
-> 当前 GitHub `main` 对应 Phase 2.5 稳定版本。项目按个人本地环境设计，不提供 SaaS、账户、支付或云 Worker。
+> 此快照对应目录化发布前的 GitHub `main` Phase 2.5 稳定版本。项目按个人本地环境设计，不提供 SaaS、账户、支付或云 Worker。
 
 ## 当前成果
 
