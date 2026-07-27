@@ -1,5 +1,9 @@
 # AI Short Drama Globalization Studio
 
+> **当前开发分支：`phase3-structured-tts-segments`。**
+>
+> Phase 3A.1 SiliconFlow Provider readiness 已冻结为 commit `4535774` / tag `phase3-siliconflow-provider-stable`。Phase 3B 的逐台词 Segment Service、输入门禁、缓存、48 kHz 标准化、ffprobe、时长适配及失败记录代码已经完成；本次 18 条真实合成因 SiliconFlow 账户余额不足（HTTP 402）全部停止，未伪造 WAV、未降级 Provider，也未调用 WhisperX、ASR 或 Demucs。详见 [`PHASE3B_STRUCTURED_TTS_SEGMENTS.md`](./PHASE3B_STRUCTURED_TTS_SEGMENTS.md)。
+
 个人使用的 AI 短剧生产与海外本地化项目。
 
 项目以 ToonFlow 作为短剧主应用，以独立的 VideoLingo FastAPI 服务作为本地化 Worker。目前已完成结构化台词提取、英文翻译、媒体时间线恢复、英文字幕生成和字幕成片验证。
@@ -13,8 +17,9 @@
 | Phase 1：VideoLingo API 集成 | 已完成 | 外部 MP4 可完成 ASR、翻译、字幕和成片；取消任务已验收 |
 | Phase 2：Structured Dialogue | 已完成 | ToonFlow 自产短剧可直接提取角色台词并翻译，不经过 WhisperX |
 | Phase 2.5：媒体时间线 | 已完成 | 可生成 Shot 媒体边界、English SRT 和英文字幕成片 |
-| Phase 3：Character Voice Mapping | 规划中 | 角色到英文声音的映射合同与预览 |
-| 多角色 TTS | 未开始 | 等 Voice Mapping 稳定后实施 |
+| Phase 3A：Character Voice Mapping | 已完成 | 三个角色与 group fallback 已人工确认，映射均为 manual/enabled |
+| Phase 3A.1：SiliconFlow Provider | 已完成 | 8/8 候选试听通过 ffprobe，readiness=true |
+| Phase 3B：逐台词 Structured TTS | 代码完成、真实音频受阻 | 18 条请求因 Provider 余额不足返回 HTTP 402；充值后运行 `npm run tts:segments` 继续 |
 
 已验收的真实项目：
 
