@@ -183,6 +183,7 @@ export default class StructuredTtsService {
       providerTraceId: artifact.traceId,
       requestParameters: artifact.requestParameters,
       cacheHit,
+      retryCount: artifact.retryCount ?? 0,
     };
   }
 

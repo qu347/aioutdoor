@@ -10,6 +10,7 @@ export type StructuredTtsErrorCode =
   | "PROVIDER_NOT_CONFIGURED"
   | "PROVIDER_AUTHENTICATION_FAILED"
   | "PROVIDER_FORBIDDEN"
+  | "PROVIDER_QUOTA_EXHAUSTED"
   | "PROVIDER_TIMEOUT"
   | "PROVIDER_RATE_LIMITED"
   | "PROVIDER_REQUEST_FAILED"
@@ -27,6 +28,7 @@ export class StructuredTtsError extends Error {
     message: string,
     public readonly retryable: boolean = false,
     public readonly statusCode: number | null = null,
+    public readonly retryCount: number = 0,
   ) {
     super(message);
     this.name = "StructuredTtsError";

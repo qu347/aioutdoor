@@ -97,9 +97,10 @@ test("synthesis sends the structured contract and keeps the key out of artifacts
   assert.equal((await readFile(output)).length, 64);
 });
 
-test("401 and 403 remain distinct and redact the API key", async () => {
+test("401, 402, and 403 remain distinct and redact the API key", async () => {
   for (const [status, code] of [
     [401, "PROVIDER_AUTHENTICATION_FAILED"],
+    [402, "PROVIDER_QUOTA_EXHAUSTED"],
     [403, "PROVIDER_FORBIDDEN"],
   ] as const) {
     const provider = new SiliconFlowStructuredTtsProvider(

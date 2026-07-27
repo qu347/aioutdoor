@@ -204,7 +204,7 @@ export default class SiliconFlowStructuredTtsProvider
       gain,
       stream,
     };
-    const response = await this.request({
+    const { response, retryCount } = await this.request({
       method: "POST",
       headers: {
         Authorization: `Bearer ${this.config.apiKey}`,
@@ -223,7 +223,7 @@ export default class SiliconFlowStructuredTtsProvider
       }),
     });
     if (!response.ok) {
-      throw await this.responseError(response);
+      throw await this.responseError(response, retryCount);
     }
     const audio = Buffer.from(await response.arrayBuffer());
     if (audio.length < 44) {
@@ -240,6 +240,7 @@ export default class SiliconFlowStructuredTtsProvider
       rawOutputPath: outputPath,
       traceId: response.headers.get("x-siliconcloud-trace-id"),
       requestParameters: publicParameters,
+      retryCount,
     };
   }
 
@@ -252,8 +253,11 @@ export default class SiliconFlowStructuredTtsProvider
     }
   }
 
-  private async request(init: RequestInit): Promise<Response> {
+  private async request(
+    init: RequestInit,
+  ): Promise<{ response: Response; retryCount: number }> {
     let lastError: unknown;
+    let retryCount = 0;
     for (let attempt = 0; attempt <= this.config.maxRetries; attempt += 1) {
       const controller = new AbortController();
       const timeout = setTimeout(
@@ -269,13 +273,15 @@ export default class SiliconFlowStructuredTtsProvider
           (response.status === 429 || response.status >= 500) &&
           attempt < this.config.maxRetries
         ) {
+          retryCount += 1;
           await this.delay(retryDelay(response, attempt));
           continue;
         }
-        return response;
+        return { response, retryCount };
       } catch (error) {
         lastError = error;
         if (attempt < this.config.maxRetries) {
+          retryCount += 1;
           await this.delay(Math.min(500 * 2 ** attempt, 5000));
           continue;
         }
@@ -295,11 +301,14 @@ export default class SiliconFlowStructuredTtsProvider
         ? `SiliconFlow request timed out after ${this.config.timeoutMs}ms.`
         : `SiliconFlow request failed: ${safeMessage(detail, this.config.apiKey)}`,
       true,
+      null,
+      retryCount,
     );
   }
 
   private async responseError(
     response: Response,
+    retryCount: number,
   ): Promise<StructuredTtsError> {
     const raw = (await response.text()).slice(0, 500);
     const detail = safeMessage(raw, this.config.apiKey).trim();
@@ -310,6 +319,7 @@ export default class SiliconFlowStructuredTtsProvider
         `SiliconFlow authentication failed with HTTP 401${suffix}`,
         false,
         401,
+        retryCount,
       );
     }
     if (response.status === 403) {
@@ -318,6 +328,16 @@ export default class SiliconFlowStructuredTtsProvider
         `SiliconFlow access was forbidden with HTTP 403${suffix}`,
         false,
         403,
+        retryCount,
+      );
+    }
+    if (response.status === 402) {
+      return new StructuredTtsError(
+        "PROVIDER_QUOTA_EXHAUSTED",
+        `SiliconFlow account balance is insufficient (HTTP 402)${suffix}`,
+        false,
+        402,
+        retryCount,
       );
     }
     if (response.status === 429) {
@@ -326,6 +346,7 @@ export default class SiliconFlowStructuredTtsProvider
         `SiliconFlow was rate limited after bounded retries${suffix}`,
         true,
         429,
+        retryCount,
       );
     }
     return new StructuredTtsError(
@@ -333,6 +354,7 @@ export default class SiliconFlowStructuredTtsProvider
       `SiliconFlow synthesis failed with HTTP ${response.status}${suffix}`,
       response.status >= 500,
       response.status,
+      retryCount,
     );
   }
 }

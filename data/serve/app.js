@@ -15627,11 +15627,11 @@ var require_mime_types = __commonJS({
       }
       return exts[0];
     }
-    function lookup(path46) {
-      if (!path46 || typeof path46 !== "string") {
+    function lookup(path48) {
+      if (!path48 || typeof path48 !== "string") {
         return false;
       }
-      var extension2 = extname("x." + path46).toLowerCase().slice(1);
+      var extension2 = extname("x." + path48).toLowerCase().slice(1);
       if (!extension2) {
         return false;
       }
@@ -17294,7 +17294,7 @@ var require_get_intrinsic = __commonJS({
     var max = require_max();
     var min = require_min();
     var pow = require_pow();
-    var round = require_round();
+    var round2 = require_round();
     var sign = require_sign();
     var $Function = Function;
     var getEvalledConstructor = function(expressionSyntax) {
@@ -17408,7 +17408,7 @@ var require_get_intrinsic = __commonJS({
       "%Math.max%": max,
       "%Math.min%": min,
       "%Math.pow%": pow,
-      "%Math.round%": round,
+      "%Math.round%": round2,
       "%Math.sign%": sign,
       "%Reflect.getPrototypeOf%": $ReflectGPO
     };
@@ -19105,13 +19105,13 @@ var require_view = __commonJS({
   "node_modules/express/lib/view.js"(exports2, module2) {
     "use strict";
     var debug = require_src()("express:view");
-    var path46 = require("node:path");
+    var path48 = require("node:path");
     var fs38 = require("node:fs");
-    var dirname2 = path46.dirname;
-    var basename = path46.basename;
-    var extname = path46.extname;
-    var join2 = path46.join;
-    var resolve3 = path46.resolve;
+    var dirname2 = path48.dirname;
+    var basename = path48.basename;
+    var extname = path48.extname;
+    var join2 = path48.join;
+    var resolve3 = path48.resolve;
     module2.exports = View;
     function View(name28, options) {
       var opts = options || {};
@@ -19140,17 +19140,17 @@ var require_view = __commonJS({
       this.path = this.lookup(fileName);
     }
     View.prototype.lookup = function lookup(name28) {
-      var path47;
+      var path49;
       var roots = [].concat(this.root);
       debug('lookup "%s"', name28);
-      for (var i = 0; i < roots.length && !path47; i++) {
+      for (var i = 0; i < roots.length && !path49; i++) {
         var root2 = roots[i];
         var loc = resolve3(root2, name28);
         var dir = dirname2(loc);
         var file3 = basename(loc);
-        path47 = this.resolve(dir, file3);
+        path49 = this.resolve(dir, file3);
       }
-      return path47;
+      return path49;
     };
     View.prototype.render = function render(options, callback) {
       var sync = true;
@@ -19172,21 +19172,21 @@ var require_view = __commonJS({
     };
     View.prototype.resolve = function resolve4(dir, file3) {
       var ext = this.ext;
-      var path47 = join2(dir, file3);
-      var stat = tryStat(path47);
+      var path49 = join2(dir, file3);
+      var stat = tryStat(path49);
       if (stat && stat.isFile()) {
-        return path47;
+        return path49;
       }
-      path47 = join2(dir, basename(file3, ext), "index" + ext);
-      stat = tryStat(path47);
+      path49 = join2(dir, basename(file3, ext), "index" + ext);
+      stat = tryStat(path49);
       if (stat && stat.isFile()) {
-        return path47;
+        return path49;
       }
     };
-    function tryStat(path47) {
-      debug('stat "%s"', path47);
+    function tryStat(path49) {
+      debug('stat "%s"', path49);
       try {
-        return fs38.statSync(path47);
+        return fs38.statSync(path49);
       } catch (e) {
         return void 0;
       }
@@ -19199,14 +19199,14 @@ var require_etag = __commonJS({
   "node_modules/etag/index.js"(exports2, module2) {
     "use strict";
     module2.exports = etag;
-    var crypto9 = require("crypto");
+    var crypto10 = require("crypto");
     var Stats = require("fs").Stats;
     var toString4 = Object.prototype.toString;
     function entitytag(entity) {
       if (entity.length === 0) {
         return '"0-2jmj7l5rSw0yVb/vlWAYkK/YBwk"';
       }
-      var hash3 = crypto9.createHash("sha1").update(entity, "utf8").digest("base64").substring(0, 27);
+      var hash3 = crypto10.createHash("sha1").update(entity, "utf8").digest("base64").substring(0, 27);
       var len = typeof entity === "string" ? Buffer.byteLength(entity, "utf8") : entity.length;
       return '"' + len.toString(16) + "-" + hash3 + '"';
     }
@@ -20376,15 +20376,15 @@ var require_dist = __commonJS({
           if (token.type === endType)
             break;
           if (token.type === "char" || token.type === "escape") {
-            let path46 = token.value;
+            let path48 = token.value;
             let cur = tokens[pos];
             while (cur.type === "char" || cur.type === "escape") {
-              path46 += cur.value;
+              path48 += cur.value;
               cur = tokens[++pos];
             }
             output.push({
               type: "text",
-              value: encodePath(path46)
+              value: encodePath(path48)
             });
             continue;
           }
@@ -20408,16 +20408,16 @@ var require_dist = __commonJS({
       }
       return new TokenData(consumeUntil("end"), str);
     }
-    function compile(path46, options = {}) {
+    function compile(path48, options = {}) {
       const { encode: encode6 = encodeURIComponent, delimiter = DEFAULT_DELIMITER } = options;
-      const data = typeof path46 === "object" ? path46 : parse4(path46, options);
+      const data = typeof path48 === "object" ? path48 : parse4(path48, options);
       const fn = tokensToFunction(data.tokens, delimiter, encode6);
-      return function path47(params = {}) {
-        const [path48, ...missing] = fn(params);
+      return function path49(params = {}) {
+        const [path50, ...missing] = fn(params);
         if (missing.length) {
           throw new TypeError(`Missing parameters: ${missing.join(", ")}`);
         }
-        return path48;
+        return path50;
       };
     }
     function tokensToFunction(tokens, delimiter, encode6) {
@@ -20473,9 +20473,9 @@ var require_dist = __commonJS({
         return [encodeValue(value)];
       };
     }
-    function match(path46, options = {}) {
+    function match(path48, options = {}) {
       const { decode: decode4 = decodeURIComponent, delimiter = DEFAULT_DELIMITER } = options;
-      const { regexp, keys: keys2 } = pathToRegexp(path46, options);
+      const { regexp, keys: keys2 } = pathToRegexp(path48, options);
       const decoders = keys2.map((key) => {
         if (decode4 === false)
           return NOOP_VALUE;
@@ -20487,7 +20487,7 @@ var require_dist = __commonJS({
         const m = regexp.exec(input);
         if (!m)
           return false;
-        const path47 = m[0];
+        const path49 = m[0];
         const params = /* @__PURE__ */ Object.create(null);
         for (let i = 1; i < m.length; i++) {
           if (m[i] === void 0)
@@ -20496,22 +20496,22 @@ var require_dist = __commonJS({
           const decoder = decoders[i - 1];
           params[key.name] = decoder(m[i]);
         }
-        return { path: path47, params };
+        return { path: path49, params };
       };
     }
-    function pathToRegexp(path46, options = {}) {
+    function pathToRegexp(path48, options = {}) {
       const { delimiter = DEFAULT_DELIMITER, end = true, sensitive = false, trailing = true } = options;
       const keys2 = [];
       const sources = [];
-      const paths = [path46];
+      const paths = [path48];
       let combinations = 0;
       while (paths.length) {
-        const path47 = paths.shift();
-        if (Array.isArray(path47)) {
-          paths.push(...path47);
+        const path49 = paths.shift();
+        if (Array.isArray(path49)) {
+          paths.push(...path49);
           continue;
         }
-        const data = typeof path47 === "object" ? path47 : parse4(path47, options);
+        const data = typeof path49 === "object" ? path49 : parse4(path49, options);
         flatten(data.tokens, 0, [], (tokens) => {
           if (combinations++ >= 256) {
             throw new PathError("Too many path combinations", data.originalPath);
@@ -20656,18 +20656,18 @@ var require_layer = __commonJS({
     var TRAILING_SLASH_REGEXP = /\/+$/;
     var MATCHING_GROUP_REGEXP = /\((?:\?<(.*?)>)?(?!\?)/g;
     module2.exports = Layer;
-    function Layer(path46, options, fn) {
+    function Layer(path48, options, fn) {
       if (!(this instanceof Layer)) {
-        return new Layer(path46, options, fn);
+        return new Layer(path48, options, fn);
       }
-      debug("new %o", path46);
+      debug("new %o", path48);
       const opts = options || {};
       this.handle = fn;
       this.keys = [];
       this.name = fn.name || "<anonymous>";
       this.params = void 0;
       this.path = void 0;
-      this.slash = path46 === "/" && opts.end === false;
+      this.slash = path48 === "/" && opts.end === false;
       function matcher(_path) {
         if (_path instanceof RegExp) {
           const keys2 = [];
@@ -20706,7 +20706,7 @@ var require_layer = __commonJS({
           decode: decodeParam
         });
       }
-      this.matchers = Array.isArray(path46) ? path46.map(matcher) : [matcher(path46)];
+      this.matchers = Array.isArray(path48) ? path48.map(matcher) : [matcher(path48)];
     }
     Layer.prototype.handleError = function handleError(error73, req, res, next) {
       const fn = this.handle;
@@ -20746,9 +20746,9 @@ var require_layer = __commonJS({
         next(err);
       }
     };
-    Layer.prototype.match = function match(path46) {
+    Layer.prototype.match = function match(path48) {
       let match2;
-      if (path46 != null) {
+      if (path48 != null) {
         if (this.slash) {
           this.params = {};
           this.path = "";
@@ -20756,7 +20756,7 @@ var require_layer = __commonJS({
         }
         let i = 0;
         while (!match2 && i < this.matchers.length) {
-          match2 = this.matchers[i](path46);
+          match2 = this.matchers[i](path48);
           i++;
         }
       }
@@ -20784,13 +20784,13 @@ var require_layer = __commonJS({
         throw err;
       }
     }
-    function loosen(path46) {
-      if (path46 instanceof RegExp || path46 === "/") {
-        return path46;
+    function loosen(path48) {
+      if (path48 instanceof RegExp || path48 === "/") {
+        return path48;
       }
-      return Array.isArray(path46) ? path46.map(function(p3) {
+      return Array.isArray(path48) ? path48.map(function(p3) {
         return loosen(p3);
-      }) : String(path46).replace(TRAILING_SLASH_REGEXP, "");
+      }) : String(path48).replace(TRAILING_SLASH_REGEXP, "");
     }
   }
 });
@@ -20806,9 +20806,9 @@ var require_route = __commonJS({
     var flatten = Array.prototype.flat;
     var methods = METHODS.map((method) => method.toLowerCase());
     module2.exports = Route;
-    function Route(path46) {
-      debug("new %o", path46);
-      this.path = path46;
+    function Route(path48) {
+      debug("new %o", path48);
+      this.path = path48;
       this.stack = [];
       this.methods = /* @__PURE__ */ Object.create(null);
     }
@@ -20936,16 +20936,16 @@ var require_router = __commonJS({
         return new Router(options);
       }
       const opts = options || {};
-      function router181(req, res, next) {
-        router181.handle(req, res, next);
+      function router182(req, res, next) {
+        router182.handle(req, res, next);
       }
-      Object.setPrototypeOf(router181, this);
-      router181.caseSensitive = opts.caseSensitive;
-      router181.mergeParams = opts.mergeParams;
-      router181.params = {};
-      router181.strict = opts.strict;
-      router181.stack = [];
-      return router181;
+      Object.setPrototypeOf(router182, this);
+      router182.caseSensitive = opts.caseSensitive;
+      router182.mergeParams = opts.mergeParams;
+      router182.params = {};
+      router182.strict = opts.strict;
+      router182.stack = [];
+      return router182;
     }
     Router.prototype = function() {
     };
@@ -21016,8 +21016,8 @@ var require_router = __commonJS({
         if (++sync > 100) {
           return setImmediate(next, err);
         }
-        const path46 = getPathname(req);
-        if (path46 == null) {
+        const path48 = getPathname(req);
+        if (path48 == null) {
           return done(layerError);
         }
         let layer;
@@ -21025,7 +21025,7 @@ var require_router = __commonJS({
         let route;
         while (match !== true && idx < stack.length) {
           layer = stack[idx++];
-          match = matchLayer(layer, path46);
+          match = matchLayer(layer, path48);
           route = layer.route;
           if (typeof match !== "boolean") {
             layerError = layerError || match;
@@ -21063,18 +21063,18 @@ var require_router = __commonJS({
           } else if (route) {
             layer.handleRequest(req, res, next);
           } else {
-            trimPrefix(layer, layerError, layerPath, path46);
+            trimPrefix(layer, layerError, layerPath, path48);
           }
           sync = 0;
         });
       }
-      function trimPrefix(layer, layerError, layerPath, path46) {
+      function trimPrefix(layer, layerError, layerPath, path48) {
         if (layerPath.length !== 0) {
-          if (layerPath !== path46.substring(0, layerPath.length)) {
+          if (layerPath !== path48.substring(0, layerPath.length)) {
             next(layerError);
             return;
           }
-          const c = path46[layerPath.length];
+          const c = path48[layerPath.length];
           if (c && c !== "/") {
             next(layerError);
             return;
@@ -21098,7 +21098,7 @@ var require_router = __commonJS({
     };
     Router.prototype.use = function use(handler) {
       let offset = 0;
-      let path46 = "/";
+      let path48 = "/";
       if (typeof handler !== "function") {
         let arg = handler;
         while (Array.isArray(arg) && arg.length !== 0) {
@@ -21106,7 +21106,7 @@ var require_router = __commonJS({
         }
         if (typeof arg !== "function") {
           offset = 1;
-          path46 = handler;
+          path48 = handler;
         }
       }
       const callbacks = flatten.call(slice.call(arguments, offset), Infinity);
@@ -21118,8 +21118,8 @@ var require_router = __commonJS({
         if (typeof fn !== "function") {
           throw new TypeError("argument handler must be a function");
         }
-        debug("use %o %s", path46, fn.name || "<anonymous>");
-        const layer = new Layer(path46, {
+        debug("use %o %s", path48, fn.name || "<anonymous>");
+        const layer = new Layer(path48, {
           sensitive: this.caseSensitive,
           strict: false,
           end: false
@@ -21129,9 +21129,9 @@ var require_router = __commonJS({
       }
       return this;
     };
-    Router.prototype.route = function route(path46) {
-      const route2 = new Route(path46);
-      const layer = new Layer(path46, {
+    Router.prototype.route = function route(path48) {
+      const route2 = new Route(path48);
+      const layer = new Layer(path48, {
         sensitive: this.caseSensitive,
         strict: this.strict,
         end: true
@@ -21144,8 +21144,8 @@ var require_router = __commonJS({
       return route2;
     };
     methods.concat("all").forEach(function(method) {
-      Router.prototype[method] = function(path46) {
-        const route = this.route(path46);
+      Router.prototype[method] = function(path48) {
+        const route = this.route(path48);
         route[method].apply(route, slice.call(arguments, 1));
         return this;
       };
@@ -21174,9 +21174,9 @@ var require_router = __commonJS({
       const fqdnIndex = url4.substring(0, pathLength).indexOf("://");
       return fqdnIndex !== -1 ? url4.substring(0, url4.indexOf("/", 3 + fqdnIndex)) : void 0;
     }
-    function matchLayer(layer, path46) {
+    function matchLayer(layer, path48) {
       try {
-        return layer.match(path46);
+        return layer.match(path48);
       } catch (err) {
         return err;
       }
@@ -21333,7 +21333,7 @@ var require_application = __commonJS({
     var app2 = exports2 = module2.exports = {};
     var trustProxyDefaultSymbol = "@@symbol:trust_proxy_default";
     app2.init = function init() {
-      var router181 = null;
+      var router182 = null;
       this.cache = /* @__PURE__ */ Object.create(null);
       this.engines = /* @__PURE__ */ Object.create(null);
       this.settings = /* @__PURE__ */ Object.create(null);
@@ -21342,13 +21342,13 @@ var require_application = __commonJS({
         configurable: true,
         enumerable: true,
         get: function getrouter() {
-          if (router181 === null) {
-            router181 = new Router({
+          if (router182 === null) {
+            router182 = new Router({
               caseSensitive: this.enabled("case sensitive routing"),
               strict: this.enabled("strict routing")
             });
           }
-          return router181;
+          return router182;
         }
       });
     };
@@ -21404,7 +21404,7 @@ var require_application = __commonJS({
     };
     app2.use = function use(fn) {
       var offset = 0;
-      var path46 = "/";
+      var path48 = "/";
       if (typeof fn !== "function") {
         var arg = fn;
         while (Array.isArray(arg) && arg.length !== 0) {
@@ -21412,22 +21412,22 @@ var require_application = __commonJS({
         }
         if (typeof arg !== "function") {
           offset = 1;
-          path46 = fn;
+          path48 = fn;
         }
       }
       var fns = flatten.call(slice.call(arguments, offset), Infinity);
       if (fns.length === 0) {
         throw new TypeError("app.use() requires a middleware function");
       }
-      var router181 = this.router;
+      var router182 = this.router;
       fns.forEach(function(fn2) {
         if (!fn2 || !fn2.handle || !fn2.set) {
-          return router181.use(path46, fn2);
+          return router182.use(path48, fn2);
         }
-        debug(".use app under %s", path46);
-        fn2.mountpath = path46;
+        debug(".use app under %s", path48);
+        fn2.mountpath = path48;
         fn2.parent = this;
-        router181.use(path46, function mounted_app(req, res, next) {
+        router182.use(path48, function mounted_app(req, res, next) {
           var orig = req.app;
           fn2.handle(req, res, function(err) {
             Object.setPrototypeOf(req, orig.request);
@@ -21439,8 +21439,8 @@ var require_application = __commonJS({
       }, this);
       return this;
     };
-    app2.route = function route(path46) {
-      return this.router.route(path46);
+    app2.route = function route(path48) {
+      return this.router.route(path48);
     };
     app2.engine = function engine(ext, fn) {
       if (typeof fn !== "function") {
@@ -21483,7 +21483,7 @@ var require_application = __commonJS({
       }
       return this;
     };
-    app2.path = function path46() {
+    app2.path = function path48() {
       return this.parent ? this.parent.path() + this.mountpath : "";
     };
     app2.enabled = function enabled(setting) {
@@ -21499,17 +21499,17 @@ var require_application = __commonJS({
       return this.set(setting, false);
     };
     methods.forEach(function(method) {
-      app2[method] = function(path46) {
+      app2[method] = function(path48) {
         if (method === "get" && arguments.length === 1) {
-          return this.set(path46);
+          return this.set(path48);
         }
-        var route = this.route(path46);
+        var route = this.route(path48);
         route[method].apply(route, slice.call(arguments, 1));
         return this;
       };
     });
-    app2.all = function all3(path46) {
-      var route = this.route(path46);
+    app2.all = function all3(path48) {
+      var route = this.route(path48);
       var args = slice.call(arguments, 1);
       for (var i = 0; i < methods.length; i++) {
         route[methods[i]].apply(route, args);
@@ -22419,7 +22419,7 @@ var require_request = __commonJS({
       var subdomains2 = !isIP(hostname4) ? hostname4.split(".").reverse() : [hostname4];
       return subdomains2.slice(offset);
     });
-    defineGetter(req, "path", function path46() {
+    defineGetter(req, "path", function path48() {
       return parse4(this).pathname;
     });
     defineGetter(req, "host", function host() {
@@ -22636,17 +22636,17 @@ var require_content_disposition = __commonJS({
 var require_cookie_signature = __commonJS({
   "node_modules/cookie-signature/index.js"(exports2) {
     "use strict";
-    var crypto9 = require("crypto");
+    var crypto10 = require("crypto");
     exports2.sign = function(val, secret) {
       if ("string" != typeof val) throw new TypeError("Cookie value must be provided as a string.");
       if (null == secret) throw new TypeError("Secret key must be provided.");
-      return val + "." + crypto9.createHmac("sha256", secret).update(val).digest("base64").replace(/\=+$/, "");
+      return val + "." + crypto10.createHmac("sha256", secret).update(val).digest("base64").replace(/\=+$/, "");
     };
     exports2.unsign = function(input, secret) {
       if ("string" != typeof input) throw new TypeError("Signed cookie string must be provided.");
       if (null == secret) throw new TypeError("Secret key must be provided.");
       var tentativeValue = input.slice(0, input.lastIndexOf(".")), expectedInput = exports2.sign(tentativeValue, secret), expectedBuffer = Buffer.from(expectedInput), inputBuffer = Buffer.from(input);
-      return expectedBuffer.length === inputBuffer.length && crypto9.timingSafeEqual(expectedBuffer, inputBuffer) ? tentativeValue : false;
+      return expectedBuffer.length === inputBuffer.length && crypto10.timingSafeEqual(expectedBuffer, inputBuffer) ? tentativeValue : false;
     };
   }
 });
@@ -22832,27 +22832,27 @@ var require_send = __commonJS({
     var ms = require_ms();
     var onFinished = require_on_finished();
     var parseRange = require_range_parser();
-    var path46 = require("path");
+    var path48 = require("path");
     var statuses = require_statuses();
     var Stream = require("stream");
     var util4 = require("util");
-    var extname = path46.extname;
-    var join2 = path46.join;
-    var normalize = path46.normalize;
-    var resolve3 = path46.resolve;
-    var sep = path46.sep;
+    var extname = path48.extname;
+    var join2 = path48.join;
+    var normalize = path48.normalize;
+    var resolve3 = path48.resolve;
+    var sep = path48.sep;
     var BYTES_RANGE_REGEXP = /^ *bytes=/;
     var MAX_MAXAGE = 60 * 60 * 24 * 365 * 1e3;
     var UP_PATH_REGEXP = /(?:^|[\\/])\.\.(?:[\\/]|$)/;
     module2.exports = send;
-    function send(req, path47, options) {
-      return new SendStream(req, path47, options);
+    function send(req, path49, options) {
+      return new SendStream(req, path49, options);
     }
-    function SendStream(req, path47, options) {
+    function SendStream(req, path49, options) {
       Stream.call(this);
       var opts = options || {};
       this.options = opts;
-      this.path = path47;
+      this.path = path49;
       this.req = req;
       this._acceptRanges = opts.acceptRanges !== void 0 ? Boolean(opts.acceptRanges) : true;
       this._cacheControl = opts.cacheControl !== void 0 ? Boolean(opts.cacheControl) : true;
@@ -22966,10 +22966,10 @@ var require_send = __commonJS({
       var lastModified = this.res.getHeader("Last-Modified");
       return parseHttpDate(lastModified) <= parseHttpDate(ifRange);
     };
-    SendStream.prototype.redirect = function redirect(path47) {
+    SendStream.prototype.redirect = function redirect(path49) {
       var res = this.res;
       if (hasListeners(this, "directory")) {
-        this.emit("directory", res, path47);
+        this.emit("directory", res, path49);
         return;
       }
       if (this.hasTrailingSlash()) {
@@ -22989,38 +22989,38 @@ var require_send = __commonJS({
     SendStream.prototype.pipe = function pipe3(res) {
       var root2 = this._root;
       this.res = res;
-      var path47 = decode4(this.path);
-      if (path47 === -1) {
+      var path49 = decode4(this.path);
+      if (path49 === -1) {
         this.error(400);
         return res;
       }
-      if (~path47.indexOf("\0")) {
+      if (~path49.indexOf("\0")) {
         this.error(400);
         return res;
       }
       var parts;
       if (root2 !== null) {
-        if (path47) {
-          path47 = normalize("." + sep + path47);
+        if (path49) {
+          path49 = normalize("." + sep + path49);
         }
-        if (UP_PATH_REGEXP.test(path47)) {
-          debug('malicious path "%s"', path47);
+        if (UP_PATH_REGEXP.test(path49)) {
+          debug('malicious path "%s"', path49);
           this.error(403);
           return res;
         }
-        parts = path47.split(sep);
-        path47 = normalize(join2(root2, path47));
+        parts = path49.split(sep);
+        path49 = normalize(join2(root2, path49));
       } else {
-        if (UP_PATH_REGEXP.test(path47)) {
-          debug('malicious path "%s"', path47);
+        if (UP_PATH_REGEXP.test(path49)) {
+          debug('malicious path "%s"', path49);
           this.error(403);
           return res;
         }
-        parts = normalize(path47).split(sep);
-        path47 = resolve3(path47);
+        parts = normalize(path49).split(sep);
+        path49 = resolve3(path49);
       }
       if (containsDotFile(parts)) {
-        debug('%s dotfile "%s"', this._dotfiles, path47);
+        debug('%s dotfile "%s"', this._dotfiles, path49);
         switch (this._dotfiles) {
           case "allow":
             break;
@@ -23034,13 +23034,13 @@ var require_send = __commonJS({
         }
       }
       if (this._index.length && this.hasTrailingSlash()) {
-        this.sendIndex(path47);
+        this.sendIndex(path49);
         return res;
       }
-      this.sendFile(path47);
+      this.sendFile(path49);
       return res;
     };
-    SendStream.prototype.send = function send2(path47, stat) {
+    SendStream.prototype.send = function send2(path49, stat) {
       var len = stat.size;
       var options = this.options;
       var opts = {};
@@ -23052,9 +23052,9 @@ var require_send = __commonJS({
         this.headersAlreadySent();
         return;
       }
-      debug('pipe "%s"', path47);
-      this.setHeader(path47, stat);
-      this.type(path47);
+      debug('pipe "%s"', path49);
+      this.setHeader(path49, stat);
+      this.type(path49);
       if (this.isConditionalGET()) {
         if (this.isPreconditionFailure()) {
           this.error(412);
@@ -23103,28 +23103,28 @@ var require_send = __commonJS({
         res.end();
         return;
       }
-      this.stream(path47, opts);
+      this.stream(path49, opts);
     };
-    SendStream.prototype.sendFile = function sendFile(path47) {
+    SendStream.prototype.sendFile = function sendFile(path49) {
       var i = 0;
       var self2 = this;
-      debug('stat "%s"', path47);
-      fs38.stat(path47, function onstat(err, stat) {
-        var pathEndsWithSep = path47[path47.length - 1] === sep;
-        if (err && err.code === "ENOENT" && !extname(path47) && !pathEndsWithSep) {
+      debug('stat "%s"', path49);
+      fs38.stat(path49, function onstat(err, stat) {
+        var pathEndsWithSep = path49[path49.length - 1] === sep;
+        if (err && err.code === "ENOENT" && !extname(path49) && !pathEndsWithSep) {
           return next(err);
         }
         if (err) return self2.onStatError(err);
-        if (stat.isDirectory()) return self2.redirect(path47);
+        if (stat.isDirectory()) return self2.redirect(path49);
         if (pathEndsWithSep) return self2.error(404);
-        self2.emit("file", path47, stat);
-        self2.send(path47, stat);
+        self2.emit("file", path49, stat);
+        self2.send(path49, stat);
       });
       function next(err) {
         if (self2._extensions.length <= i) {
           return err ? self2.onStatError(err) : self2.error(404);
         }
-        var p3 = path47 + "." + self2._extensions[i++];
+        var p3 = path49 + "." + self2._extensions[i++];
         debug('stat "%s"', p3);
         fs38.stat(p3, function(err2, stat) {
           if (err2) return next(err2);
@@ -23134,7 +23134,7 @@ var require_send = __commonJS({
         });
       }
     };
-    SendStream.prototype.sendIndex = function sendIndex(path47) {
+    SendStream.prototype.sendIndex = function sendIndex(path49) {
       var i = -1;
       var self2 = this;
       function next(err) {
@@ -23142,7 +23142,7 @@ var require_send = __commonJS({
           if (err) return self2.onStatError(err);
           return self2.error(404);
         }
-        var p3 = join2(path47, self2._index[i]);
+        var p3 = join2(path49, self2._index[i]);
         debug('stat "%s"', p3);
         fs38.stat(p3, function(err2, stat) {
           if (err2) return next(err2);
@@ -23153,10 +23153,10 @@ var require_send = __commonJS({
       }
       next();
     };
-    SendStream.prototype.stream = function stream4(path47, options) {
+    SendStream.prototype.stream = function stream4(path49, options) {
       var self2 = this;
       var res = this.res;
-      var stream5 = fs38.createReadStream(path47, options);
+      var stream5 = fs38.createReadStream(path49, options);
       this.emit("stream", stream5);
       stream5.pipe(res);
       function cleanup() {
@@ -23171,17 +23171,17 @@ var require_send = __commonJS({
         self2.emit("end");
       });
     };
-    SendStream.prototype.type = function type(path47) {
+    SendStream.prototype.type = function type(path49) {
       var res = this.res;
       if (res.getHeader("Content-Type")) return;
-      var ext = extname(path47);
+      var ext = extname(path49);
       var type2 = mime.contentType(ext) || "application/octet-stream";
       debug("content-type %s", type2);
       res.setHeader("Content-Type", type2);
     };
-    SendStream.prototype.setHeader = function setHeader(path47, stat) {
+    SendStream.prototype.setHeader = function setHeader(path49, stat) {
       var res = this.res;
-      this.emit("headers", res, path47, stat);
+      this.emit("headers", res, path49, stat);
       if (this._acceptRanges && !res.getHeader("Accept-Ranges")) {
         debug("accept ranges");
         res.setHeader("Accept-Ranges", "bytes");
@@ -23239,9 +23239,9 @@ var require_send = __commonJS({
       }
       return err instanceof Error ? createError(status, err, { expose: false }) : createError(status, err);
     }
-    function decode4(path47) {
+    function decode4(path49) {
       try {
-        return decodeURIComponent(path47);
+        return decodeURIComponent(path49);
       } catch (err) {
         return -1;
       }
@@ -23385,7 +23385,7 @@ var require_response = __commonJS({
     var http4 = require("node:http");
     var onFinished = require_on_finished();
     var mime = require_mime_types();
-    var path46 = require("node:path");
+    var path48 = require("node:path");
     var pathIsAbsolute = require("node:path").isAbsolute;
     var statuses = require_statuses();
     var sign = require_cookie_signature().sign;
@@ -23394,8 +23394,8 @@ var require_response = __commonJS({
     var setCharset = require_utils3().setCharset;
     var cookie = require_cookie();
     var send = require_send();
-    var extname = path46.extname;
-    var resolve3 = path46.resolve;
+    var extname = path48.extname;
+    var resolve3 = path48.resolve;
     var vary = require_vary();
     var { Buffer: Buffer3 } = require("node:buffer");
     var res = Object.create(http4.ServerResponse.prototype);
@@ -23541,26 +23541,26 @@ var require_response = __commonJS({
       this.type("txt");
       return this.send(body);
     };
-    res.sendFile = function sendFile(path47, options, callback) {
+    res.sendFile = function sendFile(path49, options, callback) {
       var done = callback;
       var req = this.req;
       var res2 = this;
       var next = req.next;
       var opts = options || {};
-      if (!path47) {
+      if (!path49) {
         throw new TypeError("path argument is required to res.sendFile");
       }
-      if (typeof path47 !== "string") {
+      if (typeof path49 !== "string") {
         throw new TypeError("path must be a string to res.sendFile");
       }
       if (typeof options === "function") {
         done = options;
         opts = {};
       }
-      if (!opts.root && !pathIsAbsolute(path47)) {
+      if (!opts.root && !pathIsAbsolute(path49)) {
         throw new TypeError("path must be absolute or specify root to res.sendFile");
       }
-      var pathname = encodeURI(path47);
+      var pathname = encodeURI(path49);
       opts.etag = this.app.enabled("etag");
       var file3 = send(req, pathname, opts);
       sendfile(res2, file3, opts, function(err) {
@@ -23571,7 +23571,7 @@ var require_response = __commonJS({
         }
       });
     };
-    res.download = function download2(path47, filename, options, callback) {
+    res.download = function download2(path49, filename, options, callback) {
       var done = callback;
       var name28 = filename;
       var opts = options || null;
@@ -23588,7 +23588,7 @@ var require_response = __commonJS({
         opts = filename;
       }
       var headers = {
-        "Content-Disposition": contentDisposition(name28 || path47)
+        "Content-Disposition": contentDisposition(name28 || path49)
       };
       if (opts && opts.headers) {
         var keys2 = Object.keys(opts.headers);
@@ -23601,7 +23601,7 @@ var require_response = __commonJS({
       }
       opts = Object.create(opts);
       opts.headers = headers;
-      var fullPath = !opts.root ? resolve3(path47) : path47;
+      var fullPath = !opts.root ? resolve3(path49) : path49;
       return this.sendFile(fullPath, opts, done);
     };
     res.contentType = res.type = function contentType(type) {
@@ -23884,11 +23884,11 @@ var require_serve_static = __commonJS({
         }
         var forwardError = !fallthrough;
         var originalUrl = parseUrl2.original(req);
-        var path46 = parseUrl2(req).pathname;
-        if (path46 === "/" && originalUrl.pathname.substr(-1) !== "/") {
-          path46 = "";
+        var path48 = parseUrl2(req).pathname;
+        if (path48 === "/" && originalUrl.pathname.substr(-1) !== "/") {
+          path48 = "";
         }
-        var stream4 = send(req, path46, opts);
+        var stream4 = send(req, path48, opts);
         stream4.on("directory", onDirectory);
         if (setHeaders) {
           stream4.on("headers", setHeaders);
@@ -33080,11 +33080,11 @@ var require_mime_types2 = __commonJS({
       }
       return exts[0];
     }
-    function lookup(path46) {
-      if (!path46 || typeof path46 !== "string") {
+    function lookup(path48) {
+      if (!path48 || typeof path48 !== "string") {
         return false;
       }
-      var extension2 = extname("x." + path46).toLowerCase().substr(1);
+      var extension2 = extname("x." + path48).toLowerCase().substr(1);
       if (!extension2) {
         return false;
       }
@@ -33200,7 +33200,7 @@ var require_accepts2 = __commonJS({
 var require_base64id = __commonJS({
   "node_modules/base64id/lib/base64id.js"(exports2, module2) {
     "use strict";
-    var crypto9 = require("crypto");
+    var crypto10 = require("crypto");
     var Base64Id = function() {
     };
     Base64Id.prototype.getRandomBytes = function(bytes) {
@@ -33208,12 +33208,12 @@ var require_base64id = __commonJS({
       var self2 = this;
       bytes = bytes || 12;
       if (bytes > BUFFER_SIZE) {
-        return crypto9.randomBytes(bytes);
+        return crypto10.randomBytes(bytes);
       }
       var bytesInBuffer = parseInt(BUFFER_SIZE / bytes);
       var threshold = parseInt(bytesInBuffer * 0.85);
       if (!threshold) {
-        return crypto9.randomBytes(bytes);
+        return crypto10.randomBytes(bytes);
       }
       if (this.bytesBufferIndex == null) {
         this.bytesBufferIndex = -1;
@@ -33225,14 +33225,14 @@ var require_base64id = __commonJS({
       if (this.bytesBufferIndex == -1 || this.bytesBufferIndex > threshold) {
         if (!this.isGeneratingBytes) {
           this.isGeneratingBytes = true;
-          crypto9.randomBytes(BUFFER_SIZE, function(err, bytes2) {
+          crypto10.randomBytes(BUFFER_SIZE, function(err, bytes2) {
             self2.bytesBuffer = bytes2;
             self2.bytesBufferIndex = 0;
             self2.isGeneratingBytes = false;
           });
         }
         if (this.bytesBufferIndex == -1) {
-          return crypto9.randomBytes(bytes);
+          return crypto10.randomBytes(bytes);
         }
       }
       var result = this.bytesBuffer.slice(bytes * this.bytesBufferIndex, bytes * (this.bytesBufferIndex + 1));
@@ -33246,7 +33246,7 @@ var require_base64id = __commonJS({
       }
       this.sequenceNumber = this.sequenceNumber + 1 | 0;
       rand.writeInt32BE(this.sequenceNumber, 11);
-      if (crypto9.randomBytes) {
+      if (crypto10.randomBytes) {
         this.getRandomBytes(12).copy(rand);
       } else {
         [0, 4, 8].forEach(function(i) {
@@ -39063,11 +39063,11 @@ var require_server = __commonJS({
        * @protected
        */
       _computePath(options) {
-        let path46 = (options.path || "/engine.io").replace(/\/$/, "");
+        let path48 = (options.path || "/engine.io").replace(/\/$/, "");
         if (options.addTrailingSlash !== false) {
-          path46 += "/";
+          path48 += "/";
         }
-        return path46;
+        return path48;
       }
       /**
        * Returns a list of available transports for upgrade given a certain transport.
@@ -39566,10 +39566,10 @@ var require_server = __commonJS({
        * @param {Object} options
        */
       attach(server2, options = {}) {
-        const path46 = this._computePath(options);
+        const path48 = this._computePath(options);
         const destroyUpgradeTimeout = options.destroyUpgradeTimeout || 1e3;
         function check3(req) {
-          return path46 === req.url.slice(0, path46.length);
+          return path48 === req.url.slice(0, path48.length);
         }
         const listeners = server2.listeners("request").slice(0);
         server2.removeAllListeners("request");
@@ -39577,7 +39577,7 @@ var require_server = __commonJS({
         server2.on("listening", this.init.bind(this));
         server2.on("request", (req, res) => {
           if (check3(req)) {
-            debug('intercepting request for path "%s"', path46);
+            debug('intercepting request for path "%s"', path48);
             this.handleRequest(req, res);
           } else {
             let i = 0;
@@ -40416,8 +40416,8 @@ var require_userver = __commonJS({
        * @param options
        */
       attach(app2, options = {}) {
-        const path46 = this._computePath(options);
-        app2.any(path46, this.handleRequest.bind(this)).ws(path46, {
+        const path48 = this._computePath(options);
+        app2.any(path48, this.handleRequest.bind(this)).ws(path48, {
           compression: options.compression,
           idleTimeout: options.idleTimeout,
           maxBackpressure: options.maxBackpressure,
@@ -44843,7 +44843,7 @@ var require_dist3 = __commonJS({
     var zlib_1 = require("zlib");
     var accepts = require_accepts2();
     var stream_1 = require("stream");
-    var path46 = require("path");
+    var path48 = require("path");
     var engine_io_1 = require_engine_io();
     var client_1 = require_client();
     var events_1 = require("events");
@@ -45038,7 +45038,7 @@ var require_dist3 = __commonJS({
             res.writeHeader("cache-control", "public, max-age=0");
             res.writeHeader("content-type", "application/" + (isMap ? "json" : "javascript") + "; charset=utf-8");
             res.writeHeader("etag", expectedEtag);
-            const filepath = path46.join(__dirname, "../client-dist/", filename);
+            const filepath = path48.join(__dirname, "../client-dist/", filename);
             (0, uws_1.serveFile)(res, filepath);
           });
         }
@@ -45120,7 +45120,7 @@ var require_dist3 = __commonJS({
        * @private
        */
       static sendFile(filename, req, res) {
-        const readStream2 = (0, fs_1.createReadStream)(path46.join(__dirname, "../client-dist/", filename));
+        const readStream2 = (0, fs_1.createReadStream)(path48.join(__dirname, "../client-dist/", filename));
         const encoding = accepts(req).encodings(["br", "gzip", "deflate"]);
         const onError = (err) => {
           if (err) {
@@ -48834,8 +48834,8 @@ var require_lib4 = __commonJS({
         getWss: function getWss() {
           return wsServer;
         },
-        applyTo: function applyTo(router181) {
-          (0, _addWsMethod2.default)(router181);
+        applyTo: function applyTo(router182) {
+          (0, _addWsMethod2.default)(router182);
         }
       };
     }
@@ -49865,7 +49865,7 @@ var require_path = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.convertPosixPathToPattern = exports2.convertWindowsPathToPattern = exports2.convertPathToPattern = exports2.escapePosixPath = exports2.escapeWindowsPath = exports2.escape = exports2.removeLeadingDotSegment = exports2.makeAbsolute = exports2.unixify = void 0;
     var os2 = require("os");
-    var path46 = require("path");
+    var path48 = require("path");
     var IS_WINDOWS_PLATFORM = os2.platform() === "win32";
     var LEADING_DOT_SEGMENT_CHARACTERS_COUNT = 2;
     var POSIX_UNESCAPED_GLOB_SYMBOLS_RE = /(\\?)([()*?[\]{|}]|^!|[!+@](?=\()|\\(?![!()*+?@[\]{|}]))/g;
@@ -49877,7 +49877,7 @@ var require_path = __commonJS({
     }
     exports2.unixify = unixify;
     function makeAbsolute(cwd, filepath) {
-      return path46.resolve(cwd, filepath);
+      return path48.resolve(cwd, filepath);
     }
     exports2.makeAbsolute = makeAbsolute;
     function removeLeadingDotSegment(entry) {
@@ -51176,7 +51176,7 @@ var require_braces = __commonJS({
 var require_constants4 = __commonJS({
   "node_modules/picomatch/lib/constants.js"(exports2, module2) {
     "use strict";
-    var path46 = require("path");
+    var path48 = require("path");
     var WIN_SLASH = "\\\\/";
     var WIN_NO_SLASH = `[^${WIN_SLASH}]`;
     var DEFAULT_MAX_EXTGLOB_RECURSION = 0;
@@ -51350,7 +51350,7 @@ var require_constants4 = __commonJS({
       /* | */
       CHAR_ZERO_WIDTH_NOBREAK_SPACE: 65279,
       /* \uFEFF */
-      SEP: path46.sep,
+      SEP: path48.sep,
       /**
        * Create EXTGLOB_CHARS
        */
@@ -51377,7 +51377,7 @@ var require_constants4 = __commonJS({
 var require_utils5 = __commonJS({
   "node_modules/picomatch/lib/utils.js"(exports2) {
     "use strict";
-    var path46 = require("path");
+    var path48 = require("path");
     var win32 = process.platform === "win32";
     var {
       REGEX_BACKSLASH,
@@ -51406,7 +51406,7 @@ var require_utils5 = __commonJS({
       if (options && typeof options.windows === "boolean") {
         return options.windows;
       }
-      return win32 === true || path46.sep === "\\";
+      return win32 === true || path48.sep === "\\";
     };
     exports2.escapeLast = (input, char, lastIdx) => {
       const idx = input.lastIndexOf(char, lastIdx);
@@ -52770,7 +52770,7 @@ var require_parse3 = __commonJS({
 var require_picomatch = __commonJS({
   "node_modules/picomatch/lib/picomatch.js"(exports2, module2) {
     "use strict";
-    var path46 = require("path");
+    var path48 = require("path");
     var scan = require_scan();
     var parse4 = require_parse3();
     var utils = require_utils5();
@@ -52855,7 +52855,7 @@ var require_picomatch = __commonJS({
     };
     picomatch.matchBase = (input, glob, options, posix = utils.isWindows(options)) => {
       const regex = glob instanceof RegExp ? glob : picomatch.makeRe(glob, options);
-      return regex.test(path46.basename(input));
+      return regex.test(path48.basename(input));
     };
     picomatch.isMatch = (str, patterns, options) => picomatch(patterns, options)(str);
     picomatch.parse = (pattern, options) => {
@@ -53082,7 +53082,7 @@ var require_pattern = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.isAbsolute = exports2.partitionAbsoluteAndRelative = exports2.removeDuplicateSlashes = exports2.matchAny = exports2.convertPatternsToRe = exports2.makeRe = exports2.getPatternParts = exports2.expandBraceExpansion = exports2.expandPatternsWithBraceExpansion = exports2.isAffectDepthOfReadingPattern = exports2.endsWithSlashGlobStar = exports2.hasGlobStar = exports2.getBaseDirectory = exports2.isPatternRelatedToParentDirectory = exports2.getPatternsOutsideCurrentDirectory = exports2.getPatternsInsideCurrentDirectory = exports2.getPositivePatterns = exports2.getNegativePatterns = exports2.isPositivePattern = exports2.isNegativePattern = exports2.convertToNegativePattern = exports2.convertToPositivePattern = exports2.isDynamicPattern = exports2.isStaticPattern = void 0;
-    var path46 = require("path");
+    var path48 = require("path");
     var globParent = require_glob_parent();
     var micromatch = require_micromatch();
     var GLOBSTAR = "**";
@@ -53177,7 +53177,7 @@ var require_pattern = __commonJS({
     }
     exports2.endsWithSlashGlobStar = endsWithSlashGlobStar;
     function isAffectDepthOfReadingPattern(pattern) {
-      const basename = path46.basename(pattern);
+      const basename = path48.basename(pattern);
       return endsWithSlashGlobStar(pattern) || isStaticPattern(basename);
     }
     exports2.isAffectDepthOfReadingPattern = isAffectDepthOfReadingPattern;
@@ -53235,7 +53235,7 @@ var require_pattern = __commonJS({
     }
     exports2.partitionAbsoluteAndRelative = partitionAbsoluteAndRelative;
     function isAbsolute(pattern) {
-      return path46.isAbsolute(pattern);
+      return path48.isAbsolute(pattern);
     }
     exports2.isAbsolute = isAbsolute;
   }
@@ -53412,8 +53412,8 @@ var require_utils6 = __commonJS({
     exports2.errno = errno;
     var fs38 = require_fs();
     exports2.fs = fs38;
-    var path46 = require_path();
-    exports2.path = path46;
+    var path48 = require_path();
+    exports2.path = path48;
     var pattern = require_pattern();
     exports2.pattern = pattern;
     var stream4 = require_stream3();
@@ -53525,8 +53525,8 @@ var require_async = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.read = void 0;
-    function read(path46, settings, callback) {
-      settings.fs.lstat(path46, (lstatError, lstat) => {
+    function read(path48, settings, callback) {
+      settings.fs.lstat(path48, (lstatError, lstat) => {
         if (lstatError !== null) {
           callFailureCallback(callback, lstatError);
           return;
@@ -53535,7 +53535,7 @@ var require_async = __commonJS({
           callSuccessCallback(callback, lstat);
           return;
         }
-        settings.fs.stat(path46, (statError, stat) => {
+        settings.fs.stat(path48, (statError, stat) => {
           if (statError !== null) {
             if (settings.throwErrorOnBrokenSymbolicLink) {
               callFailureCallback(callback, statError);
@@ -53567,13 +53567,13 @@ var require_sync = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.read = void 0;
-    function read(path46, settings) {
-      const lstat = settings.fs.lstatSync(path46);
+    function read(path48, settings) {
+      const lstat = settings.fs.lstatSync(path48);
       if (!lstat.isSymbolicLink() || !settings.followSymbolicLink) {
         return lstat;
       }
       try {
-        const stat = settings.fs.statSync(path46);
+        const stat = settings.fs.statSync(path48);
         if (settings.markSymbolicLink) {
           stat.isSymbolicLink = () => true;
         }
@@ -53644,17 +53644,17 @@ var require_out = __commonJS({
     var sync = require_sync();
     var settings_1 = require_settings();
     exports2.Settings = settings_1.default;
-    function stat(path46, optionsOrSettingsOrCallback, callback) {
+    function stat(path48, optionsOrSettingsOrCallback, callback) {
       if (typeof optionsOrSettingsOrCallback === "function") {
-        async.read(path46, getSettings(), optionsOrSettingsOrCallback);
+        async.read(path48, getSettings(), optionsOrSettingsOrCallback);
         return;
       }
-      async.read(path46, getSettings(optionsOrSettingsOrCallback), callback);
+      async.read(path48, getSettings(optionsOrSettingsOrCallback), callback);
     }
     exports2.stat = stat;
-    function statSync(path46, optionsOrSettings) {
+    function statSync(path48, optionsOrSettings) {
       const settings = getSettings(optionsOrSettings);
-      return sync.read(path46, settings);
+      return sync.read(path48, settings);
     }
     exports2.statSync = statSync;
     function getSettings(settingsOrOptions = {}) {
@@ -53872,16 +53872,16 @@ var require_async2 = __commonJS({
           return;
         }
         const tasks = names.map((name28) => {
-          const path46 = common.joinPathSegments(directory, name28, settings.pathSegmentSeparator);
+          const path48 = common.joinPathSegments(directory, name28, settings.pathSegmentSeparator);
           return (done) => {
-            fsStat.stat(path46, settings.fsStatSettings, (error73, stats) => {
+            fsStat.stat(path48, settings.fsStatSettings, (error73, stats) => {
               if (error73 !== null) {
                 done(error73);
                 return;
               }
               const entry = {
                 name: name28,
-                path: path46,
+                path: path48,
                 dirent: utils.fs.createDirentFromStats(name28, stats)
               };
               if (settings.stats) {
@@ -53999,7 +53999,7 @@ var require_settings2 = __commonJS({
   "node_modules/@nodelib/fs.scandir/out/settings.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
-    var path46 = require("path");
+    var path48 = require("path");
     var fsStat = require_out();
     var fs38 = require_fs4();
     var Settings = class {
@@ -54007,7 +54007,7 @@ var require_settings2 = __commonJS({
         this._options = _options;
         this.followSymbolicLinks = this._getValue(this._options.followSymbolicLinks, false);
         this.fs = fs38.createFileSystemAdapter(this._options.fs);
-        this.pathSegmentSeparator = this._getValue(this._options.pathSegmentSeparator, path46.sep);
+        this.pathSegmentSeparator = this._getValue(this._options.pathSegmentSeparator, path48.sep);
         this.stats = this._getValue(this._options.stats, false);
         this.throwErrorOnBrokenSymbolicLink = this._getValue(this._options.throwErrorOnBrokenSymbolicLink, true);
         this.fsStatSettings = new fsStat.Settings({
@@ -54034,17 +54034,17 @@ var require_out2 = __commonJS({
     var sync = require_sync2();
     var settings_1 = require_settings2();
     exports2.Settings = settings_1.default;
-    function scandir(path46, optionsOrSettingsOrCallback, callback) {
+    function scandir(path48, optionsOrSettingsOrCallback, callback) {
       if (typeof optionsOrSettingsOrCallback === "function") {
-        async.read(path46, getSettings(), optionsOrSettingsOrCallback);
+        async.read(path48, getSettings(), optionsOrSettingsOrCallback);
         return;
       }
-      async.read(path46, getSettings(optionsOrSettingsOrCallback), callback);
+      async.read(path48, getSettings(optionsOrSettingsOrCallback), callback);
     }
     exports2.scandir = scandir;
-    function scandirSync(path46, optionsOrSettings) {
+    function scandirSync(path48, optionsOrSettings) {
       const settings = getSettings(optionsOrSettings);
-      return sync.read(path46, settings);
+      return sync.read(path48, settings);
     }
     exports2.scandirSync = scandirSync;
     function getSettings(settingsOrOptions = {}) {
@@ -54691,7 +54691,7 @@ var require_settings3 = __commonJS({
   "node_modules/@nodelib/fs.walk/out/settings.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
-    var path46 = require("path");
+    var path48 = require("path");
     var fsScandir = require_out2();
     var Settings = class {
       constructor(_options = {}) {
@@ -54701,7 +54701,7 @@ var require_settings3 = __commonJS({
         this.deepFilter = this._getValue(this._options.deepFilter, null);
         this.entryFilter = this._getValue(this._options.entryFilter, null);
         this.errorFilter = this._getValue(this._options.errorFilter, null);
-        this.pathSegmentSeparator = this._getValue(this._options.pathSegmentSeparator, path46.sep);
+        this.pathSegmentSeparator = this._getValue(this._options.pathSegmentSeparator, path48.sep);
         this.fsScandirSettings = new fsScandir.Settings({
           followSymbolicLinks: this._options.followSymbolicLinks,
           fs: this._options.fs,
@@ -54763,7 +54763,7 @@ var require_reader2 = __commonJS({
   "node_modules/fast-glob/out/readers/reader.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
-    var path46 = require("path");
+    var path48 = require("path");
     var fsStat = require_out();
     var utils = require_utils6();
     var Reader = class {
@@ -54776,7 +54776,7 @@ var require_reader2 = __commonJS({
         });
       }
       _getFullEntryPath(filepath) {
-        return path46.resolve(this._settings.cwd, filepath);
+        return path48.resolve(this._settings.cwd, filepath);
       }
       _makeEntry(stats, pattern) {
         const entry = {
@@ -55192,7 +55192,7 @@ var require_provider = __commonJS({
   "node_modules/fast-glob/out/providers/provider.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
-    var path46 = require("path");
+    var path48 = require("path");
     var deep_1 = require_deep();
     var entry_1 = require_entry();
     var error_1 = require_error();
@@ -55206,7 +55206,7 @@ var require_provider = __commonJS({
         this.entryTransformer = new entry_2.default(this._settings);
       }
       _getRootDirectory(task) {
-        return path46.resolve(this._settings.cwd, task.base);
+        return path48.resolve(this._settings.cwd, task.base);
       }
       _getReaderOptions(task) {
         const basePath = task.base === "." ? "" : task.base;
@@ -59922,11 +59922,11 @@ var require_baseGet = __commonJS({
     "use strict";
     var castPath2 = require_castPath();
     var toKey2 = require_toKey();
-    function baseGet2(object4, path46) {
-      path46 = castPath2(path46, object4);
-      var index = 0, length = path46.length;
+    function baseGet2(object4, path48) {
+      path48 = castPath2(path48, object4);
+      var index = 0, length = path48.length;
       while (object4 != null && index < length) {
-        object4 = object4[toKey2(path46[index++])];
+        object4 = object4[toKey2(path48[index++])];
       }
       return index && index == length ? object4 : void 0;
     }
@@ -59939,8 +59939,8 @@ var require_get2 = __commonJS({
   "node_modules/lodash/get.js"(exports2, module2) {
     "use strict";
     var baseGet2 = require_baseGet();
-    function get2(object4, path46, defaultValue) {
-      var result = object4 == null ? void 0 : baseGet2(object4, path46);
+    function get2(object4, path48, defaultValue) {
+      var result = object4 == null ? void 0 : baseGet2(object4, path48);
       return result === void 0 ? defaultValue : result;
     }
     module2.exports = get2;
@@ -60530,33 +60530,33 @@ var require_fs5 = __commonJS({
     var fs38 = require("fs");
     var flatten = require_flatten();
     var os2 = require("os");
-    var path46 = require("path");
+    var path48 = require("path");
     var { promisify: promisify7 } = require("util");
     var stat = promisify7(fs38.stat);
-    var readFile5 = promisify7(fs38.readFile);
-    var writeFile8 = promisify7(fs38.writeFile);
+    var readFile7 = promisify7(fs38.readFile);
+    var writeFile9 = promisify7(fs38.writeFile);
     var readdir = promisify7(fs38.readdir);
-    var mkdir8 = promisify7(fs38.mkdir);
-    function existsSync4(path47) {
+    var mkdir10 = promisify7(fs38.mkdir);
+    function existsSync4(path49) {
       try {
-        fs38.accessSync(path47);
+        fs38.accessSync(path49);
         return true;
       } catch (e) {
         return false;
       }
     }
     function createTemp() {
-      return promisify7(fs38.mkdtemp)(`${os2.tmpdir()}${path46.sep}`);
+      return promisify7(fs38.mkdtemp)(`${os2.tmpdir()}${path48.sep}`);
     }
     function ensureDirectoryExists(dir) {
-      return stat(dir).catch(() => mkdir8(dir, { recursive: true }));
+      return stat(dir).catch(() => mkdir10(dir, { recursive: true }));
     }
     async function getFilepathsInFolder(dir, recursive = false) {
       const pathsList = await readdir(dir);
       return flatten(
         await Promise.all(
           pathsList.sort().map(async (currentPath) => {
-            const currentFile = path46.resolve(dir, currentPath);
+            const currentFile = path48.resolve(dir, currentPath);
             const statFile = await stat(currentFile);
             if (statFile && statFile.isDirectory()) {
               if (recursive) {
@@ -60573,8 +60573,8 @@ var require_fs5 = __commonJS({
       existsSync: existsSync4,
       stat,
       readdir,
-      readFile: readFile5,
-      writeFile: writeFile8,
+      readFile: readFile7,
+      writeFile: writeFile9,
       createTemp,
       ensureDirectoryExists,
       getFilepathsInFolder
@@ -60587,16 +60587,16 @@ var require_template2 = __commonJS({
   "node_modules/knex/lib/migrations/util/template.js"(exports2, module2) {
     "use strict";
     var template = require_template();
-    var { readFile: readFile5, writeFile: writeFile8 } = require_fs5();
+    var { readFile: readFile7, writeFile: writeFile9 } = require_fs5();
     var jsSourceTemplate = (content, options) => template(content, {
       interpolate: /<%=([\s\S]+?)%>/g,
       ...options
     });
     var jsFileTemplate = async (filePath, options) => {
-      const contentBuffer = await readFile5(filePath);
+      const contentBuffer = await readFile7(filePath);
       return jsSourceTemplate(contentBuffer.toString(), options);
     };
-    var writeJsFileUsingTemplate = async (targetFilePath, sourceFilePath, options, variables) => writeFile8(
+    var writeJsFileUsingTemplate = async (targetFilePath, sourceFilePath, options, variables) => writeFile9(
       targetFilePath,
       (await jsFileTemplate(sourceFilePath, options))(variables)
     );
@@ -61042,11 +61042,11 @@ var require_hasPath = __commonJS({
     var isIndex2 = require_isIndex();
     var isLength2 = require_isLength();
     var toKey2 = require_toKey();
-    function hasPath2(object4, path46, hasFunc) {
-      path46 = castPath2(path46, object4);
-      var index = -1, length = path46.length, result = false;
+    function hasPath2(object4, path48, hasFunc) {
+      path48 = castPath2(path48, object4);
+      var index = -1, length = path48.length, result = false;
       while (++index < length) {
-        var key = toKey2(path46[index]);
+        var key = toKey2(path48[index]);
         if (!(result = object4 != null && hasFunc(object4, key))) {
           break;
         }
@@ -61068,8 +61068,8 @@ var require_hasIn = __commonJS({
     "use strict";
     var baseHasIn2 = require_baseHasIn();
     var hasPath2 = require_hasPath();
-    function hasIn2(object4, path46) {
-      return object4 != null && hasPath2(object4, path46, baseHasIn2);
+    function hasIn2(object4, path48) {
+      return object4 != null && hasPath2(object4, path48, baseHasIn2);
     }
     module2.exports = hasIn2;
   }
@@ -61088,13 +61088,13 @@ var require_baseMatchesProperty = __commonJS({
     var toKey2 = require_toKey();
     var COMPARE_PARTIAL_FLAG7 = 1;
     var COMPARE_UNORDERED_FLAG5 = 2;
-    function baseMatchesProperty2(path46, srcValue) {
-      if (isKey2(path46) && isStrictComparable2(srcValue)) {
-        return matchesStrictComparable2(toKey2(path46), srcValue);
+    function baseMatchesProperty2(path48, srcValue) {
+      if (isKey2(path48) && isStrictComparable2(srcValue)) {
+        return matchesStrictComparable2(toKey2(path48), srcValue);
       }
       return function(object4) {
-        var objValue = get2(object4, path46);
-        return objValue === void 0 && objValue === srcValue ? hasIn2(object4, path46) : baseIsEqual2(srcValue, objValue, COMPARE_PARTIAL_FLAG7 | COMPARE_UNORDERED_FLAG5);
+        var objValue = get2(object4, path48);
+        return objValue === void 0 && objValue === srcValue ? hasIn2(object4, path48) : baseIsEqual2(srcValue, objValue, COMPARE_PARTIAL_FLAG7 | COMPARE_UNORDERED_FLAG5);
       };
     }
     module2.exports = baseMatchesProperty2;
@@ -61119,9 +61119,9 @@ var require_basePropertyDeep = __commonJS({
   "node_modules/lodash/_basePropertyDeep.js"(exports2, module2) {
     "use strict";
     var baseGet2 = require_baseGet();
-    function basePropertyDeep2(path46) {
+    function basePropertyDeep2(path48) {
       return function(object4) {
-        return baseGet2(object4, path46);
+        return baseGet2(object4, path48);
       };
     }
     module2.exports = basePropertyDeep2;
@@ -61136,8 +61136,8 @@ var require_property = __commonJS({
     var basePropertyDeep2 = require_basePropertyDeep();
     var isKey2 = require_isKey();
     var toKey2 = require_toKey();
-    function property2(path46) {
-      return isKey2(path46) ? baseProperty2(toKey2(path46)) : basePropertyDeep2(path46);
+    function property2(path48) {
+      return isKey2(path48) ? baseProperty2(toKey2(path48)) : basePropertyDeep2(path48);
     }
     module2.exports = property2;
   }
@@ -61396,10 +61396,10 @@ var require_sortBy = __commonJS({
 var require_is_node_modules = __commonJS({
   "node_modules/get-package-type/is-node-modules.cjs"(exports2, module2) {
     "use strict";
-    var path46 = require("path");
+    var path48 = require("path");
     function isNodeModules(directory) {
-      let basename = path46.basename(directory);
-      if (path46.sep === "\\") {
+      let basename = path48.basename(directory);
+      if (path48.sep === "\\") {
         basename = basename.toLowerCase();
       }
       return basename === "node_modules";
@@ -61420,9 +61420,9 @@ var require_cache = __commonJS({
 var require_async7 = __commonJS({
   "node_modules/get-package-type/async.cjs"(exports2, module2) {
     "use strict";
-    var path46 = require("path");
+    var path48 = require("path");
     var { promisify: promisify7 } = require("util");
-    var readFile5 = promisify7(require("fs").readFile);
+    var readFile7 = promisify7(require("fs").readFile);
     var isNodeModules = require_is_node_modules();
     var resultsCache = require_cache();
     var promiseCache = /* @__PURE__ */ new Map();
@@ -61431,10 +61431,10 @@ var require_async7 = __commonJS({
         return "commonjs";
       }
       try {
-        return JSON.parse(await readFile5(path46.resolve(directory, "package.json"))).type || "commonjs";
+        return JSON.parse(await readFile7(path48.resolve(directory, "package.json"))).type || "commonjs";
       } catch (_) {
       }
-      const parent = path46.dirname(directory);
+      const parent = path48.dirname(directory);
       if (parent === directory) {
         return "commonjs";
       }
@@ -61455,7 +61455,7 @@ var require_async7 = __commonJS({
       return result;
     }
     function getPackageType(filename) {
-      return getDirectoryType(path46.resolve(path46.dirname(filename)));
+      return getDirectoryType(path48.resolve(path48.dirname(filename)));
     }
     module2.exports = getPackageType;
   }
@@ -61465,7 +61465,7 @@ var require_async7 = __commonJS({
 var require_sync7 = __commonJS({
   "node_modules/get-package-type/sync.cjs"(exports2, module2) {
     "use strict";
-    var path46 = require("path");
+    var path48 = require("path");
     var { readFileSync: readFileSync2 } = require("fs");
     var isNodeModules = require_is_node_modules();
     var resultsCache = require_cache();
@@ -61474,10 +61474,10 @@ var require_sync7 = __commonJS({
         return "commonjs";
       }
       try {
-        return JSON.parse(readFileSync2(path46.resolve(directory, "package.json"))).type || "commonjs";
+        return JSON.parse(readFileSync2(path48.resolve(directory, "package.json"))).type || "commonjs";
       } catch (_) {
       }
-      const parent = path46.dirname(directory);
+      const parent = path48.dirname(directory);
       if (parent === directory) {
         return "commonjs";
       }
@@ -61492,7 +61492,7 @@ var require_sync7 = __commonJS({
       return result;
     }
     function getPackageTypeSync(filename) {
-      return getDirectoryType(path46.resolve(path46.dirname(filename)));
+      return getDirectoryType(path48.resolve(path48.dirname(filename)));
     }
     module2.exports = getPackageTypeSync;
   }
@@ -61535,7 +61535,7 @@ var require_import_file = __commonJS({
 var require_MigrationsLoader = __commonJS({
   "node_modules/knex/lib/migrations/common/MigrationsLoader.js"(exports2, module2) {
     "use strict";
-    var path46 = require("path");
+    var path48 = require("path");
     var DEFAULT_LOAD_EXTENSIONS = Object.freeze([
       ".co",
       ".coffee",
@@ -61557,8 +61557,8 @@ var require_MigrationsLoader = __commonJS({
         this.loadExtensions = loadExtensions || DEFAULT_LOAD_EXTENSIONS;
       }
       getFile(migrationsInfo) {
-        const absoluteDir = path46.resolve(process.cwd(), migrationsInfo.directory);
-        const _path = path46.join(absoluteDir, migrationsInfo.file);
+        const absoluteDir = path48.resolve(process.cwd(), migrationsInfo.directory);
+        const _path = path48.join(absoluteDir, migrationsInfo.file);
         const importFile = require_import_file();
         return importFile(_path);
       }
@@ -61574,7 +61574,7 @@ var require_MigrationsLoader = __commonJS({
 var require_fs_migrations = __commonJS({
   "node_modules/knex/lib/migrations/migrate/sources/fs-migrations.js"(exports2, module2) {
     "use strict";
-    var path46 = require("path");
+    var path48 = require("path");
     var sortBy = require_sortBy();
     var { readdir } = require_fs5();
     var { AbstractMigrationsLoader } = require_MigrationsLoader();
@@ -61585,7 +61585,7 @@ var require_fs_migrations = __commonJS({
        */
       getMigrations(loadExtensions) {
         const readMigrationsPromises = this.migrationsPaths.map((configDir) => {
-          const absoluteDir = path46.resolve(process.cwd(), configDir);
+          const absoluteDir = path48.resolve(process.cwd(), configDir);
           return readdir(absoluteDir).then((files) => ({
             files,
             configDir,
@@ -61626,7 +61626,7 @@ var require_fs_migrations = __commonJS({
     function filterMigrations(migrationSource, migrations, loadExtensions) {
       return migrations.filter((migration) => {
         const migrationName = migrationSource.getMigrationName(migration);
-        const extension = path46.extname(migrationName);
+        const extension = path48.extname(migrationName);
         return loadExtensions.includes(extension);
       });
     }
@@ -61988,7 +61988,7 @@ var require_timestamp = __commonJS({
 var require_MigrationGenerator = __commonJS({
   "node_modules/knex/lib/migrations/migrate/MigrationGenerator.js"(exports2, module2) {
     "use strict";
-    var path46 = require("path");
+    var path48 = require("path");
     var { writeJsFileUsingTemplate } = require_template2();
     var { getMergedConfig } = require_migrator_configuration_merger();
     var { ensureDirectoryExists } = require_fs5();
@@ -62017,7 +62017,7 @@ var require_MigrationGenerator = __commonJS({
         return Promise.all(promises6);
       }
       _getStubPath() {
-        return this.config.stub || path46.join(__dirname, "stub", this.config.extension + ".stub");
+        return this.config.stub || path48.join(__dirname, "stub", this.config.extension + ".stub");
       }
       _getNewMigrationName(name28) {
         if (name28[0] === "-") name28 = name28.slice(1);
@@ -62027,7 +62027,7 @@ var require_MigrationGenerator = __commonJS({
         const fileName = this._getNewMigrationName(name28);
         const dirs = this._absoluteConfigDirs();
         const dir = dirs.slice(-1)[0];
-        return path46.join(dir, fileName);
+        return path48.join(dir, fileName);
       }
       // Write a new migration to disk, using the config and generated filename,
       // passing any `variables` given in the config to the template.
@@ -62049,7 +62049,7 @@ var require_MigrationGenerator = __commonJS({
               "Failed to resolve config file, knex cannot determine where to generate migrations"
             );
           }
-          return path46.resolve(process.cwd(), directory);
+          return path48.resolve(process.cwd(), directory);
         });
       }
     };
@@ -62691,13 +62691,13 @@ var require_includes = __commonJS({
 var require_fs_seeds = __commonJS({
   "node_modules/knex/lib/migrations/seed/sources/fs-seeds.js"(exports2, module2) {
     "use strict";
-    var path46 = require("path");
+    var path48 = require("path");
     var flatten = require_flatten();
     var includes = require_includes();
     var { AbstractMigrationsLoader } = require_MigrationsLoader();
     var { getFilepathsInFolder } = require_fs5();
     var filterByLoadExtensions = (extensions) => (value) => {
-      const extension = path46.extname(value);
+      const extension = path48.extname(value);
       return includes(extensions, extension);
     };
     var FsSeeds = class extends AbstractMigrationsLoader {
@@ -62709,7 +62709,7 @@ var require_fs_seeds = __commonJS({
               "Empty value passed as a directory for Seeder, this is not supported."
             );
           }
-          return path46.resolve(process.cwd(), directory);
+          return path48.resolve(process.cwd(), directory);
         });
       }
       async getSeeds(config3) {
@@ -62726,7 +62726,7 @@ var require_fs_seeds = __commonJS({
           files.sort();
         }
         if (specific) {
-          files = files.filter((file3) => path46.basename(file3) === specific);
+          files = files.filter((file3) => path48.basename(file3) === specific);
           if (files.length === 0) {
             throw new Error(
               `Invalid argument provided: the specific seed "${specific}" does not exist.`
@@ -62803,7 +62803,7 @@ var require_seeder_configuration_merger = __commonJS({
 var require_Seeder = __commonJS({
   "node_modules/knex/lib/migrations/seed/Seeder.js"(exports2, module2) {
     "use strict";
-    var path46 = require("path");
+    var path48 = require("path");
     var { ensureDirectoryExists } = require_fs5();
     var { writeJsFileUsingTemplate } = require_template2();
     var { yyyymmddhhmmss } = require_timestamp();
@@ -62854,7 +62854,7 @@ var require_Seeder = __commonJS({
         return filepath;
       }
       _getStubPath() {
-        return this.config.stub || path46.join(__dirname, "stub", this.config.extension + ".stub");
+        return this.config.stub || path48.join(__dirname, "stub", this.config.extension + ".stub");
       }
       _getNewStubFileName(name28) {
         if (name28[0] === "-") name28 = name28.slice(1);
@@ -62869,7 +62869,7 @@ var require_Seeder = __commonJS({
           this.config.logger
         );
         const dir = dirs.slice(-1)[0];
-        return path46.join(dir, fileName);
+        return path48.join(dir, fileName);
       }
       // Write a new seed to disk, using the config and generated filename,
       // passing any `variables` given in the config to the template.
@@ -66115,11 +66115,11 @@ var require_querybuilder = __commonJS({
       }
       jsonExtract() {
         const column = arguments[0];
-        let path46;
+        let path48;
         let alias;
         let singleValue = true;
         if (arguments.length >= 2) {
-          path46 = arguments[1];
+          path48 = arguments[1];
         }
         if (arguments.length >= 3) {
           alias = arguments[2];
@@ -66132,32 +66132,32 @@ var require_querybuilder = __commonJS({
         }
         return this._json("jsonExtract", {
           column,
-          path: path46,
+          path: path48,
           alias,
           singleValue
           // boolean used only in MSSQL to use function for extract value instead of object/array.
         });
       }
-      jsonSet(column, path46, value, alias) {
+      jsonSet(column, path48, value, alias) {
         return this._json("jsonSet", {
           column,
-          path: path46,
+          path: path48,
           value,
           alias
         });
       }
-      jsonInsert(column, path46, value, alias) {
+      jsonInsert(column, path48, value, alias) {
         return this._json("jsonInsert", {
           column,
-          path: path46,
+          path: path48,
           value,
           alias
         });
       }
-      jsonRemove(column, path46, alias) {
+      jsonRemove(column, path48, alias) {
         return this._json("jsonRemove", {
           column,
-          path: path46,
+          path: path48,
           alias
         });
       }
@@ -66196,12 +66196,12 @@ var require_querybuilder = __commonJS({
       orWhereNotJsonObject(column, value) {
         return this._bool("or").whereNotJsonObject(column, value);
       }
-      whereJsonPath(column, path46, operator, value) {
-        this._whereJsonWrappedValue("whereJsonPath", column, value, operator, path46);
+      whereJsonPath(column, path48, operator, value) {
+        this._whereJsonWrappedValue("whereJsonPath", column, value, operator, path48);
         return this;
       }
-      orWhereJsonPath(column, path46, operator, value) {
-        return this._bool("or").whereJsonPath(column, path46, operator, value);
+      orWhereJsonPath(column, path48, operator, value) {
+        return this._bool("or").whereJsonPath(column, path48, operator, value);
       }
       // Json superset wheres
       whereJsonSupersetOf(column, value) {
@@ -67096,8 +67096,8 @@ var require_has = __commonJS({
     "use strict";
     var baseHas = require_baseHas();
     var hasPath2 = require_hasPath();
-    function has(object4, path46) {
-      return object4 != null && hasPath2(object4, path46, baseHas);
+    function has(object4, path48) {
+      return object4 != null && hasPath2(object4, path48, baseHas);
     }
     module2.exports = has;
   }
@@ -67128,14 +67128,14 @@ var require_baseSet = __commonJS({
     var isIndex2 = require_isIndex();
     var isObject5 = require_isObject();
     var toKey2 = require_toKey();
-    function baseSet(object4, path46, value, customizer) {
+    function baseSet(object4, path48, value, customizer) {
       if (!isObject5(object4)) {
         return object4;
       }
-      path46 = castPath2(path46, object4);
-      var index = -1, length = path46.length, lastIndex = length - 1, nested = object4;
+      path48 = castPath2(path48, object4);
+      var index = -1, length = path48.length, lastIndex = length - 1, nested = object4;
       while (nested != null && ++index < length) {
-        var key = toKey2(path46[index]), newValue = value;
+        var key = toKey2(path48[index]), newValue = value;
         if (key === "__proto__" || key === "constructor" || key === "prototype") {
           return object4;
         }
@@ -67143,7 +67143,7 @@ var require_baseSet = __commonJS({
           var objValue = nested[key];
           newValue = customizer ? customizer(objValue, key, nested) : void 0;
           if (newValue === void 0) {
-            newValue = isObject5(objValue) ? objValue : isIndex2(path46[index + 1]) ? [] : {};
+            newValue = isObject5(objValue) ? objValue : isIndex2(path48[index + 1]) ? [] : {};
           }
         }
         assignValue(nested, key, newValue);
@@ -67165,9 +67165,9 @@ var require_basePickBy = __commonJS({
     function basePickBy(object4, paths, predicate) {
       var index = -1, length = paths.length, result = {};
       while (++index < length) {
-        var path46 = paths[index], value = baseGet2(object4, path46);
-        if (predicate(value, path46)) {
-          baseSet(result, castPath2(path46, object4), value);
+        var path48 = paths[index], value = baseGet2(object4, path48);
+        if (predicate(value, path48)) {
+          baseSet(result, castPath2(path48, object4), value);
         }
       }
       return result;
@@ -67192,8 +67192,8 @@ var require_pickBy = __commonJS({
         return [prop];
       });
       predicate = baseIteratee2(predicate);
-      return basePickBy(object4, props, function(value, path46) {
-        return predicate(value, path46[0]);
+      return basePickBy(object4, props, function(value, path48) {
+        return predicate(value, path48[0]);
       });
     }
     module2.exports = pickBy;
@@ -74308,26 +74308,26 @@ var require_postgres = __commonJS({
         });
       }
       setSchemaSearchPath(connection, searchPath) {
-        let path46 = searchPath || this.searchPath;
-        if (!path46) return Promise.resolve(true);
-        if (!Array.isArray(path46) && !isString2(path46)) {
+        let path48 = searchPath || this.searchPath;
+        if (!path48) return Promise.resolve(true);
+        if (!Array.isArray(path48) && !isString2(path48)) {
           throw new TypeError(
-            `knex: Expected searchPath to be Array/String, got: ${typeof path46}`
+            `knex: Expected searchPath to be Array/String, got: ${typeof path48}`
           );
         }
-        if (isString2(path46)) {
-          if (path46.includes(",")) {
-            const parts = path46.split(",");
+        if (isString2(path48)) {
+          if (path48.includes(",")) {
+            const parts = path48.split(",");
             const arraySyntax = `[${parts.map((searchPath2) => `'${searchPath2}'`).join(", ")}]`;
             this.logger.warn(
-              `Detected comma in searchPath "${path46}".If you are trying to specify multiple schemas, use Array syntax: ${arraySyntax}`
+              `Detected comma in searchPath "${path48}".If you are trying to specify multiple schemas, use Array syntax: ${arraySyntax}`
             );
           }
-          path46 = [path46];
+          path48 = [path48];
         }
-        path46 = path46.map((schemaName) => `"${schemaName}"`).join(",");
+        path48 = path48.map((schemaName) => `"${schemaName}"`).join(",");
         return new Promise(function(resolver, rejecter) {
-          connection.query(`set search_path to ${path46}`, function(err) {
+          connection.query(`set search_path to ${path48}`, function(err) {
             if (err) return rejecter(err);
             resolver(true);
           });
@@ -77610,7 +77610,7 @@ var require_utils10 = __commonJS({
         }
       }
       generateCombinedName(logger3, postfix, name28, subNames) {
-        const crypto9 = require("crypto");
+        const crypto10 = require("crypto");
         if (!Array.isArray(subNames)) subNames = subNames ? [subNames] : [];
         const table = name28.replace(/\.|-/g, "_");
         const subNamesPart = subNames.join("_");
@@ -77619,7 +77619,7 @@ var require_utils10 = __commonJS({
           logger3.warn(
             `Automatically generated name "${result}" exceeds ${this.limit} character limit for Oracle Database ${this.oracleVersion}. Using base64 encoded sha1 of that name instead.`
           );
-          result = crypto9.createHash("sha1").update(result).digest("base64").replace("=", "");
+          result = crypto10.createHash("sha1").update(result).digest("base64").replace("=", "");
         }
         return result;
       }
@@ -93926,8 +93926,8 @@ var require_JSXTransformer = __commonJS({
         }
         if (this.isAutomaticRuntime) {
           if (this.importProcessor) {
-            for (const [path46, resolvedName] of Object.entries(this.cjsAutomaticModuleNameResolutions)) {
-              prefix += `var ${resolvedName} = require("${path46}");`;
+            for (const [path48, resolvedName] of Object.entries(this.cjsAutomaticModuleNameResolutions)) {
+              prefix += `var ${resolvedName} = require("${path48}");`;
             }
           } else {
             const { createElement: createElementResolution, ...otherResolutions } = this.esmAutomaticImportNameResolutions;
@@ -94120,11 +94120,11 @@ var require_JSXTransformer = __commonJS({
       }
       claimAutoImportedName(funcName, importPathSuffix) {
         if (this.importProcessor) {
-          const path46 = this.jsxImportSource + importPathSuffix;
-          if (!this.cjsAutomaticModuleNameResolutions[path46]) {
-            this.cjsAutomaticModuleNameResolutions[path46] = this.importProcessor.getFreeIdentifierForPath(path46);
+          const path48 = this.jsxImportSource + importPathSuffix;
+          if (!this.cjsAutomaticModuleNameResolutions[path48]) {
+            this.cjsAutomaticModuleNameResolutions[path48] = this.importProcessor.getFreeIdentifierForPath(path48);
           }
-          return `${this.cjsAutomaticModuleNameResolutions[path46]}.${funcName}`;
+          return `${this.cjsAutomaticModuleNameResolutions[path48]}.${funcName}`;
         } else {
           if (!this.esmAutomaticImportNameResolutions[funcName]) {
             this.esmAutomaticImportNameResolutions[funcName] = this.nameManager.claimFreeName(
@@ -94560,7 +94560,7 @@ var require_CJSImportProcessor = __commonJS({
        */
       pruneTypeOnlyImports() {
         this.nonTypeIdentifiers = _getNonTypeIdentifiers.getNonTypeIdentifiers.call(void 0, this.tokens, this.options);
-        for (const [path46, importInfo] of this.importInfoByPath.entries()) {
+        for (const [path48, importInfo] of this.importInfoByPath.entries()) {
           if (importInfo.hasBareImport || importInfo.hasStarExport || importInfo.exportStarNames.length > 0 || importInfo.namedExports.length > 0) {
             continue;
           }
@@ -94570,7 +94570,7 @@ var require_CJSImportProcessor = __commonJS({
             ...importInfo.namedImports.map(({ localName }) => localName)
           ];
           if (names.every((name28) => this.shouldAutomaticallyElideImportedName(name28))) {
-            this.importsToReplace.set(path46, "");
+            this.importsToReplace.set(path48, "");
           }
         }
       }
@@ -94578,7 +94578,7 @@ var require_CJSImportProcessor = __commonJS({
         return this.isTypeScriptTransformEnabled && !this.keepUnusedImports && !this.nonTypeIdentifiers.has(name28);
       }
       generateImportReplacements() {
-        for (const [path46, importInfo] of this.importInfoByPath.entries()) {
+        for (const [path48, importInfo] of this.importInfoByPath.entries()) {
           const {
             defaultNames,
             wildcardNames,
@@ -94588,17 +94588,17 @@ var require_CJSImportProcessor = __commonJS({
             hasStarExport
           } = importInfo;
           if (defaultNames.length === 0 && wildcardNames.length === 0 && namedImports.length === 0 && namedExports.length === 0 && exportStarNames.length === 0 && !hasStarExport) {
-            this.importsToReplace.set(path46, `require('${path46}');`);
+            this.importsToReplace.set(path48, `require('${path48}');`);
             continue;
           }
-          const primaryImportName = this.getFreeIdentifierForPath(path46);
+          const primaryImportName = this.getFreeIdentifierForPath(path48);
           let secondaryImportName;
           if (this.enableLegacyTypeScriptModuleInterop) {
             secondaryImportName = primaryImportName;
           } else {
-            secondaryImportName = wildcardNames.length > 0 ? wildcardNames[0] : this.getFreeIdentifierForPath(path46);
+            secondaryImportName = wildcardNames.length > 0 ? wildcardNames[0] : this.getFreeIdentifierForPath(path48);
           }
-          let requireCode = `var ${primaryImportName} = require('${path46}');`;
+          let requireCode = `var ${primaryImportName} = require('${path48}');`;
           if (wildcardNames.length > 0) {
             for (const wildcardName of wildcardNames) {
               const moduleExpr = this.enableLegacyTypeScriptModuleInterop ? primaryImportName : `${this.helperManager.getHelperName("interopRequireWildcard")}(${primaryImportName})`;
@@ -94626,7 +94626,7 @@ var require_CJSImportProcessor = __commonJS({
               "createStarExport"
             )}(${primaryImportName});`;
           }
-          this.importsToReplace.set(path46, requireCode);
+          this.importsToReplace.set(path48, requireCode);
           for (const defaultName of defaultNames) {
             this.identifierReplacements.set(defaultName, `${secondaryImportName}.default`);
           }
@@ -94635,8 +94635,8 @@ var require_CJSImportProcessor = __commonJS({
           }
         }
       }
-      getFreeIdentifierForPath(path46) {
-        const components = path46.split("/");
+      getFreeIdentifierForPath(path48) {
+        const components = path48.split("/");
         const lastComponent = components[components.length - 1];
         const baseName = lastComponent.replace(/\W/g, "");
         return this.nameManager.claimFreeName(`_${baseName}`);
@@ -94681,8 +94681,8 @@ var require_CJSImportProcessor = __commonJS({
         if (!this.tokens.matches1AtIndex(index, _types.TokenType.string)) {
           throw new Error("Expected string token at the end of import statement.");
         }
-        const path46 = this.tokens.stringValueAtIndex(index);
-        const importInfo = this.getImportInfo(path46);
+        const path48 = this.tokens.stringValueAtIndex(index);
+        const importInfo = this.getImportInfo(path48);
         importInfo.defaultNames.push(...defaultNames);
         importInfo.wildcardNames.push(...wildcardNames);
         importInfo.namedImports.push(...namedImports);
@@ -94749,8 +94749,8 @@ var require_CJSImportProcessor = __commonJS({
         if (!this.tokens.matches1AtIndex(index, _types.TokenType.string)) {
           throw new Error("Expected string token at the end of import statement.");
         }
-        const path46 = this.tokens.stringValueAtIndex(index);
-        const importInfo = this.getImportInfo(path46);
+        const path48 = this.tokens.stringValueAtIndex(index);
+        const importInfo = this.getImportInfo(path48);
         importInfo.namedExports.push(...namedImports);
       }
       preprocessExportStarAtIndex(index) {
@@ -94765,8 +94765,8 @@ var require_CJSImportProcessor = __commonJS({
         if (!this.tokens.matches1AtIndex(index, _types.TokenType.string)) {
           throw new Error("Expected string token at the end of star export statement.");
         }
-        const path46 = this.tokens.stringValueAtIndex(index);
-        const importInfo = this.getImportInfo(path46);
+        const path48 = this.tokens.stringValueAtIndex(index);
+        const importInfo = this.getImportInfo(path48);
         if (exportedName !== null) {
           importInfo.exportStarNames.push(exportedName);
         } else {
@@ -94806,8 +94806,8 @@ var require_CJSImportProcessor = __commonJS({
        * Get a mutable import info object for this path, creating one if it doesn't
        * exist yet.
        */
-      getImportInfo(path46) {
-        const existingInfo = this.importInfoByPath.get(path46);
+      getImportInfo(path48) {
+        const existingInfo = this.importInfoByPath.get(path48);
         if (existingInfo) {
           return existingInfo;
         }
@@ -94820,7 +94820,7 @@ var require_CJSImportProcessor = __commonJS({
           exportStarNames: [],
           hasStarExport: false
         };
-        this.importInfoByPath.set(path46, newInfo);
+        this.importInfoByPath.set(path48, newInfo);
         return newInfo;
       }
       addExportBinding(localName, exportedName) {
@@ -95360,16 +95360,16 @@ var require_resolve_uri_umd = __commonJS({
       }
       function parseFileUrl(input) {
         const match = fileRegex.exec(input);
-        const path46 = match[2];
-        return makeUrl("file:", "", match[1] || "", "", isAbsolutePath(path46) ? path46 : "/" + path46, match[3] || "", match[4] || "");
+        const path48 = match[2];
+        return makeUrl("file:", "", match[1] || "", "", isAbsolutePath(path48) ? path48 : "/" + path48, match[3] || "", match[4] || "");
       }
-      function makeUrl(scheme, user, host, port, path46, query, hash3) {
+      function makeUrl(scheme, user, host, port, path48, query, hash3) {
         return {
           scheme,
           user,
           host,
           port,
-          path: path46,
+          path: path48,
           query,
           hash: hash3,
           type: 7
@@ -95399,11 +95399,11 @@ var require_resolve_uri_umd = __commonJS({
         url4.type = input ? input.startsWith("?") ? 3 : input.startsWith("#") ? 2 : 4 : 1;
         return url4;
       }
-      function stripPathFilename(path46) {
-        if (path46.endsWith("/.."))
-          return path46;
-        const index = path46.lastIndexOf("/");
-        return path46.slice(0, index + 1);
+      function stripPathFilename(path48) {
+        if (path48.endsWith("/.."))
+          return path48;
+        const index = path48.lastIndexOf("/");
+        return path48.slice(0, index + 1);
       }
       function mergePaths(url4, base) {
         normalizePath(base, base.type);
@@ -95441,14 +95441,14 @@ var require_resolve_uri_umd = __commonJS({
           pieces[pointer++] = piece;
           positive++;
         }
-        let path46 = "";
+        let path48 = "";
         for (let i = 1; i < pointer; i++) {
-          path46 += "/" + pieces[i];
+          path48 += "/" + pieces[i];
         }
-        if (!path46 || addTrailingSlash && !path46.endsWith("/..")) {
-          path46 += "/";
+        if (!path48 || addTrailingSlash && !path48.endsWith("/..")) {
+          path48 += "/";
         }
-        url4.path = path46;
+        url4.path = path48;
       }
       function resolve3(input, base) {
         if (!input && !base)
@@ -95489,13 +95489,13 @@ var require_resolve_uri_umd = __commonJS({
           case 3:
             return queryHash;
           case 4: {
-            const path46 = url4.path.slice(1);
-            if (!path46)
+            const path48 = url4.path.slice(1);
+            if (!path48)
               return queryHash || ".";
-            if (isRelative(base || input) && !isRelative(path46)) {
-              return "./" + path46 + queryHash;
+            if (isRelative(base || input) && !isRelative(path48)) {
+              return "./" + path48 + queryHash;
             }
-            return path46 + queryHash;
+            return path48 + queryHash;
           }
           case 5:
             return url4.path + queryHash;
@@ -95595,10 +95595,10 @@ var require_trace_mapping_umd = __commonJS({
       module3.exports = __toCommonJS2(trace_mapping_exports);
       var import_sourcemap_codec = __toESM2(require_sourcemap_codec());
       var import_resolve_uri = __toESM2(require_resolve_uri());
-      function stripFilename(path46) {
-        if (!path46) return "";
-        const index = path46.lastIndexOf("/");
-        return path46.slice(0, index + 1);
+      function stripFilename(path48) {
+        if (!path48) return "";
+        const index = path48.lastIndexOf("/");
+        return path48.slice(0, index + 1);
       }
       function resolver(mapUrl, sourceRoot) {
         const from = stripFilename(mapUrl);
@@ -96807,9 +96807,9 @@ var require_util2 = __commonJS({
       /** @class */
       (function(_super) {
         __extends(VError2, _super);
-        function VError2(path46, message) {
+        function VError2(path48, message) {
           var _this = _super.call(this, message) || this;
-          _this.path = path46;
+          _this.path = path48;
           Object.setPrototypeOf(_this, VError2.prototype);
           return _this;
         }
@@ -96869,26 +96869,26 @@ var require_util2 = __commonJS({
             (_b27 = this._messages).push.apply(_b27, best._messages);
           }
         };
-        DetailContext2.prototype.getError = function(path46) {
+        DetailContext2.prototype.getError = function(path48) {
           var msgParts = [];
           for (var i = this._propNames.length - 1; i >= 0; i--) {
             var p3 = this._propNames[i];
-            path46 += typeof p3 === "number" ? "[" + p3 + "]" : p3 ? "." + p3 : "";
+            path48 += typeof p3 === "number" ? "[" + p3 + "]" : p3 ? "." + p3 : "";
             var m = this._messages[i];
             if (m) {
-              msgParts.push(path46 + " " + m);
+              msgParts.push(path48 + " " + m);
             }
           }
-          return new VError(path46, msgParts.join("; "));
+          return new VError(path48, msgParts.join("; "));
         };
-        DetailContext2.prototype.getErrorDetail = function(path46) {
+        DetailContext2.prototype.getErrorDetail = function(path48) {
           var details = [];
           for (var i = this._propNames.length - 1; i >= 0; i--) {
             var p3 = this._propNames[i];
-            path46 += typeof p3 === "number" ? "[" + p3 + "]" : p3 ? "." + p3 : "";
+            path48 += typeof p3 === "number" ? "[" + p3 + "]" : p3 ? "." + p3 : "";
             var message = this._messages[i];
             if (message) {
-              details.push({ path: path46, message });
+              details.push({ path: path48, message });
             }
           }
           var detail = null;
@@ -97701,8 +97701,8 @@ var require_dist4 = __commonJS({
           this.checkerPlain = this.ttype.getChecker(suite, false);
           this.checkerStrict = this.ttype.getChecker(suite, true);
         }
-        Checker2.prototype.setReportedPath = function(path46) {
-          this._path = path46;
+        Checker2.prototype.setReportedPath = function(path48) {
+          this._path = path48;
         };
         Checker2.prototype.check = function(value) {
           return this._doCheck(this.checkerPlain, value);
@@ -103135,9 +103135,9 @@ var require_CJSImportTransformer = __commonJS({
         if (shouldElideImport) {
           this.tokens.removeToken();
         } else {
-          const path46 = this.tokens.stringValue();
-          this.tokens.replaceTokenTrimmingLeftWhitespace(this.importProcessor.claimImportCode(path46));
-          this.tokens.appendCode(this.importProcessor.claimImportCode(path46));
+          const path48 = this.tokens.stringValue();
+          this.tokens.replaceTokenTrimmingLeftWhitespace(this.importProcessor.claimImportCode(path48));
+          this.tokens.appendCode(this.importProcessor.claimImportCode(path48));
         }
         _removeMaybeImportAttributes.removeMaybeImportAttributes.call(void 0, this.tokens);
         if (this.tokens.matches1(_types.TokenType.semi)) {
@@ -103717,8 +103717,8 @@ var require_CJSImportTransformer = __commonJS({
         }
         if (this.tokens.matchesContextual(_keywords.ContextualKeyword._from)) {
           this.tokens.removeToken();
-          const path46 = this.tokens.stringValue();
-          this.tokens.replaceTokenTrimmingLeftWhitespace(this.importProcessor.claimImportCode(path46));
+          const path48 = this.tokens.stringValue();
+          this.tokens.replaceTokenTrimmingLeftWhitespace(this.importProcessor.claimImportCode(path48));
           _removeMaybeImportAttributes.removeMaybeImportAttributes.call(void 0, this.tokens);
         } else {
           this.tokens.appendCode(exportStatements.join(" "));
@@ -103732,8 +103732,8 @@ var require_CJSImportTransformer = __commonJS({
         while (!this.tokens.matches1(_types.TokenType.string)) {
           this.tokens.removeToken();
         }
-        const path46 = this.tokens.stringValue();
-        this.tokens.replaceTokenTrimmingLeftWhitespace(this.importProcessor.claimImportCode(path46));
+        const path48 = this.tokens.stringValue();
+        this.tokens.replaceTokenTrimmingLeftWhitespace(this.importProcessor.claimImportCode(path48));
         _removeMaybeImportAttributes.removeMaybeImportAttributes.call(void 0, this.tokens);
         if (this.tokens.matches1(_types.TokenType.semi)) {
           this.tokens.removeToken();
@@ -108328,11 +108328,11 @@ var init_toKey = __esm({
 });
 
 // node_modules/lodash-es/_baseGet.js
-function baseGet(object4, path46) {
-  path46 = castPath_default(path46, object4);
-  var index = 0, length = path46.length;
+function baseGet(object4, path48) {
+  path48 = castPath_default(path48, object4);
+  var index = 0, length = path48.length;
   while (object4 != null && index < length) {
-    object4 = object4[toKey_default(path46[index++])];
+    object4 = object4[toKey_default(path48[index++])];
   }
   return index && index == length ? object4 : void 0;
 }
@@ -108347,8 +108347,8 @@ var init_baseGet = __esm({
 });
 
 // node_modules/lodash-es/get.js
-function get(object4, path46, defaultValue) {
-  var result = object4 == null ? void 0 : baseGet_default(object4, path46);
+function get(object4, path48, defaultValue) {
+  var result = object4 == null ? void 0 : baseGet_default(object4, path48);
   return result === void 0 ? defaultValue : result;
 }
 var get_default;
@@ -109157,11 +109157,11 @@ var init_baseHasIn = __esm({
 });
 
 // node_modules/lodash-es/_hasPath.js
-function hasPath(object4, path46, hasFunc) {
-  path46 = castPath_default(path46, object4);
-  var index = -1, length = path46.length, result = false;
+function hasPath(object4, path48, hasFunc) {
+  path48 = castPath_default(path48, object4);
+  var index = -1, length = path48.length, result = false;
   while (++index < length) {
-    var key = toKey_default(path46[index]);
+    var key = toKey_default(path48[index]);
     if (!(result = object4 != null && hasFunc(object4, key))) {
       break;
     }
@@ -109188,8 +109188,8 @@ var init_hasPath = __esm({
 });
 
 // node_modules/lodash-es/hasIn.js
-function hasIn(object4, path46) {
-  return object4 != null && hasPath_default(object4, path46, baseHasIn_default);
+function hasIn(object4, path48) {
+  return object4 != null && hasPath_default(object4, path48, baseHasIn_default);
 }
 var hasIn_default;
 var init_hasIn = __esm({
@@ -109202,13 +109202,13 @@ var init_hasIn = __esm({
 });
 
 // node_modules/lodash-es/_baseMatchesProperty.js
-function baseMatchesProperty(path46, srcValue) {
-  if (isKey_default(path46) && isStrictComparable_default(srcValue)) {
-    return matchesStrictComparable_default(toKey_default(path46), srcValue);
+function baseMatchesProperty(path48, srcValue) {
+  if (isKey_default(path48) && isStrictComparable_default(srcValue)) {
+    return matchesStrictComparable_default(toKey_default(path48), srcValue);
   }
   return function(object4) {
-    var objValue = get_default(object4, path46);
-    return objValue === void 0 && objValue === srcValue ? hasIn_default(object4, path46) : baseIsEqual_default(srcValue, objValue, COMPARE_PARTIAL_FLAG6 | COMPARE_UNORDERED_FLAG4);
+    var objValue = get_default(object4, path48);
+    return objValue === void 0 && objValue === srcValue ? hasIn_default(object4, path48) : baseIsEqual_default(srcValue, objValue, COMPARE_PARTIAL_FLAG6 | COMPARE_UNORDERED_FLAG4);
   };
 }
 var COMPARE_PARTIAL_FLAG6, COMPARE_UNORDERED_FLAG4, baseMatchesProperty_default;
@@ -109243,9 +109243,9 @@ var init_baseProperty = __esm({
 });
 
 // node_modules/lodash-es/_basePropertyDeep.js
-function basePropertyDeep(path46) {
+function basePropertyDeep(path48) {
   return function(object4) {
-    return baseGet_default(object4, path46);
+    return baseGet_default(object4, path48);
   };
 }
 var basePropertyDeep_default;
@@ -109258,8 +109258,8 @@ var init_basePropertyDeep = __esm({
 });
 
 // node_modules/lodash-es/property.js
-function property(path46) {
-  return isKey_default(path46) ? baseProperty_default(toKey_default(path46)) : basePropertyDeep_default(path46);
+function property(path48) {
+  return isKey_default(path48) ? baseProperty_default(toKey_default(path48)) : basePropertyDeep_default(path48);
 }
 var property_default;
 var init_property = __esm({
@@ -111280,13 +111280,13 @@ var require_ast = __commonJS({
         helperExpression: function helperExpression(node) {
           return node.type === "SubExpression" || (node.type === "MustacheStatement" || node.type === "BlockStatement") && !!(node.params && node.params.length || node.hash);
         },
-        scopedId: function scopedId(path46) {
-          return /^\.|this\b/.test(path46.original);
+        scopedId: function scopedId(path48) {
+          return /^\.|this\b/.test(path48.original);
         },
         // an ID is simple if it only has one part, and that part is not
         // `..` or `this`.
-        simpleId: function simpleId(path46) {
-          return path46.parts.length === 1 && !AST.helpers.scopedId(path46) && !path46.depth;
+        simpleId: function simpleId(path48) {
+          return path48.parts.length === 1 && !AST.helpers.scopedId(path48) && !path48.depth;
         }
       }
     };
@@ -112356,12 +112356,12 @@ var require_helpers4 = __commonJS({
         loc
       };
     }
-    function prepareMustache(path46, params, hash3, open, strip, locInfo) {
+    function prepareMustache(path48, params, hash3, open, strip, locInfo) {
       var escapeFlag = open.charAt(3) || open.charAt(2), escaped = escapeFlag !== "{" && escapeFlag !== "&";
       var decorator = /\*/.test(open);
       return {
         type: decorator ? "Decorator" : "MustacheStatement",
-        path: path46,
+        path: path48,
         params,
         hash: hash3,
         escaped,
@@ -112679,9 +112679,9 @@ var require_compiler3 = __commonJS({
       },
       DecoratorBlock: function DecoratorBlock(decorator) {
         var program = decorator.program && this.compileProgram(decorator.program);
-        var params = this.setupFullMustacheParams(decorator, program, void 0), path46 = decorator.path;
+        var params = this.setupFullMustacheParams(decorator, program, void 0), path48 = decorator.path;
         this.useDecorators = true;
-        this.opcode("registerDecorator", params.length, path46.original);
+        this.opcode("registerDecorator", params.length, path48.original);
       },
       PartialStatement: function PartialStatement(partial3) {
         this.usePartial = true;
@@ -112745,46 +112745,46 @@ var require_compiler3 = __commonJS({
         }
       },
       ambiguousSexpr: function ambiguousSexpr(sexpr, program, inverse) {
-        var path46 = sexpr.path, name28 = path46.parts[0], isBlock = program != null || inverse != null;
-        this.opcode("getContext", path46.depth);
+        var path48 = sexpr.path, name28 = path48.parts[0], isBlock = program != null || inverse != null;
+        this.opcode("getContext", path48.depth);
         this.opcode("pushProgram", program);
         this.opcode("pushProgram", inverse);
-        path46.strict = true;
-        this.accept(path46);
+        path48.strict = true;
+        this.accept(path48);
         this.opcode("invokeAmbiguous", name28, isBlock);
       },
       simpleSexpr: function simpleSexpr(sexpr) {
-        var path46 = sexpr.path;
-        path46.strict = true;
-        this.accept(path46);
+        var path48 = sexpr.path;
+        path48.strict = true;
+        this.accept(path48);
         this.opcode("resolvePossibleLambda");
       },
       helperSexpr: function helperSexpr(sexpr, program, inverse) {
-        var params = this.setupFullMustacheParams(sexpr, program, inverse), path46 = sexpr.path, name28 = path46.parts[0];
+        var params = this.setupFullMustacheParams(sexpr, program, inverse), path48 = sexpr.path, name28 = path48.parts[0];
         if (this.options.knownHelpers[name28]) {
           this.opcode("invokeKnownHelper", params.length, name28);
         } else if (this.options.knownHelpersOnly) {
           throw new _exception2["default"]("You specified knownHelpersOnly, but used the unknown helper " + name28, sexpr);
         } else {
-          path46.strict = true;
-          path46.falsy = true;
-          this.accept(path46);
-          this.opcode("invokeHelper", params.length, path46.original, _ast2["default"].helpers.simpleId(path46));
+          path48.strict = true;
+          path48.falsy = true;
+          this.accept(path48);
+          this.opcode("invokeHelper", params.length, path48.original, _ast2["default"].helpers.simpleId(path48));
         }
       },
-      PathExpression: function PathExpression(path46) {
-        this.addDepth(path46.depth);
-        this.opcode("getContext", path46.depth);
-        var name28 = path46.parts[0], scoped = _ast2["default"].helpers.scopedId(path46), blockParamId = !path46.depth && !scoped && this.blockParamIndex(name28);
+      PathExpression: function PathExpression(path48) {
+        this.addDepth(path48.depth);
+        this.opcode("getContext", path48.depth);
+        var name28 = path48.parts[0], scoped = _ast2["default"].helpers.scopedId(path48), blockParamId = !path48.depth && !scoped && this.blockParamIndex(name28);
         if (blockParamId) {
-          this.opcode("lookupBlockParam", blockParamId, path46.parts);
+          this.opcode("lookupBlockParam", blockParamId, path48.parts);
         } else if (!name28) {
           this.opcode("pushContext");
-        } else if (path46.data) {
+        } else if (path48.data) {
           this.options.data = true;
-          this.opcode("lookupData", path46.depth, path46.parts, path46.strict);
+          this.opcode("lookupData", path48.depth, path48.parts, path48.strict);
         } else {
-          this.opcode("lookupOnContext", path46.parts, path46.falsy, path46.strict, scoped);
+          this.opcode("lookupOnContext", path48.parts, path48.falsy, path48.strict, scoped);
         }
       },
       StringLiteral: function StringLiteral(string5) {
@@ -113137,16 +113137,16 @@ var require_util3 = __commonJS({
     }
     exports2.urlGenerate = urlGenerate;
     function normalize(aPath) {
-      var path46 = aPath;
+      var path48 = aPath;
       var url4 = urlParse(aPath);
       if (url4) {
         if (!url4.path) {
           return aPath;
         }
-        path46 = url4.path;
+        path48 = url4.path;
       }
-      var isAbsolute = exports2.isAbsolute(path46);
-      var parts = path46.split(/\/+/);
+      var isAbsolute = exports2.isAbsolute(path48);
+      var parts = path48.split(/\/+/);
       for (var part, up = 0, i = parts.length - 1; i >= 0; i--) {
         part = parts[i];
         if (part === ".") {
@@ -113163,15 +113163,15 @@ var require_util3 = __commonJS({
           }
         }
       }
-      path46 = parts.join("/");
-      if (path46 === "") {
-        path46 = isAbsolute ? "/" : ".";
+      path48 = parts.join("/");
+      if (path48 === "") {
+        path48 = isAbsolute ? "/" : ".";
       }
       if (url4) {
-        url4.path = path46;
+        url4.path = path48;
         return urlGenerate(url4);
       }
-      return path46;
+      return path48;
     }
     exports2.normalize = normalize;
     function join2(aRoot, aPath) {
@@ -115962,8 +115962,8 @@ var require_printer = __commonJS({
       return this.accept(sexpr.path) + " " + params + hash3;
     };
     PrintVisitor.prototype.PathExpression = function(id) {
-      var path46 = id.parts.join("/");
-      return (id.data ? "@" : "") + "PATH:" + path46;
+      var path48 = id.parts.join("/");
+      return (id.data ? "@" : "") + "PATH:" + path48;
     };
     PrintVisitor.prototype.StringLiteral = function(string5) {
       return '"' + string5.value + '"';
@@ -125858,11 +125858,11 @@ var require_mime_types3 = __commonJS({
       }
       return exts[0];
     }
-    function lookup(path46) {
-      if (!path46 || typeof path46 !== "string") {
+    function lookup(path48) {
+      if (!path48 || typeof path48 !== "string") {
         return false;
       }
-      var extension2 = extname("x." + path46).toLowerCase().substr(1);
+      var extension2 = extname("x." + path48).toLowerCase().substr(1);
       if (!extension2) {
         return false;
       }
@@ -126174,13 +126174,13 @@ var require_form_data = __commonJS({
     "use strict";
     var CombinedStream = require_combined_stream();
     var util4 = require("util");
-    var path46 = require("path");
+    var path48 = require("path");
     var http4 = require("http");
     var https2 = require("https");
     var parseUrl2 = require("url").parse;
     var fs38 = require("fs");
     var Stream = require("stream").Stream;
-    var crypto9 = require("crypto");
+    var crypto10 = require("crypto");
     var mime = require_mime_types3();
     var asynckit = require_asynckit();
     var setToStringTag = require_es_set_tostringtag();
@@ -126302,11 +126302,11 @@ var require_form_data = __commonJS({
     FormData4.prototype._getContentDisposition = function(value, options) {
       var filename;
       if (typeof options.filepath === "string") {
-        filename = path46.normalize(options.filepath).replace(/\\/g, "/");
+        filename = path48.normalize(options.filepath).replace(/\\/g, "/");
       } else if (options.filename || value && (value.name || value.path)) {
-        filename = path46.basename(options.filename || value && (value.name || value.path));
+        filename = path48.basename(options.filename || value && (value.name || value.path));
       } else if (value && value.readable && hasOwn(value, "httpVersion")) {
-        filename = path46.basename(value.client._httpMessage.path || "");
+        filename = path48.basename(value.client._httpMessage.path || "");
       }
       if (filename) {
         return 'filename="' + filename + '"';
@@ -126386,7 +126386,7 @@ var require_form_data = __commonJS({
       return Buffer.concat([dataBuffer, Buffer.from(this._lastBoundary())]);
     };
     FormData4.prototype._generateBoundary = function() {
-      this._boundary = "--------------------------" + crypto9.randomBytes(12).toString("hex");
+      this._boundary = "--------------------------" + crypto10.randomBytes(12).toString("hex");
     };
     FormData4.prototype.getLengthSync = function() {
       var knownLength = this._overheadLength + this._valueLength;
@@ -126504,9 +126504,9 @@ function isVisitable(thing) {
 function removeBrackets(key) {
   return utils_default2.endsWith(key, "[]") ? key.slice(0, -2) : key;
 }
-function renderKey(path46, key, dots) {
-  if (!path46) return key;
-  return path46.concat(key).map(function each(token, i) {
+function renderKey(path48, key, dots) {
+  if (!path48) return key;
+  return path48.concat(key).map(function each(token, i) {
     token = removeBrackets(token);
     return !dots && i ? "[" + token + "]" : token;
   }).join(dots ? "." : "");
@@ -126556,13 +126556,13 @@ function toFormData(obj, formData, options) {
     }
     return value;
   }
-  function defaultVisitor(value, key, path46) {
+  function defaultVisitor(value, key, path48) {
     let arr = value;
     if (utils_default2.isReactNative(formData) && utils_default2.isReactNativeBlob(value)) {
-      formData.append(renderKey(path46, key, dots), convertValue(value));
+      formData.append(renderKey(path48, key, dots), convertValue(value));
       return false;
     }
-    if (value && !path46 && typeof value === "object") {
+    if (value && !path48 && typeof value === "object") {
       if (utils_default2.endsWith(key, "{}")) {
         key = metaTokens ? key : key.slice(0, -2);
         value = JSON.stringify(value);
@@ -126581,7 +126581,7 @@ function toFormData(obj, formData, options) {
     if (isVisitable(value)) {
       return true;
     }
-    formData.append(renderKey(path46, key, dots), convertValue(value));
+    formData.append(renderKey(path48, key, dots), convertValue(value));
     return false;
   }
   const stack = [];
@@ -126590,16 +126590,16 @@ function toFormData(obj, formData, options) {
     convertValue,
     isVisitable
   });
-  function build(value, path46) {
+  function build(value, path48) {
     if (utils_default2.isUndefined(value)) return;
     if (stack.indexOf(value) !== -1) {
-      throw Error("Circular reference detected in " + path46.join("."));
+      throw Error("Circular reference detected in " + path48.join("."));
     }
     stack.push(value);
     utils_default2.forEach(value, function each(el, key) {
-      const result = !(utils_default2.isUndefined(el) || el === null) && visitor.call(formData, el, utils_default2.isString(key) ? key.trim() : key, path46, exposedHelpers);
+      const result = !(utils_default2.isUndefined(el) || el === null) && visitor.call(formData, el, utils_default2.isString(key) ? key.trim() : key, path48, exposedHelpers);
       if (result === true) {
-        build(el, path46 ? path46.concat(key) : [key]);
+        build(el, path48 ? path48.concat(key) : [key]);
       }
     });
     stack.pop();
@@ -126876,7 +126876,7 @@ var init_platform = __esm({
 // node_modules/axios/lib/helpers/toURLEncodedForm.js
 function toURLEncodedForm(data, options) {
   return toFormData_default(data, new platform_default.classes.URLSearchParams(), {
-    visitor: function(value, key, path46, helpers) {
+    visitor: function(value, key, path48, helpers) {
       if (platform_default.isNode && utils_default2.isBuffer(value)) {
         this.append(key, value.toString("base64"));
         return false;
@@ -126914,11 +126914,11 @@ function arrayToObject(arr) {
   return obj;
 }
 function formDataToJSON(formData) {
-  function buildPath(path46, value, target, index) {
-    let name28 = path46[index++];
+  function buildPath(path48, value, target, index) {
+    let name28 = path48[index++];
     if (name28 === "__proto__") return true;
     const isNumericKey = Number.isFinite(+name28);
-    const isLast = index >= path46.length;
+    const isLast = index >= path48.length;
     name28 = !name28 && utils_default2.isArray(target) ? target.length : name28;
     if (isLast) {
       if (utils_default2.hasOwnProp(target, name28)) {
@@ -126931,7 +126931,7 @@ function formDataToJSON(formData) {
     if (!target[name28] || !utils_default2.isObject(target[name28])) {
       target[name28] = [];
     }
-    const result = buildPath(path46, value, target[name28], index);
+    const result = buildPath(path48, value, target[name28], index);
     if (result && utils_default2.isArray(target[name28])) {
       target[name28] = arrayToObject(target[name28]);
     }
@@ -129079,9 +129079,9 @@ var init_http = __esm({
           auth = urlUsername + ":" + urlPassword;
         }
         auth && headers.delete("authorization");
-        let path46;
+        let path48;
         try {
-          path46 = buildURL(
+          path48 = buildURL(
             parsed.pathname + parsed.search,
             config3.params,
             config3.paramsSerializer
@@ -129099,7 +129099,7 @@ var init_http = __esm({
           false
         );
         const options = {
-          path: path46,
+          path: path48,
           method,
           headers: headers.toJSON(),
           agents: { http: config3.httpAgent, https: config3.httpsAgent },
@@ -129363,14 +129363,14 @@ var init_cookies = __esm({
     cookies_default = platform_default.hasStandardBrowserEnv ? (
       // Standard browser envs support document.cookie
       {
-        write(name28, value, expires, path46, domain3, secure, sameSite) {
+        write(name28, value, expires, path48, domain3, secure, sameSite) {
           if (typeof document === "undefined") return;
           const cookie = [`${name28}=${encodeURIComponent(value)}`];
           if (utils_default2.isNumber(expires)) {
             cookie.push(`expires=${new Date(expires).toUTCString()}`);
           }
-          if (utils_default2.isString(path46)) {
-            cookie.push(`path=${path46}`);
+          if (utils_default2.isString(path48)) {
+            cookie.push(`path=${path48}`);
           }
           if (utils_default2.isString(domain3)) {
             cookie.push(`domain=${domain3}`);
@@ -131491,10 +131491,10 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj, path46) {
-  if (!path46)
+function getElementAtPath(obj, path48) {
+  if (!path48)
     return obj;
-  return path46.reduce((acc, key) => acc?.[key], obj);
+  return path48.reduce((acc, key) => acc?.[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys2 = Object.keys(promisesObj);
@@ -131806,11 +131806,11 @@ function aborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path46, issues) {
+function prefixIssues(path48, issues) {
   return issues.map((iss) => {
     var _a31;
     (_a31 = iss).path ?? (_a31.path = []);
-    iss.path.unshift(path46);
+    iss.path.unshift(path48);
     return iss;
   });
 }
@@ -132053,7 +132053,7 @@ function formatError(error73, mapper = (issue3) => issue3.message) {
 }
 function treeifyError(error73, mapper = (issue3) => issue3.message) {
   const result = { errors: [] };
-  const processError = (error74, path46 = []) => {
+  const processError = (error74, path48 = []) => {
     var _a31, _b27;
     for (const issue3 of error74.issues) {
       if (issue3.code === "invalid_union" && issue3.errors.length) {
@@ -132063,7 +132063,7 @@ function treeifyError(error73, mapper = (issue3) => issue3.message) {
       } else if (issue3.code === "invalid_element") {
         processError({ issues: issue3.issues }, issue3.path);
       } else {
-        const fullpath = [...path46, ...issue3.path];
+        const fullpath = [...path48, ...issue3.path];
         if (fullpath.length === 0) {
           result.errors.push(mapper(issue3));
           continue;
@@ -132095,8 +132095,8 @@ function treeifyError(error73, mapper = (issue3) => issue3.message) {
 }
 function toDotPath(_path) {
   const segs = [];
-  const path46 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
-  for (const seg of path46) {
+  const path48 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
+  for (const seg of path48) {
     if (typeof seg === "number")
       segs.push(`[${seg}]`);
     else if (typeof seg === "symbol")
@@ -144860,13 +144860,13 @@ function resolveRef(ref, ctx) {
   if (!ref.startsWith("#")) {
     throw new Error("External $ref is not supported, only local refs (#/...) are allowed");
   }
-  const path46 = ref.slice(1).split("/").filter(Boolean);
-  if (path46.length === 0) {
+  const path48 = ref.slice(1).split("/").filter(Boolean);
+  if (path48.length === 0) {
     return ctx.rootSchema;
   }
   const defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
-  if (path46[0] === defsKey) {
-    const key = path46[1];
+  if (path48[0] === defsKey) {
+    const key = path48[1];
     if (!key || !ctx.defs[key]) {
       throw new Error(`Reference not found: ${ref}`);
     }
@@ -146048,8 +146048,8 @@ var init_parseUtil = __esm({
     init_errors3();
     init_en2();
     makeIssue = (params) => {
-      const { data, path: path46, errorMaps, issueData } = params;
-      const fullPath = [...path46, ...issueData.path || []];
+      const { data, path: path48, errorMaps, issueData } = params;
+      const fullPath = [...path48, ...issueData.path || []];
       const fullIssue = {
         ...issueData,
         path: fullPath
@@ -146332,11 +146332,11 @@ var init_types = __esm({
     init_parseUtil();
     init_util2();
     ParseInputLazyPath = class {
-      constructor(parent, value, path46, key) {
+      constructor(parent, value, path48, key) {
         this._cachedPath = [];
         this.parent = parent;
         this.data = value;
-        this._path = path46;
+        this._path = path48;
         this._key = key;
       }
       get path() {
@@ -153639,37 +153639,37 @@ function createOpenAI(options = {}) {
   );
   const createChatModel = (modelId) => new OpenAIChatLanguageModel(modelId, {
     provider: `${providerName}.chat`,
-    url: ({ path: path46 }) => `${baseURL}${path46}`,
+    url: ({ path: path48 }) => `${baseURL}${path48}`,
     headers: getHeaders,
     fetch: options.fetch
   });
   const createCompletionModel = (modelId) => new OpenAICompletionLanguageModel(modelId, {
     provider: `${providerName}.completion`,
-    url: ({ path: path46 }) => `${baseURL}${path46}`,
+    url: ({ path: path48 }) => `${baseURL}${path48}`,
     headers: getHeaders,
     fetch: options.fetch
   });
   const createEmbeddingModel = (modelId) => new OpenAIEmbeddingModel(modelId, {
     provider: `${providerName}.embedding`,
-    url: ({ path: path46 }) => `${baseURL}${path46}`,
+    url: ({ path: path48 }) => `${baseURL}${path48}`,
     headers: getHeaders,
     fetch: options.fetch
   });
   const createImageModel = (modelId) => new OpenAIImageModel(modelId, {
     provider: `${providerName}.image`,
-    url: ({ path: path46 }) => `${baseURL}${path46}`,
+    url: ({ path: path48 }) => `${baseURL}${path48}`,
     headers: getHeaders,
     fetch: options.fetch
   });
   const createTranscriptionModel = (modelId) => new OpenAITranscriptionModel(modelId, {
     provider: `${providerName}.transcription`,
-    url: ({ path: path46 }) => `${baseURL}${path46}`,
+    url: ({ path: path48 }) => `${baseURL}${path48}`,
     headers: getHeaders,
     fetch: options.fetch
   });
   const createSpeechModel = (modelId) => new OpenAISpeechModel(modelId, {
     provider: `${providerName}.speech`,
-    url: ({ path: path46 }) => `${baseURL}${path46}`,
+    url: ({ path: path48 }) => `${baseURL}${path48}`,
     headers: getHeaders,
     fetch: options.fetch
   });
@@ -153684,7 +153684,7 @@ function createOpenAI(options = {}) {
   const createResponsesModel = (modelId) => {
     return new OpenAIResponsesLanguageModel(modelId, {
       provider: `${providerName}.responses`,
-      url: ({ path: path46 }) => `${baseURL}${path46}`,
+      url: ({ path: path48 }) => `${baseURL}${path48}`,
       headers: getHeaders,
       fetch: options.fetch,
       fileIdPrefixes: ["file-"]
@@ -159027,7 +159027,7 @@ function createDeepSeek(options = {}) {
   const createLanguageModel = (modelId) => {
     return new DeepSeekChatLanguageModel(modelId, {
       provider: `deepseek.chat`,
-      url: ({ path: path46 }) => `${baseURL}${path46}`,
+      url: ({ path: path48 }) => `${baseURL}${path48}`,
       headers: getHeaders,
       fetch: options.fetch
     });
@@ -160545,10 +160545,10 @@ function mergeDefs2(...defs) {
 function cloneDef2(schema) {
   return mergeDefs2(schema._zod.def);
 }
-function getElementAtPath2(obj, path46) {
-  if (!path46)
+function getElementAtPath2(obj, path48) {
+  if (!path48)
     return obj;
-  return path46.reduce((acc, key) => acc == null ? void 0 : acc[key], obj);
+  return path48.reduce((acc, key) => acc == null ? void 0 : acc[key], obj);
 }
 function promiseAllObject2(promisesObj) {
   const keys2 = Object.keys(promisesObj);
@@ -160861,12 +160861,12 @@ function aborted2(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues2(path46, issues) {
+function prefixIssues2(path48, issues) {
   return issues.map((iss) => {
     var _a47;
     var _a37;
     (_a47 = (_a37 = iss).path) != null ? _a47 : _a37.path = [];
-    iss.path.unshift(path46);
+    iss.path.unshift(path48);
     return iss;
   });
 }
@@ -161026,7 +161026,7 @@ function formatError2(error482, mapper = (issue22) => issue22.message) {
 }
 function treeifyError2(error482, mapper = (issue22) => issue22.message) {
   const result = { errors: [] };
-  const processError = (error492, path46 = []) => {
+  const processError = (error492, path48 = []) => {
     var _a47, _b27, _c, _d;
     var _a37, _b28;
     for (const issue22 of error492.issues) {
@@ -161037,7 +161037,7 @@ function treeifyError2(error482, mapper = (issue22) => issue22.message) {
       } else if (issue22.code === "invalid_element") {
         processError({ issues: issue22.issues }, issue22.path);
       } else {
-        const fullpath = [...path46, ...issue22.path];
+        const fullpath = [...path48, ...issue22.path];
         if (fullpath.length === 0) {
           result.errors.push(mapper(issue22));
           continue;
@@ -161069,8 +161069,8 @@ function treeifyError2(error482, mapper = (issue22) => issue22.message) {
 }
 function toDotPath2(_path) {
   const segs = [];
-  const path46 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
-  for (const seg of path46) {
+  const path48 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
+  for (const seg of path48) {
     if (typeof seg === "number")
       segs.push(`[${seg}]`);
     else if (typeof seg === "symbol")
@@ -163690,13 +163690,13 @@ function resolveRef2(ref, ctx) {
   if (!ref.startsWith("#")) {
     throw new Error("External $ref is not supported, only local refs (#/...) are allowed");
   }
-  const path46 = ref.slice(1).split("/").filter(Boolean);
-  if (path46.length === 0) {
+  const path48 = ref.slice(1).split("/").filter(Boolean);
+  if (path48.length === 0) {
     return ctx.rootSchema;
   }
   const defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
-  if (path46[0] === defsKey) {
-    const key = path46[1];
+  if (path48[0] === defsKey) {
+    const key = path48[1];
     if (!key || !ctx.defs[key]) {
       throw new Error(`Reference not found: ${ref}`);
     }
@@ -164261,7 +164261,7 @@ function createZhipu(options = {}) {
   });
   const createImageModel = (modelId) => new ZhipuImageModel(modelId, {
     provider: "zhipu.image",
-    url: ({ path: path46 }) => `${baseURL}${path46}`,
+    url: ({ path: path48 }) => `${baseURL}${path48}`,
     headers: getHeaders,
     fetch: options.fetch,
     _internal: {
@@ -175798,10 +175798,10 @@ var require_util4 = __commonJS({
     function cloneDef3(schema) {
       return mergeDefs3(schema._zod.def);
     }
-    function getElementAtPath3(obj, path46) {
-      if (!path46)
+    function getElementAtPath3(obj, path48) {
+      if (!path48)
         return obj;
-      return path46.reduce((acc, key) => acc?.[key], obj);
+      return path48.reduce((acc, key) => acc?.[key], obj);
     }
     function promiseAllObject3(promisesObj) {
       const keys2 = Object.keys(promisesObj);
@@ -176185,11 +176185,11 @@ var require_util4 = __commonJS({
       }
       return false;
     }
-    function prefixIssues3(path46, issues) {
+    function prefixIssues3(path48, issues) {
       return issues.map((iss) => {
         var _a31;
         (_a31 = iss).path ?? (_a31.path = []);
-        iss.path.unshift(path46);
+        iss.path.unshift(path48);
         return iss;
       });
     }
@@ -176414,7 +176414,7 @@ var require_errors = __commonJS({
     }
     function treeifyError3(error73, mapper = (issue3) => issue3.message) {
       const result = { errors: [] };
-      const processError = (error74, path46 = []) => {
+      const processError = (error74, path48 = []) => {
         var _a31, _b27;
         for (const issue3 of error74.issues) {
           if (issue3.code === "invalid_union" && issue3.errors.length) {
@@ -176424,7 +176424,7 @@ var require_errors = __commonJS({
           } else if (issue3.code === "invalid_element") {
             processError({ issues: issue3.issues }, issue3.path);
           } else {
-            const fullpath = [...path46, ...issue3.path];
+            const fullpath = [...path48, ...issue3.path];
             if (fullpath.length === 0) {
               result.errors.push(mapper(issue3));
               continue;
@@ -176456,8 +176456,8 @@ var require_errors = __commonJS({
     }
     function toDotPath3(_path) {
       const segs = [];
-      const path46 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
-      for (const seg of path46) {
+      const path48 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
+      for (const seg of path48) {
         if (typeof seg === "number")
           segs.push(`[${seg}]`);
         else if (typeof seg === "symbol")
@@ -190958,13 +190958,13 @@ var require_from_json_schema = __commonJS({
       if (!ref.startsWith("#")) {
         throw new Error("External $ref is not supported, only local refs (#/...) are allowed");
       }
-      const path46 = ref.slice(1).split("/").filter(Boolean);
-      if (path46.length === 0) {
+      const path48 = ref.slice(1).split("/").filter(Boolean);
+      if (path48.length === 0) {
         return ctx.rootSchema;
       }
       const defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
-      if (path46[0] === defsKey) {
-        const key = path46[1];
+      if (path48[0] === defsKey) {
+        const key = path48[1];
         if (!key || !ctx.defs[key]) {
           throw new Error(`Reference not found: ${ref}`);
         }
@@ -192009,8 +192009,8 @@ var require_parseUtil = __commonJS({
     var errors_js_1 = require_errors3();
     var en_js_1 = __importDefault(require_en2());
     var makeIssue2 = (params) => {
-      const { data, path: path46, errorMaps, issueData } = params;
-      const fullPath = [...path46, ...issueData.path || []];
+      const { data, path: path48, errorMaps, issueData } = params;
+      const fullPath = [...path48, ...issueData.path || []];
       const fullIssue = {
         ...issueData,
         path: fullPath
@@ -192164,11 +192164,11 @@ var require_types4 = __commonJS({
     var parseUtil_js_1 = require_parseUtil();
     var util_js_1 = require_util5();
     var ParseInputLazyPath2 = class {
-      constructor(parent, value, path46, key) {
+      constructor(parent, value, path48, key) {
         this._cachedPath = [];
         this.parent = parent;
         this.data = value;
-        this._path = path46;
+        this._path = path48;
         this._key = key;
       }
       get path() {
@@ -198788,13 +198788,13 @@ var require_dist9 = __commonJS({
       };
     }
     var import_provider_utils210 = require_dist8();
-    var import_zod160 = require_zod();
-    var qwenErrorDataSchema = import_zod160.z.object({
-      object: import_zod160.z.literal("error"),
-      message: import_zod160.z.string(),
-      type: import_zod160.z.string(),
-      param: import_zod160.z.string().nullable(),
-      code: import_zod160.z.string().nullable()
+    var import_zod161 = require_zod();
+    var qwenErrorDataSchema = import_zod161.z.object({
+      object: import_zod161.z.literal("error"),
+      message: import_zod161.z.string(),
+      type: import_zod161.z.string(),
+      param: import_zod161.z.string().nullable(),
+      code: import_zod161.z.string().nullable()
     });
     var qwenFailedResponseHandler = (0, import_provider_utils210.createJsonErrorResponseHandler)({
       errorSchema: qwenErrorDataSchema,
@@ -200163,8 +200163,8 @@ ${user}:`]
       });
       const getCommonModelConfig = (modelType) => ({
         provider: `qwen.${modelType}`,
-        url: ({ path: path46 }) => {
-          const url4 = new URL(`${baseURL}${path46}`);
+        url: ({ path: path48 }) => {
+          const url4 = new URL(`${baseURL}${path48}`);
           if (options.queryParams) {
             url4.search = new URLSearchParams(options.queryParams).toString();
           }
@@ -208230,8 +208230,8 @@ function createOpenAICompatible(options) {
   const getHeaders = () => withUserAgentSuffix(headers, `ai-sdk/openai-compatible/${VERSION9}`);
   const getCommonModelConfig = (modelType) => ({
     provider: `${providerName}.${modelType}`,
-    url: ({ path: path46 }) => {
-      const url4 = new URL(`${baseURL}${path46}`);
+    url: ({ path: path48 }) => {
+      const url4 = new URL(`${baseURL}${path48}`);
       if (options.queryParams) {
         url4.search = new URLSearchParams(options.queryParams).toString();
       }
@@ -220815,7 +220815,7 @@ function createMinimax(options = {}) {
   const createLanguageModel = (modelId) => {
     return new MinimaxChatLanguageModel(modelId, {
       provider: `minimax.chat`,
-      url: ({ path: path46 }) => `${baseURL}${path46}`,
+      url: ({ path: path48 }) => `${baseURL}${path48}`,
       headers: getHeaders,
       fetch: options.fetch
     });
@@ -221717,14 +221717,14 @@ var require_jwa = __commonJS({
   "node_modules/jwa/index.js"(exports2, module2) {
     "use strict";
     var Buffer3 = require_safe_buffer2().Buffer;
-    var crypto9 = require("crypto");
+    var crypto10 = require("crypto");
     var formatEcdsa = require_ecdsa_sig_formatter();
     var util4 = require("util");
     var MSG_INVALID_ALGORITHM = '"%s" is not a valid algorithm.\n  Supported algorithms are:\n  "HS256", "HS384", "HS512", "RS256", "RS384", "RS512", "PS256", "PS384", "PS512", "ES256", "ES384", "ES512" and "none".';
     var MSG_INVALID_SECRET = "secret must be a string or buffer";
     var MSG_INVALID_VERIFIER_KEY = "key must be a string or a buffer";
     var MSG_INVALID_SIGNER_KEY = "key must be a string, a buffer or an object";
-    var supportsKeyObjects = typeof crypto9.createPublicKey === "function";
+    var supportsKeyObjects = typeof crypto10.createPublicKey === "function";
     if (supportsKeyObjects) {
       MSG_INVALID_VERIFIER_KEY += " or a KeyObject";
       MSG_INVALID_SECRET += "or a KeyObject";
@@ -221814,17 +221814,17 @@ var require_jwa = __commonJS({
       return function sign(thing, secret) {
         checkIsSecretKey(secret);
         thing = normalizeInput(thing);
-        var hmac = crypto9.createHmac("sha" + bits, secret);
+        var hmac = crypto10.createHmac("sha" + bits, secret);
         var sig = (hmac.update(thing), hmac.digest("base64"));
         return fromBase64(sig);
       };
     }
     var bufferEqual;
-    var timingSafeEqual = "timingSafeEqual" in crypto9 ? function timingSafeEqual2(a, b) {
+    var timingSafeEqual = "timingSafeEqual" in crypto10 ? function timingSafeEqual2(a, b) {
       if (a.byteLength !== b.byteLength) {
         return false;
       }
-      return crypto9.timingSafeEqual(a, b);
+      return crypto10.timingSafeEqual(a, b);
     } : function timingSafeEqual2(a, b) {
       if (!bufferEqual) {
         bufferEqual = require_buffer_equal_constant_time();
@@ -221841,7 +221841,7 @@ var require_jwa = __commonJS({
       return function sign(thing, privateKey) {
         checkIsPrivateKey(privateKey);
         thing = normalizeInput(thing);
-        var signer = crypto9.createSign("RSA-SHA" + bits);
+        var signer = crypto10.createSign("RSA-SHA" + bits);
         var sig = (signer.update(thing), signer.sign(privateKey, "base64"));
         return fromBase64(sig);
       };
@@ -221851,7 +221851,7 @@ var require_jwa = __commonJS({
         checkIsPublicKey(publicKey);
         thing = normalizeInput(thing);
         signature = toBase64(signature);
-        var verifier = crypto9.createVerify("RSA-SHA" + bits);
+        var verifier = crypto10.createVerify("RSA-SHA" + bits);
         verifier.update(thing);
         return verifier.verify(publicKey, signature, "base64");
       };
@@ -221860,11 +221860,11 @@ var require_jwa = __commonJS({
       return function sign(thing, privateKey) {
         checkIsPrivateKey(privateKey);
         thing = normalizeInput(thing);
-        var signer = crypto9.createSign("RSA-SHA" + bits);
+        var signer = crypto10.createSign("RSA-SHA" + bits);
         var sig = (signer.update(thing), signer.sign({
           key: privateKey,
-          padding: crypto9.constants.RSA_PKCS1_PSS_PADDING,
-          saltLength: crypto9.constants.RSA_PSS_SALTLEN_DIGEST
+          padding: crypto10.constants.RSA_PKCS1_PSS_PADDING,
+          saltLength: crypto10.constants.RSA_PSS_SALTLEN_DIGEST
         }, "base64"));
         return fromBase64(sig);
       };
@@ -221874,12 +221874,12 @@ var require_jwa = __commonJS({
         checkIsPublicKey(publicKey);
         thing = normalizeInput(thing);
         signature = toBase64(signature);
-        var verifier = crypto9.createVerify("RSA-SHA" + bits);
+        var verifier = crypto10.createVerify("RSA-SHA" + bits);
         verifier.update(thing);
         return verifier.verify({
           key: publicKey,
-          padding: crypto9.constants.RSA_PKCS1_PSS_PADDING,
-          saltLength: crypto9.constants.RSA_PSS_SALTLEN_DIGEST
+          padding: crypto10.constants.RSA_PKCS1_PSS_PADDING,
+          saltLength: crypto10.constants.RSA_PSS_SALTLEN_DIGEST
         }, signature, "base64");
       };
     }
@@ -225606,7 +225606,7 @@ var require_auth_config = __commonJS({
     });
     module2.exports = __toCommonJS2(auth_config_exports);
     var fs38 = __toESM2(require("fs"));
-    var path46 = __toESM2(require("path"));
+    var path48 = __toESM2(require("path"));
     var import_token_util = require_token_util();
     function getAuthConfigPath() {
       const dataDir = (0, import_token_util.getVercelDataDir)();
@@ -225615,7 +225615,7 @@ var require_auth_config = __commonJS({
           `Unable to find Vercel CLI data directory. Your platform: ${process.platform}. Supported: darwin, linux, win32.`
         );
       }
-      return path46.join(dataDir, "auth.json");
+      return path48.join(dataDir, "auth.json");
     }
     function readAuthConfig() {
       try {
@@ -225634,7 +225634,7 @@ var require_auth_config = __commonJS({
     }
     function writeAuthConfig(config3) {
       const authPath = getAuthConfigPath();
-      const authDir = path46.dirname(authPath);
+      const authDir = path48.dirname(authPath);
       if (!fs38.existsSync(authDir)) {
         fs38.mkdirSync(authDir, { mode: 504, recursive: true });
       }
@@ -225784,7 +225784,7 @@ var require_token_util = __commonJS({
       saveToken: () => saveToken
     });
     module2.exports = __toCommonJS2(token_util_exports);
-    var path46 = __toESM2(require("path"));
+    var path48 = __toESM2(require("path"));
     var fs38 = __toESM2(require("fs"));
     var import_token_error = require_token_error();
     var import_token_io = require_token_io();
@@ -225796,7 +225796,7 @@ var require_token_util = __commonJS({
       if (!dataDir) {
         return null;
       }
-      return path46.join(dataDir, vercelFolder);
+      return path48.join(dataDir, vercelFolder);
     }
     async function getVercelCliToken() {
       const authConfig = (0, import_auth_config.readAuthConfig)();
@@ -225869,7 +225869,7 @@ var require_token_util = __commonJS({
           "Unable to find project root directory. Have you linked your project with `vc link?`"
         );
       }
-      const prjPath = path46.join(dir, ".vercel", "project.json");
+      const prjPath = path48.join(dir, ".vercel", "project.json");
       if (!fs38.existsSync(prjPath)) {
         throw new import_token_error.VercelOidcTokenError(
           "project.json not found, have you linked your project with `vc link?`"
@@ -225890,9 +225890,9 @@ var require_token_util = __commonJS({
           "Unable to find user data directory. Please reach out to Vercel support."
         );
       }
-      const tokenPath = path46.join(dir, "com.vercel.token", `${projectId}.json`);
+      const tokenPath = path48.join(dir, "com.vercel.token", `${projectId}.json`);
       const tokenJson = JSON.stringify(token);
-      fs38.mkdirSync(path46.dirname(tokenPath), { mode: 504, recursive: true });
+      fs38.mkdirSync(path48.dirname(tokenPath), { mode: 504, recursive: true });
       fs38.writeFileSync(tokenPath, tokenJson);
       fs38.chmodSync(tokenPath, 432);
       return;
@@ -225904,7 +225904,7 @@ var require_token_util = __commonJS({
           "Unable to find user data directory. Please reach out to Vercel support."
         );
       }
-      const tokenPath = path46.join(dir, "com.vercel.token", `${projectId}.json`);
+      const tokenPath = path48.join(dir, "com.vercel.token", `${projectId}.json`);
       if (!fs38.existsSync(tokenPath)) {
         return null;
       }
@@ -237085,8 +237085,8 @@ var init_ai = __esm({
         await exec2(modelName);
         return this;
       }
-      async save(path46) {
-        await utils_default.oss.writeFile(path46, this.result);
+      async save(path48) {
+        await utils_default.oss.writeFile(path48, this.result);
         return this;
       }
     };
@@ -237115,8 +237115,8 @@ var init_ai = __esm({
           throw e;
         }
       }
-      async save(path46) {
-        await utils_default.oss.writeFile(path46, this.result);
+      async save(path48) {
+        await utils_default.oss.writeFile(path48, this.result);
         return this;
       }
     };
@@ -237143,8 +237143,8 @@ var init_ai = __esm({
         }
         return await exec2(modelName);
       }
-      async save(path46) {
-        await utils_default.oss.writeFile(path46, this.result);
+      async save(path48) {
+        await utils_default.oss.writeFile(path48, this.result);
         return this;
       }
     };
@@ -238958,9 +238958,9 @@ var init_generateAssets = __esm({
           model: model.split(/:(.+)/)[1],
           resolution
         });
-        const path46 = await utils_default.oss.getSmallImageUrl(imagePath);
+        const path48 = await utils_default.oss.getSmallImageUrl(imagePath);
         await utils_default.db("o_assets").where("id", id).update({ imageId });
-        return res.status(200).send(success3({ path: path46, assetsId: id }));
+        return res.status(200).send(success3({ path: path48, assetsId: id }));
       } catch (e) {
         await utils_default.db("o_image").where("id", imageId).update({ state: "\u751F\u6210\u5931\u8D25", errorReason: utils_default.error(e).message });
         return res.status(400).send(error50(utils_default.error(e).message || "\u56FE\u7247\u751F\u6210\u5931\u8D25"));
@@ -239402,8 +239402,8 @@ var init_DialogueTimelineMapper = __esm({
         const mediaWarnings = [];
         const timedDialogues = dialogues.dialogues.map((dialogue) => {
           const shot = shotById.get(dialogue.shotId);
-          const hasBoundary = shot?.timelineStart !== null && shot?.timelineStart !== void 0 && shot.timelineEnd !== null && shot.timelineEnd !== void 0 && shot.mediaDuration !== null;
-          if (!hasBoundary) {
+          const hasBoundary2 = shot?.timelineStart !== null && shot?.timelineStart !== void 0 && shot.timelineEnd !== null && shot.timelineEnd !== void 0 && shot.mediaDuration !== null;
+          if (!hasBoundary2) {
             mediaWarnings.push({
               code: "SHOT_BOUNDARY_MISSING",
               message: "No selected-media boundary is available for this dialogue shot.",
@@ -239419,9 +239419,9 @@ var init_DialogueTimelineMapper = __esm({
             startTime: null,
             endTime: null,
             duration: null,
-            mediaShotStart: hasBoundary ? shot.timelineStart : null,
-            mediaShotEnd: hasBoundary ? shot.timelineEnd : null,
-            mediaShotDuration: hasBoundary ? shot.mediaDuration : null,
+            mediaShotStart: hasBoundary2 ? shot.timelineStart : null,
+            mediaShotEnd: hasBoundary2 ? shot.timelineEnd : null,
+            mediaShotDuration: hasBoundary2 ? shot.mediaDuration : null,
             mediaTimingMode: "shot-media-boundary",
             mediaTimingSource: "selected-media-probed",
             mediaExact: false
@@ -240626,11 +240626,12 @@ var init_StructuredTtsProvider = __esm({
   "src/services/localization/tts/StructuredTtsProvider.ts"() {
     "use strict";
     StructuredTtsError = class extends Error {
-      constructor(code, message, retryable = false, statusCode = null) {
+      constructor(code, message, retryable = false, statusCode = null, retryCount = 0) {
         super(message);
         this.code = code;
         this.retryable = retryable;
         this.statusCode = statusCode;
+        this.retryCount = retryCount;
         this.name = "StructuredTtsError";
       }
     };
@@ -240802,7 +240803,7 @@ var init_SiliconFlowStructuredTtsProvider = __esm({
           gain,
           stream: stream4
         };
-        const response = await this.request({
+        const { response, retryCount } = await this.request({
           method: "POST",
           headers: {
             Authorization: `Bearer ${this.config.apiKey}`,
@@ -240821,7 +240822,7 @@ var init_SiliconFlowStructuredTtsProvider = __esm({
           })
         });
         if (!response.ok) {
-          throw await this.responseError(response);
+          throw await this.responseError(response, retryCount);
         }
         const audio = Buffer.from(await response.arrayBuffer());
         if (audio.length < 44) {
@@ -240837,7 +240838,8 @@ var init_SiliconFlowStructuredTtsProvider = __esm({
           model,
           rawOutputPath: outputPath,
           traceId: response.headers.get("x-siliconcloud-trace-id"),
-          requestParameters: publicParameters
+          requestParameters: publicParameters,
+          retryCount
         };
       }
       assertConfigured() {
@@ -240850,6 +240852,7 @@ var init_SiliconFlowStructuredTtsProvider = __esm({
       }
       async request(init) {
         let lastError;
+        let retryCount = 0;
         for (let attempt = 0; attempt <= this.config.maxRetries; attempt += 1) {
           const controller = new AbortController();
           const timeout = setTimeout(
@@ -240862,13 +240865,15 @@ var init_SiliconFlowStructuredTtsProvider = __esm({
               { ...init, signal: controller.signal }
             );
             if ((response.status === 429 || response.status >= 500) && attempt < this.config.maxRetries) {
+              retryCount += 1;
               await this.delay(retryDelay(response, attempt));
               continue;
             }
-            return response;
+            return { response, retryCount };
           } catch (error73) {
             lastError = error73;
             if (attempt < this.config.maxRetries) {
+              retryCount += 1;
               await this.delay(Math.min(500 * 2 ** attempt, 5e3));
               continue;
             }
@@ -240881,10 +240886,12 @@ var init_SiliconFlowStructuredTtsProvider = __esm({
         throw new StructuredTtsError(
           timedOut ? "PROVIDER_TIMEOUT" : "PROVIDER_REQUEST_FAILED",
           timedOut ? `SiliconFlow request timed out after ${this.config.timeoutMs}ms.` : `SiliconFlow request failed: ${safeMessage(detail, this.config.apiKey)}`,
-          true
+          true,
+          null,
+          retryCount
         );
       }
-      async responseError(response) {
+      async responseError(response, retryCount) {
         const raw = (await response.text()).slice(0, 500);
         const detail = safeMessage(raw, this.config.apiKey).trim();
         const suffix = detail ? `: ${detail}` : "";
@@ -240893,7 +240900,8 @@ var init_SiliconFlowStructuredTtsProvider = __esm({
             "PROVIDER_AUTHENTICATION_FAILED",
             `SiliconFlow authentication failed with HTTP 401${suffix}`,
             false,
-            401
+            401,
+            retryCount
           );
         }
         if (response.status === 403) {
@@ -240901,7 +240909,17 @@ var init_SiliconFlowStructuredTtsProvider = __esm({
             "PROVIDER_FORBIDDEN",
             `SiliconFlow access was forbidden with HTTP 403${suffix}`,
             false,
-            403
+            403,
+            retryCount
+          );
+        }
+        if (response.status === 402) {
+          return new StructuredTtsError(
+            "PROVIDER_QUOTA_EXHAUSTED",
+            `SiliconFlow account balance is insufficient (HTTP 402)${suffix}`,
+            false,
+            402,
+            retryCount
           );
         }
         if (response.status === 429) {
@@ -240909,14 +240927,16 @@ var init_SiliconFlowStructuredTtsProvider = __esm({
             "PROVIDER_RATE_LIMITED",
             `SiliconFlow was rate limited after bounded retries${suffix}`,
             true,
-            429
+            429,
+            retryCount
           );
         }
         return new StructuredTtsError(
           "PROVIDER_REQUEST_FAILED",
           `SiliconFlow synthesis failed with HTTP ${response.status}${suffix}`,
           response.status >= 500,
-          response.status
+          response.status,
+          retryCount
         );
       }
     };
@@ -241260,7 +241280,8 @@ var init_StructuredTtsService = __esm({
           normalizedAudio,
           providerTraceId: artifact.traceId,
           requestParameters: artifact.requestParameters,
-          cacheHit
+          cacheHit,
+          retryCount: artifact.retryCount ?? 0
         };
       }
       async synthesizeWithMapping(request, mapping, outputPath, rawOutputPath) {
@@ -242467,18 +242488,697 @@ var init_exportDialogues = __esm({
   }
 });
 
-// src/routes/localization/getJob.ts
-var import_express41, router41, getJob_default;
-var init_getJob = __esm({
-  "src/routes/localization/getJob.ts"() {
+// src/services/localization/tts/TtsDurationFitAnalyzer.ts
+function rounded(value) {
+  return Number(value.toFixed(6));
+}
+function hasBoundary(dialogue) {
+  return Number.isFinite(dialogue.mediaShotStart) && Number.isFinite(dialogue.mediaShotEnd) && (dialogue.mediaShotEnd ?? 0) > (dialogue.mediaShotStart ?? 0);
+}
+function dialogueWeight(text2) {
+  return Math.max(1, text2.trim().split(/\s+/u).filter(Boolean).length);
+}
+var TtsDurationFitAnalyzer;
+var init_TtsDurationFitAnalyzer = __esm({
+  "src/services/localization/tts/TtsDurationFitAnalyzer.ts"() {
     "use strict";
+    TtsDurationFitAnalyzer = class {
+      allocate(dialogues) {
+        const result = /* @__PURE__ */ new Map();
+        const byShot = /* @__PURE__ */ new Map();
+        for (const dialogue of dialogues) {
+          const group = byShot.get(dialogue.shotId) ?? [];
+          group.push(dialogue);
+          byShot.set(dialogue.shotId, group);
+        }
+        for (const shotDialogues of byShot.values()) {
+          const ordered = [...shotDialogues].sort(
+            (left, right) => left.lineIndexInShot - right.lineIndexInShot || left.sequence - right.sequence
+          );
+          const first = ordered[0];
+          const consistentBoundary = first !== void 0 && hasBoundary(first) && ordered.every(
+            (dialogue) => hasBoundary(dialogue) && Math.abs(dialogue.mediaShotStart - first.mediaShotStart) < 1e-6 && Math.abs(dialogue.mediaShotEnd - first.mediaShotEnd) < 1e-6
+          );
+          if (!first || !consistentBoundary) {
+            for (const dialogue of ordered) {
+              result.set(dialogue.dialogueId, {
+                mediaShotStart: dialogue.mediaShotStart,
+                mediaShotEnd: dialogue.mediaShotEnd,
+                allocatedDialogueStart: null,
+                allocatedDialogueEnd: null,
+                availableDuration: null
+              });
+            }
+            continue;
+          }
+          const duration4 = first.mediaShotEnd - first.mediaShotStart;
+          const weights = ordered.map(
+            (dialogue) => dialogueWeight(dialogue.translatedText)
+          );
+          const totalWeight = weights.reduce((sum, value) => sum + value, 0);
+          let cursor = first.mediaShotStart;
+          for (const [index, dialogue] of ordered.entries()) {
+            const allocatedDuration = index === ordered.length - 1 ? first.mediaShotEnd - cursor : duration4 * weights[index] / totalWeight;
+            const end = index === ordered.length - 1 ? first.mediaShotEnd : cursor + allocatedDuration;
+            result.set(dialogue.dialogueId, {
+              mediaShotStart: rounded(first.mediaShotStart),
+              mediaShotEnd: rounded(first.mediaShotEnd),
+              allocatedDialogueStart: rounded(cursor),
+              allocatedDialogueEnd: rounded(end),
+              availableDuration: rounded(end - cursor)
+            });
+            cursor = end;
+          }
+        }
+        return result;
+      }
+      classify(audioDuration, availableDuration) {
+        if (!Number.isFinite(availableDuration) || (availableDuration ?? 0) <= 0) {
+          return {
+            durationDifference: null,
+            durationRatio: null,
+            fitStatus: "missing-timing"
+          };
+        }
+        const available = Number(availableDuration);
+        const difference = rounded(audioDuration - available);
+        const ratio = rounded(audioDuration / available);
+        const fitStatus = ratio <= 1 ? "fits" : ratio <= 1.1 ? "slightly-over" : ratio <= 1.25 ? "materially-over" : "severely-over";
+        return {
+          durationDifference: difference,
+          durationRatio: ratio,
+          fitStatus
+        };
+      }
+      report(projectId, episodeId, segments, generatedAt = (/* @__PURE__ */ new Date()).toISOString()) {
+        const completed = segments.filter(
+          (segment) => segment.status === "completed"
+        );
+        const ratios = completed.map((segment) => segment.durationRatio).filter((value) => value !== null);
+        const overruns = completed.filter(
+          (segment) => segment.durationDifference !== null && segment.durationDifference > 0 && segment.durationRatio !== null
+        ).sort(
+          (left, right) => (right.durationDifference ?? 0) - (left.durationDifference ?? 0)
+        );
+        const longest = overruns[0];
+        return {
+          schemaVersion: "1.0",
+          projectId,
+          episodeId,
+          generatedAt,
+          totalDialogues: segments.length,
+          completed: completed.length,
+          failed: segments.length - completed.length,
+          fits: completed.filter((segment) => segment.fitStatus === "fits").length,
+          slightlyOver: completed.filter(
+            (segment) => segment.fitStatus === "slightly-over"
+          ).length,
+          materiallyOver: completed.filter(
+            (segment) => segment.fitStatus === "materially-over"
+          ).length,
+          severelyOver: completed.filter(
+            (segment) => segment.fitStatus === "severely-over"
+          ).length,
+          missingTiming: segments.filter(
+            (segment) => segment.availableDuration === null
+          ).length,
+          totalTtsDuration: rounded(
+            completed.reduce(
+              (sum, segment) => sum + (segment.audioDuration ?? 0),
+              0
+            )
+          ),
+          totalAvailableDuration: rounded(
+            segments.reduce(
+              (sum, segment) => sum + (segment.availableDuration ?? 0),
+              0
+            )
+          ),
+          longestOverrun: longest ? {
+            dialogueId: longest.dialogueId,
+            seconds: longest.durationDifference ?? 0,
+            ratio: longest.durationRatio ?? 0
+          } : null,
+          averageDurationRatio: ratios.length > 0 ? rounded(
+            ratios.reduce((sum, value) => sum + value, 0) / ratios.length
+          ) : null,
+          dialoguesRequiringRewrite: completed.filter(
+            (segment) => segment.fitStatus === "materially-over" || segment.fitStatus === "severely-over"
+          ).map((segment) => segment.dialogueId),
+          dialoguesSuitableForMinorSpeedAdjustment: completed.filter((segment) => segment.fitStatus === "slightly-over").map((segment) => segment.dialogueId)
+        };
+      }
+    };
+  }
+});
+
+// src/services/localization/tts/TtsSegmentManifestService.ts
+function redactStrings(value, secret) {
+  if (!secret) {
+    return value;
+  }
+  if (typeof value === "string") {
+    return value.replaceAll(secret, "[REDACTED]");
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => redactStrings(item, secret));
+  }
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, item]) => [
+        key,
+        redactStrings(item, secret)
+      ])
+    );
+  }
+  return value;
+}
+var import_node_path16, import_promises12, TtsSegmentManifestService;
+var init_TtsSegmentManifestService = __esm({
+  "src/services/localization/tts/TtsSegmentManifestService.ts"() {
+    "use strict";
+    import_node_path16 = __toESM(require("node:path"));
+    import_promises12 = require("node:fs/promises");
+    TtsSegmentManifestService = class {
+      async write(outputDirectory, manifest, fitReport) {
+        await (0, import_promises12.mkdir)(outputDirectory, { recursive: true });
+        const manifestFile = import_node_path16.default.join(
+          outputDirectory,
+          "tts-segment-manifest.json"
+        );
+        const fitReportFile = import_node_path16.default.join(
+          outputDirectory,
+          "tts-duration-fit-report.json"
+        );
+        const secret = process.env.SILICONFLOW_API_KEY?.trim() ?? "";
+        const safeManifest = redactStrings(manifest, secret);
+        const safeFitReport = redactStrings(fitReport, secret);
+        const manifestJson = `${JSON.stringify(safeManifest, null, 2)}
+`;
+        const fitReportJson = `${JSON.stringify(safeFitReport, null, 2)}
+`;
+        if (secret && (manifestJson.includes(secret) || fitReportJson.includes(secret))) {
+          throw new Error(
+            "Refusing to write a TTS artifact that contains SILICONFLOW_API_KEY."
+          );
+        }
+        await Promise.all([
+          (0, import_promises12.writeFile)(manifestFile, manifestJson, "utf8"),
+          (0, import_promises12.writeFile)(fitReportFile, fitReportJson, "utf8")
+        ]);
+        return { manifestFile, fitReportFile };
+      }
+    };
+  }
+});
+
+// src/services/localization/tts/StructuredTtsSegmentService.ts
+function segmentFileBase(index, dialogueId) {
+  const stableId = dialogueId.replace(/[^a-zA-Z0-9]+/gu, "-").replace(/^-+|-+$/gu, "");
+  return `${String(index + 1).padStart(3, "0")}_${stableId}`;
+}
+function round(value) {
+  return Number(value.toFixed(6));
+}
+async function sha256(filePath) {
+  return import_node_crypto7.default.createHash("sha256").update(await (0, import_promises13.readFile)(filePath)).digest("hex");
+}
+function safeErrorMessage(error73) {
+  const message = error73 instanceof Error ? error73.message : String(error73);
+  const secret = process.env.SILICONFLOW_API_KEY?.trim() ?? "";
+  return secret ? message.replaceAll(secret, "[REDACTED]") : message;
+}
+var import_node_crypto7, import_node_path17, import_promises13, StructuredTtsSegmentService;
+var init_StructuredTtsSegmentService = __esm({
+  "src/services/localization/tts/StructuredTtsSegmentService.ts"() {
+    "use strict";
+    import_node_crypto7 = __toESM(require("node:crypto"));
+    import_node_path17 = __toESM(require("node:path"));
+    import_promises13 = require("node:fs/promises");
+    init_SiliconFlowStructuredTtsProvider();
+    init_StructuredTtsProvider();
+    init_StructuredTtsService();
+    init_TtsDurationFitAnalyzer();
+    init_TtsSegmentManifestService();
+    StructuredTtsSegmentService = class {
+      constructor(provider = new SiliconFlowStructuredTtsProvider(), ttsService = new StructuredTtsService(
+        new SiliconFlowStructuredTtsProvider()
+      ), durationAnalyzer = new TtsDurationFitAnalyzer(), manifestService = new TtsSegmentManifestService()) {
+        this.provider = provider;
+        this.ttsService = ttsService;
+        this.durationAnalyzer = durationAnalyzer;
+        this.manifestService = manifestService;
+      }
+      async generate(input) {
+        const catalog = await this.provider.listVoices("en-US");
+        const catalogVoiceIds = new Set(catalog.map((voice) => voice.voiceId));
+        this.validateInput(input, catalogVoiceIds);
+        const generatedAt = (/* @__PURE__ */ new Date()).toISOString();
+        const allocations = this.durationAnalyzer.allocate(
+          input.dialogues.dialogues
+        );
+        const rawDirectory = import_node_path17.default.join(input.outputDirectory, "raw");
+        const normalizedDirectory = import_node_path17.default.join(
+          input.outputDirectory,
+          "normalized"
+        );
+        await Promise.all([
+          (0, import_promises13.mkdir)(rawDirectory, { recursive: true }),
+          (0, import_promises13.mkdir)(normalizedDirectory, { recursive: true })
+        ]);
+        const segments = [];
+        for (const [index, dialogue] of input.dialogues.dialogues.entries()) {
+          const resolved = this.resolveVoice(dialogue, input.mapping);
+          const base = segmentFileBase(index, dialogue.dialogueId);
+          const rawOutputPath = import_node_path17.default.join(
+            rawDirectory,
+            `${base}.raw-44100.wav`
+          );
+          const normalizedOutputPath = import_node_path17.default.join(
+            normalizedDirectory,
+            `${base}.wav`
+          );
+          const request = {
+            dialogueId: dialogue.dialogueId,
+            text: dialogue.translatedText,
+            targetLanguage: "en-US",
+            voiceId: resolved.voiceId,
+            style: resolved.mapping?.style ?? null,
+            speakingRate: 1,
+            pitch: null,
+            model: SILICONFLOW_DEFAULT_MODEL,
+            gain: 0,
+            responseFormat: "wav",
+            sampleRate: 44100,
+            stream: false
+          };
+          const cacheKey = StructuredTtsService.cacheKey(
+            "siliconflow",
+            request
+          );
+          const allocation = allocations.get(dialogue.dialogueId) ?? this.missingAllocation(dialogue);
+          await Promise.all([
+            (0, import_promises13.rm)(rawOutputPath, { force: true }),
+            (0, import_promises13.rm)(normalizedOutputPath, { force: true })
+          ]);
+          try {
+            const synthesized = resolved.mapping ? await this.ttsService.synthesizeWithMapping(
+              request,
+              resolved.mapping,
+              normalizedOutputPath,
+              rawOutputPath
+            ) : await this.ttsService.synthesizePreview(
+              request,
+              normalizedOutputPath,
+              rawOutputPath
+            );
+            const fit = this.durationAnalyzer.classify(
+              synthesized.audioDuration,
+              allocation.availableDuration
+            );
+            segments.push({
+              status: "completed",
+              sequence: dialogue.sequence,
+              dialogueId: dialogue.dialogueId,
+              shotId: dialogue.shotId,
+              characterId: dialogue.characterId,
+              characterName: dialogue.characterName,
+              characterAssetId: dialogue.characterAssetId,
+              speakerType: dialogue.speakerType,
+              provider: "siliconflow",
+              model: synthesized.model,
+              voiceId: resolved.voiceId,
+              voiceSource: resolved.source,
+              targetLanguage: "en-US",
+              translatedText: dialogue.translatedText,
+              speed: 1,
+              gain: 0,
+              rawAudioPath: rawOutputPath,
+              normalizedAudioPath: normalizedOutputPath,
+              rawAudioSha256: await sha256(rawOutputPath),
+              normalizedAudioSha256: await sha256(normalizedOutputPath),
+              audioDuration: round(synthesized.audioDuration),
+              ...allocation,
+              ...fit,
+              rawFfprobe: synthesized.rawAudio,
+              ffprobe: synthesized.normalizedAudio,
+              providerTraceId: synthesized.providerTraceId,
+              requestParameters: synthesized.requestParameters,
+              cacheKey,
+              cacheHit: synthesized.cacheHit,
+              retryCount: synthesized.retryCount,
+              error: null,
+              whisperxUsed: false,
+              asrUsed: false,
+              demucsUsed: false,
+              warnings: synthesized.warnings
+            });
+          } catch (error73) {
+            await Promise.all([
+              (0, import_promises13.rm)(rawOutputPath, { force: true }),
+              (0, import_promises13.rm)(normalizedOutputPath, { force: true })
+            ]);
+            const structured = error73 instanceof StructuredTtsError ? error73 : null;
+            segments.push({
+              status: "failed",
+              sequence: dialogue.sequence,
+              dialogueId: dialogue.dialogueId,
+              shotId: dialogue.shotId,
+              characterId: dialogue.characterId,
+              characterName: dialogue.characterName,
+              characterAssetId: dialogue.characterAssetId,
+              speakerType: dialogue.speakerType,
+              provider: "siliconflow",
+              model: SILICONFLOW_DEFAULT_MODEL,
+              voiceId: resolved.voiceId,
+              voiceSource: resolved.source,
+              targetLanguage: "en-US",
+              translatedText: dialogue.translatedText,
+              speed: 1,
+              gain: 0,
+              rawAudioPath: null,
+              normalizedAudioPath: null,
+              rawAudioSha256: null,
+              normalizedAudioSha256: null,
+              audioDuration: null,
+              ...allocation,
+              durationDifference: null,
+              durationRatio: null,
+              fitStatus: null,
+              rawFfprobe: null,
+              ffprobe: null,
+              providerTraceId: null,
+              requestParameters: null,
+              cacheKey,
+              cacheHit: false,
+              retryCount: structured?.retryCount ?? 0,
+              error: {
+                code: structured?.code ?? "PROVIDER_REQUEST_FAILED",
+                message: safeErrorMessage(error73),
+                retryable: structured?.retryable ?? false
+              },
+              whisperxUsed: false,
+              asrUsed: false,
+              demucsUsed: false,
+              warnings: []
+            });
+          }
+        }
+        const manifest = {
+          schemaVersion: "1.0",
+          projectId: input.dialogues.projectId,
+          episodeId: input.dialogues.episodeId,
+          targetLanguage: "en-US",
+          provider: "siliconflow",
+          model: SILICONFLOW_DEFAULT_MODEL,
+          generatedAt,
+          inputDialogueCount: input.dialogues.dialogues.length,
+          segments,
+          summary: {
+            completed: segments.filter(
+              (segment) => segment.status === "completed"
+            ).length,
+            failed: segments.filter((segment) => segment.status === "failed").length,
+            cacheHits: segments.filter((segment) => segment.cacheHit).length,
+            providerCalls: segments.filter(
+              (segment) => segment.status === "failed" || !segment.cacheHit
+            ).length,
+            ffprobeVerified: segments.filter(
+              (segment) => segment.ffprobe?.codec === "pcm_s16le" && segment.ffprobe.sampleRate === 48e3 && segment.ffprobe.channels === 1 && segment.ffprobe.duration > 0
+            ).length
+          },
+          warnings: segments.filter((segment) => segment.status === "failed").map(
+            (segment) => `${segment.dialogueId}: ${segment.error?.code} ${segment.error?.message}`
+          )
+        };
+        const fitReport = this.durationAnalyzer.report(
+          input.dialogues.projectId,
+          input.dialogues.episodeId,
+          segments,
+          generatedAt
+        );
+        const files = await this.manifestService.write(
+          input.outputDirectory,
+          manifest,
+          fitReport
+        );
+        return { manifest, fitReport, ...files };
+      }
+      validateInput(input, catalogVoiceIds) {
+        const { dialogues, mapping, readiness } = input;
+        if (!readiness.readyForPhase3B) {
+          throw new StructuredTtsError(
+            "INVALID_PARAMETER",
+            "PHASE3B_READINESS.json does not allow Phase 3B."
+          );
+        }
+        if (readiness.primaryProvider !== "siliconflow" || !readiness.providerAuthenticated || !readiness.allMappingsManual || !readiness.structuredTtsSkipsWhisperX || !readiness.structuredTtsSkipsAsr || !readiness.structuredTtsSkipsDemucs) {
+          throw new StructuredTtsError(
+            "INVALID_PARAMETER",
+            "Phase 3B readiness does not satisfy the structured TTS safety gates."
+          );
+        }
+        if (!this.provider.isConfigured()) {
+          throw new StructuredTtsError(
+            "PROVIDER_NOT_CONFIGURED",
+            "SILICONFLOW_API_KEY is required before segment synthesis."
+          );
+        }
+        if (dialogues.projectId !== mapping.projectId || dialogues.episodeId !== mapping.episodeId) {
+          throw new StructuredTtsError(
+            "INVALID_PARAMETER",
+            "Dialogue and voice mapping projectId/episodeId do not match."
+          );
+        }
+        if (dialogues.targetLanguage !== "en-US" || mapping.targetLanguage !== "en-US" || mapping.provider !== "siliconflow") {
+          throw new StructuredTtsError(
+            "VOICE_LOCALE_MISMATCH",
+            "Phase 3B requires an en-US SiliconFlow mapping."
+          );
+        }
+        const expectedCount = input.expectedDialogueCount ?? 18;
+        if (dialogues.dialogues.length !== expectedCount) {
+          throw new StructuredTtsError(
+            "INVALID_PARAMETER",
+            `Expected ${expectedCount} dialogues, received ${dialogues.dialogues.length}.`
+          );
+        }
+        const ids = dialogues.dialogues.map((dialogue) => dialogue.dialogueId);
+        if (new Set(ids).size !== ids.length) {
+          throw new StructuredTtsError(
+            "INVALID_PARAMETER",
+            "Dialogue IDs must be unique."
+          );
+        }
+        if (dialogues.dialogues.some(
+          (dialogue) => dialogue.projectId !== dialogues.projectId || dialogue.episodeId !== dialogues.episodeId || dialogue.targetLanguage !== "en-US" || !dialogue.translatedText.trim()
+        )) {
+          throw new StructuredTtsError(
+            "INVALID_PARAMETER",
+            "Every dialogue must match the project/episode, target en-US, and contain translatedText."
+          );
+        }
+        const requiredCharacterIds = new Set(
+          dialogues.dialogues.filter((dialogue) => dialogue.speakerType === "character").map((dialogue) => dialogue.characterId)
+        );
+        if (requiredCharacterIds.has(null)) {
+          throw new StructuredTtsError(
+            "INVALID_PARAMETER",
+            "Character dialogue is missing its root characterId."
+          );
+        }
+        for (const characterId of requiredCharacterIds) {
+          const mappingEntry = mapping.mappings.find(
+            (candidate) => candidate.characterId === characterId
+          );
+          if (!mappingEntry?.enabled) {
+            throw new StructuredTtsError(
+              "MAPPING_DISABLED",
+              `Character ${characterId} does not have an enabled mapping.`
+            );
+          }
+          if (mappingEntry.source !== "manual") {
+            throw new StructuredTtsError(
+              "MAPPING_NOT_MANUAL",
+              `Character ${characterId} mapping is not manual.`
+            );
+          }
+          if (mappingEntry.provider !== "siliconflow" || mappingEntry.targetLanguage !== "en-US" || !catalogVoiceIds.has(mappingEntry.voiceId)) {
+            throw new StructuredTtsError(
+              "VOICE_NOT_FOUND",
+              `Character ${characterId} voice is not in the validated SiliconFlow catalog.`
+            );
+          }
+        }
+        const requiredFallbacks = [
+          {
+            present: dialogues.dialogues.some(
+              (dialogue) => dialogue.speakerType === "group"
+            ),
+            voiceId: mapping.fallbacks.groupVoiceId,
+            label: "group"
+          },
+          {
+            present: dialogues.dialogues.some(
+              (dialogue) => dialogue.speakerType === "narrator"
+            ),
+            voiceId: mapping.fallbacks.narratorVoiceId,
+            label: "narrator"
+          },
+          {
+            present: dialogues.dialogues.some(
+              (dialogue) => dialogue.speakerType === "unknown"
+            ),
+            voiceId: mapping.fallbacks.unknownVoiceId,
+            label: "unknown"
+          }
+        ];
+        for (const fallback of requiredFallbacks.filter((item) => item.present)) {
+          if (!fallback.voiceId) {
+            throw new StructuredTtsError(
+              "VOICE_NOT_FOUND",
+              `No explicit ${fallback.label} fallback is configured.`
+            );
+          }
+          if (!catalogVoiceIds.has(fallback.voiceId)) {
+            throw new StructuredTtsError(
+              "VOICE_NOT_FOUND",
+              `${fallback.label} fallback voice is not in the validated SiliconFlow catalog.`
+            );
+          }
+          if (fallback.label === "group" && !readiness.groupFallbackEnabled) {
+            throw new StructuredTtsError(
+              "MAPPING_NOT_MANUAL",
+              "The group fallback is not manually confirmed."
+            );
+          }
+        }
+      }
+      resolveVoice(dialogue, mapping) {
+        if (dialogue.speakerType === "character") {
+          const entry = mapping.mappings.find(
+            (candidate) => candidate.characterId === dialogue.characterId
+          );
+          if (!entry) {
+            throw new StructuredTtsError(
+              "VOICE_NOT_FOUND",
+              `No root-character mapping exists for ${dialogue.dialogueId}.`
+            );
+          }
+          return { voiceId: entry.voiceId, source: "character", mapping: entry };
+        }
+        if (dialogue.speakerType === "group") {
+          return {
+            voiceId: mapping.fallbacks.groupVoiceId,
+            source: "group-fallback",
+            mapping: null
+          };
+        }
+        if (dialogue.speakerType === "narrator") {
+          return {
+            voiceId: mapping.fallbacks.narratorVoiceId,
+            source: "narrator-fallback",
+            mapping: null
+          };
+        }
+        return {
+          voiceId: mapping.fallbacks.unknownVoiceId,
+          source: "unknown-fallback",
+          mapping: null
+        };
+      }
+      missingAllocation(dialogue) {
+        return {
+          mediaShotStart: dialogue.mediaShotStart,
+          mediaShotEnd: dialogue.mediaShotEnd,
+          allocatedDialogueStart: null,
+          allocatedDialogueEnd: null,
+          availableDuration: null
+        };
+      }
+    };
+  }
+});
+
+// src/routes/localization/generateTtsSegments.ts
+function safeMessage2(value) {
+  const message = value instanceof Error ? value.message : String(value);
+  const secret = process.env.SILICONFLOW_API_KEY?.trim() ?? "";
+  return secret ? message.replaceAll(secret, "[REDACTED]") : message;
+}
+async function readJson(filePath) {
+  return JSON.parse(await (0, import_promises14.readFile)(filePath, "utf8"));
+}
+var import_promises14, import_express41, router41, generateTtsSegments_default;
+var init_generateTtsSegments = __esm({
+  "src/routes/localization/generateTtsSegments.ts"() {
+    "use strict";
+    import_promises14 = require("node:fs/promises");
     import_express41 = __toESM(require_express2());
     init_zod();
     init_responseFormat();
     init_middleware();
-    init_LocalizationService();
+    init_StructuredTtsSegmentService();
     router41 = import_express41.default.Router();
-    getJob_default = router41.post("/", validateFields({ jobId: external_exports.string().min(1) }), async (req, res) => {
+    generateTtsSegments_default = router41.post(
+      "/",
+      validateFields({
+        dialogueFile: external_exports.string().min(1),
+        mappingFile: external_exports.string().min(1),
+        readinessFile: external_exports.string().min(1),
+        outputDirectory: external_exports.string().min(1),
+        expectedDialogueCount: external_exports.number().int().positive().optional()
+      }),
+      async (req, res) => {
+        try {
+          const [dialogues, mapping, readiness] = await Promise.all([
+            readJson(req.body.dialogueFile),
+            readJson(req.body.mappingFile),
+            readJson(req.body.readinessFile)
+          ]);
+          const result = await new StructuredTtsSegmentService().generate({
+            dialogues,
+            mapping,
+            readiness,
+            outputDirectory: req.body.outputDirectory,
+            expectedDialogueCount: req.body.expectedDialogueCount ?? 18
+          });
+          res.send(
+            success3({
+              manifestFile: result.manifestFile,
+              fitReportFile: result.fitReportFile,
+              summary: result.manifest.summary,
+              durationFit: {
+                fits: result.fitReport.fits,
+                slightlyOver: result.fitReport.slightlyOver,
+                materiallyOver: result.fitReport.materiallyOver,
+                severelyOver: result.fitReport.severelyOver,
+                missingTiming: result.fitReport.missingTiming
+              }
+            })
+          );
+        } catch (caught) {
+          const message = safeMessage2(caught);
+          console.error("[generateTtsSegments]", message);
+          res.status(422).send(error50(message));
+        }
+      }
+    );
+  }
+});
+
+// src/routes/localization/getJob.ts
+var import_express42, router42, getJob_default;
+var init_getJob = __esm({
+  "src/routes/localization/getJob.ts"() {
+    "use strict";
+    import_express42 = __toESM(require_express2());
+    init_zod();
+    init_responseFormat();
+    init_middleware();
+    init_LocalizationService();
+    router42 = import_express42.default.Router();
+    getJob_default = router42.post("/", validateFields({ jobId: external_exports.string().min(1) }), async (req, res) => {
       try {
         const { jobId } = req.body;
         const service = getLocalizationService();
@@ -242493,17 +243193,17 @@ var init_getJob = __esm({
 });
 
 // src/routes/localization/listJobs.ts
-var import_express42, router42, listJobs_default;
+var import_express43, router43, listJobs_default;
 var init_listJobs = __esm({
   "src/routes/localization/listJobs.ts"() {
     "use strict";
-    import_express42 = __toESM(require_express2());
+    import_express43 = __toESM(require_express2());
     init_zod();
     init_responseFormat();
     init_middleware();
     init_LocalizationService();
-    router42 = import_express42.default.Router();
-    listJobs_default = router42.post("/", validateFields({ projectId: external_exports.number().optional() }), async (req, res) => {
+    router43 = import_express43.default.Router();
+    listJobs_default = router43.post("/", validateFields({ projectId: external_exports.number().optional() }), async (req, res) => {
       try {
         const { projectId } = req.body;
         const service = getLocalizationService();
@@ -242577,16 +243277,16 @@ var init_ProductionVoiceCatalogService = __esm({
 });
 
 // src/routes/localization/listProductionVoices.ts
-var import_express43, router43, listProductionVoices_default;
+var import_express44, router44, listProductionVoices_default;
 var init_listProductionVoices = __esm({
   "src/routes/localization/listProductionVoices.ts"() {
     "use strict";
-    import_express43 = __toESM(require_express2());
+    import_express44 = __toESM(require_express2());
     init_responseFormat();
     init_ProductionVoiceCatalogService();
     init_utils3();
-    router43 = import_express43.default.Router();
-    listProductionVoices_default = router43.get("/", async (_req, res) => {
+    router44 = import_express44.default.Router();
+    listProductionVoices_default = router44.get("/", async (_req, res) => {
       try {
         const catalog = await new ProductionVoiceCatalogService().list("en-US");
         res.status(200).send(success3(catalog));
@@ -242600,16 +243300,16 @@ var init_listProductionVoices = __esm({
 });
 
 // src/routes/localization/listVoices.ts
-var import_express44, router44, listVoices_default;
+var import_express45, router45, listVoices_default;
 var init_listVoices = __esm({
   "src/routes/localization/listVoices.ts"() {
     "use strict";
-    import_express44 = __toESM(require_express2());
+    import_express45 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
     init_VoiceCatalogService();
-    router44 = import_express44.default.Router();
-    listVoices_default = router44.get("/", async (_req, res) => {
+    router45 = import_express45.default.Router();
+    listVoices_default = router45.get("/", async (_req, res) => {
       try {
         const catalog = await new VoiceCatalogService().list("en-US");
         res.status(200).send(success3(catalog));
@@ -242792,13 +243492,13 @@ ${cue.text}`
 });
 
 // src/routes/localization/translateDialogues.ts
-var import_express45, import_path13, import_promises12, router45, translateDialogues_default;
+var import_express46, import_path13, import_promises15, router46, translateDialogues_default;
 var init_translateDialogues = __esm({
   "src/routes/localization/translateDialogues.ts"() {
     "use strict";
-    import_express45 = __toESM(require_express2());
+    import_express46 = __toESM(require_express2());
     import_path13 = __toESM(require("path"));
-    import_promises12 = require("fs/promises");
+    import_promises15 = require("fs/promises");
     init_zod();
     init_responseFormat();
     init_middleware();
@@ -242806,8 +243506,8 @@ var init_translateDialogues = __esm({
     init_StructuredScriptAdapter();
     init_StructuredDialogueTranslationService();
     init_StructuredDialogueSrtService();
-    router45 = import_express45.default.Router();
-    translateDialogues_default = router45.post(
+    router46 = import_express46.default.Router();
+    translateDialogues_default = router46.post(
       "/",
       validateFields({
         projectId: external_exports.number(),
@@ -242839,12 +243539,12 @@ var init_translateDialogues = __esm({
             outputDirectory,
             "dialogue.en.srt.metadata.json"
           );
-          await (0, import_promises12.mkdir)(outputDirectory, { recursive: true });
+          await (0, import_promises15.mkdir)(outputDirectory, { recursive: true });
           await Promise.all([
-            (0, import_promises12.writeFile)(jsonFile, `${JSON.stringify(translated, null, 2)}
+            (0, import_promises15.writeFile)(jsonFile, `${JSON.stringify(translated, null, 2)}
 `, "utf8"),
-            (0, import_promises12.writeFile)(srtFile, subtitle.srt, "utf8"),
-            (0, import_promises12.writeFile)(
+            (0, import_promises15.writeFile)(srtFile, subtitle.srt, "utf8"),
+            (0, import_promises15.writeFile)(
               srtMetadataFile,
               `${JSON.stringify(
                 {
@@ -242885,18 +243585,18 @@ function setToken(payload, expiresIn, secret) {
   }
   return import_jsonwebtoken4.default.sign(payload, secret, { expiresIn });
 }
-var import_express46, import_jsonwebtoken4, router46, login_default;
+var import_express47, import_jsonwebtoken4, router47, login_default;
 var init_login = __esm({
   "src/routes/login/login.ts"() {
     "use strict";
-    import_express46 = __toESM(require_express2());
+    import_express47 = __toESM(require_express2());
     init_utils3();
     import_jsonwebtoken4 = __toESM(require_jsonwebtoken());
     init_responseFormat();
     init_middleware();
     init_zod();
-    router46 = import_express46.default.Router();
-    login_default = router46.post(
+    router47 = import_express47.default.Router();
+    login_default = router47.post(
       "/",
       validateFields({
         username: external_exports.string(),
@@ -242927,17 +243627,17 @@ var init_login = __esm({
 });
 
 // src/routes/modelSelect/getModelDetail.ts
-var import_express47, router47, getModelDetail_default;
+var import_express48, router48, getModelDetail_default;
 var init_getModelDetail = __esm({
   "src/routes/modelSelect/getModelDetail.ts"() {
     "use strict";
-    import_express47 = __toESM(require_express2());
+    import_express48 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router47 = import_express47.default.Router();
-    getModelDetail_default = router47.post(
+    router48 = import_express48.default.Router();
+    getModelDetail_default = router48.post(
       "/",
       validateFields({
         modelId: external_exports.string()
@@ -242954,17 +243654,17 @@ var init_getModelDetail = __esm({
 });
 
 // src/routes/modelSelect/getModelList.ts
-var import_express48, router48, getModelList_default;
+var import_express49, router49, getModelList_default;
 var init_getModelList = __esm({
   "src/routes/modelSelect/getModelList.ts"() {
     "use strict";
-    import_express48 = __toESM(require_express2());
+    import_express49 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router48 = import_express48.default.Router();
-    getModelList_default = router48.post(
+    router49 = import_express49.default.Router();
+    getModelList_default = router49.post(
       "/",
       validateFields({
         type: external_exports.enum(["text", "image", "video", "all"])
@@ -242997,17 +243697,17 @@ var init_getModelList = __esm({
 });
 
 // src/routes/novel/addNovel.ts
-var import_express49, router49, addNovel_default;
+var import_express50, router50, addNovel_default;
 var init_addNovel = __esm({
   "src/routes/novel/addNovel.ts"() {
     "use strict";
-    import_express49 = __toESM(require_express2());
+    import_express50 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router49 = import_express49.default.Router();
-    addNovel_default = router49.post(
+    router50 = import_express50.default.Router();
+    addNovel_default = router50.post(
       "/",
       validateFields({
         projectId: external_exports.number(),
@@ -243053,17 +243753,17 @@ var init_addNovel = __esm({
 });
 
 // src/routes/novel/batchDeleteNovel.ts
-var import_express50, router50, batchDeleteNovel_default;
+var import_express51, router51, batchDeleteNovel_default;
 var init_batchDeleteNovel = __esm({
   "src/routes/novel/batchDeleteNovel.ts"() {
     "use strict";
-    import_express50 = __toESM(require_express2());
+    import_express51 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router50 = import_express50.default.Router();
-    batchDeleteNovel_default = router50.post(
+    router51 = import_express51.default.Router();
+    batchDeleteNovel_default = router51.post(
       "/",
       validateFields({
         ids: external_exports.array(external_exports.number())
@@ -243085,17 +243785,17 @@ var init_batchDeleteNovel = __esm({
 });
 
 // src/routes/novel/delNovel.ts
-var import_express51, router51, delNovel_default;
+var import_express52, router52, delNovel_default;
 var init_delNovel = __esm({
   "src/routes/novel/delNovel.ts"() {
     "use strict";
-    import_express51 = __toESM(require_express2());
+    import_express52 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router51 = import_express51.default.Router();
-    delNovel_default = router51.post(
+    router52 = import_express52.default.Router();
+    delNovel_default = router52.post(
       "/",
       validateFields({
         id: external_exports.number()
@@ -243114,17 +243814,17 @@ var init_delNovel = __esm({
 });
 
 // src/routes/novel/event/batchDeleteEvent.ts
-var import_express52, router52, batchDeleteEvent_default;
+var import_express53, router53, batchDeleteEvent_default;
 var init_batchDeleteEvent = __esm({
   "src/routes/novel/event/batchDeleteEvent.ts"() {
     "use strict";
-    import_express52 = __toESM(require_express2());
+    import_express53 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router52 = import_express52.default.Router();
-    batchDeleteEvent_default = router52.post(
+    router53 = import_express53.default.Router();
+    batchDeleteEvent_default = router53.post(
       "/",
       validateFields({
         ids: external_exports.array(external_exports.number())
@@ -243140,17 +243840,17 @@ var init_batchDeleteEvent = __esm({
 });
 
 // src/routes/novel/event/deletEvent.ts
-var import_express53, router53, deletEvent_default;
+var import_express54, router54, deletEvent_default;
 var init_deletEvent = __esm({
   "src/routes/novel/event/deletEvent.ts"() {
     "use strict";
-    import_express53 = __toESM(require_express2());
+    import_express54 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router53 = import_express53.default.Router();
-    deletEvent_default = router53.post(
+    router54 = import_express54.default.Router();
+    deletEvent_default = router54.post(
       "/",
       validateFields({
         id: external_exports.number()
@@ -243166,17 +243866,17 @@ var init_deletEvent = __esm({
 });
 
 // src/routes/novel/event/generateEvents.ts
-var import_express54, router54, generateEvents_default;
+var import_express55, router55, generateEvents_default;
 var init_generateEvents = __esm({
   "src/routes/novel/event/generateEvents.ts"() {
     "use strict";
-    import_express54 = __toESM(require_express2());
+    import_express55 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router54 = import_express54.default.Router();
-    generateEvents_default = router54.post(
+    router55 = import_express55.default.Router();
+    generateEvents_default = router55.post(
       "/",
       validateFields({
         projectId: external_exports.number(),
@@ -243204,18 +243904,18 @@ var init_generateEvents = __esm({
 });
 
 // src/routes/novel/event/getEvent.ts
-var import_express55, router55, getEvent_default;
+var import_express56, router56, getEvent_default;
 var init_getEvent = __esm({
   "src/routes/novel/event/getEvent.ts"() {
     "use strict";
-    import_express55 = __toESM(require_express2());
+    import_express56 = __toESM(require_express2());
     init_utils3();
     init_db();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router55 = import_express55.default.Router();
-    getEvent_default = router55.post(
+    router56 = import_express56.default.Router();
+    getEvent_default = router56.post(
       "/",
       validateFields({
         projectId: external_exports.number(),
@@ -243249,17 +243949,17 @@ var init_getEvent = __esm({
 });
 
 // src/routes/novel/getNovel.ts
-var import_express56, router56, getNovel_default;
+var import_express57, router57, getNovel_default;
 var init_getNovel = __esm({
   "src/routes/novel/getNovel.ts"() {
     "use strict";
-    import_express56 = __toESM(require_express2());
+    import_express57 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router56 = import_express56.default.Router();
-    getNovel_default = router56.post(
+    router57 = import_express57.default.Router();
+    getNovel_default = router57.post(
       "/",
       validateFields({
         projectId: external_exports.number(),
@@ -243287,17 +243987,17 @@ var init_getNovel = __esm({
 });
 
 // src/routes/novel/getNovelData.ts
-var import_express57, router57, getNovelData_default;
+var import_express58, router58, getNovelData_default;
 var init_getNovelData = __esm({
   "src/routes/novel/getNovelData.ts"() {
     "use strict";
-    import_express57 = __toESM(require_express2());
+    import_express58 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router57 = import_express57.default.Router();
-    getNovelData_default = router57.post(
+    router58 = import_express58.default.Router();
+    getNovelData_default = router58.post(
       "/",
       validateFields({
         projectId: external_exports.number()
@@ -243312,17 +244012,17 @@ var init_getNovelData = __esm({
 });
 
 // src/routes/novel/getNovelEventState.ts
-var import_express58, router58, getNovelEventState_default;
+var import_express59, router59, getNovelEventState_default;
 var init_getNovelEventState = __esm({
   "src/routes/novel/getNovelEventState.ts"() {
     "use strict";
-    import_express58 = __toESM(require_express2());
+    import_express59 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router58 = import_express58.default.Router();
-    getNovelEventState_default = router58.post(
+    router59 = import_express59.default.Router();
+    getNovelEventState_default = router59.post(
       "/",
       validateFields({
         ids: external_exports.array(external_exports.number())
@@ -243337,17 +244037,17 @@ var init_getNovelEventState = __esm({
 });
 
 // src/routes/novel/getNovelIndex.ts
-var import_express59, router59, getNovelIndex_default;
+var import_express60, router60, getNovelIndex_default;
 var init_getNovelIndex = __esm({
   "src/routes/novel/getNovelIndex.ts"() {
     "use strict";
-    import_express59 = __toESM(require_express2());
+    import_express60 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router59 = import_express59.default.Router();
-    getNovelIndex_default = router59.post(
+    router60 = import_express60.default.Router();
+    getNovelIndex_default = router60.post(
       "/",
       validateFields({
         projectId: external_exports.number()
@@ -243362,17 +244062,17 @@ var init_getNovelIndex = __esm({
 });
 
 // src/routes/novel/updateNovel.ts
-var import_express60, router60, updateNovel_default;
+var import_express61, router61, updateNovel_default;
 var init_updateNovel = __esm({
   "src/routes/novel/updateNovel.ts"() {
     "use strict";
-    import_express60 = __toESM(require_express2());
+    import_express61 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router60 = import_express60.default.Router();
-    updateNovel_default = router60.post(
+    router61 = import_express61.default.Router();
+    updateNovel_default = router61.post(
       "/",
       validateFields({
         id: external_exports.number(),
@@ -243398,16 +244098,16 @@ var init_updateNovel = __esm({
 });
 
 // src/routes/other/deleteAllData.ts
-var import_express61, router61, deleteAllData_default;
+var import_express62, router62, deleteAllData_default;
 var init_deleteAllData = __esm({
   "src/routes/other/deleteAllData.ts"() {
     "use strict";
-    import_express61 = __toESM(require_express2());
+    import_express62 = __toESM(require_express2());
     init_initDB();
     init_db();
     init_responseFormat();
-    router61 = import_express61.default.Router();
-    deleteAllData_default = router61.post(
+    router62 = import_express62.default.Router();
+    deleteAllData_default = router62.post(
       "/",
       async (req, res) => {
         await initDB_default(db, true);
@@ -243418,15 +244118,15 @@ var init_deleteAllData = __esm({
 });
 
 // src/routes/other/getVersion.ts
-var import_express62, router62, getVersion_default;
+var import_express63, router63, getVersion_default;
 var init_getVersion = __esm({
   "src/routes/other/getVersion.ts"() {
     "use strict";
-    import_express62 = __toESM(require_express2());
+    import_express63 = __toESM(require_express2());
     init_responseFormat();
     init_writeVersion();
-    router62 = import_express62.default.Router();
-    getVersion_default = router62.get("/", async (req, res) => {
+    router63 = import_express63.default.Router();
+    getVersion_default = router63.get("/", async (req, res) => {
       const version3 = await getVersion();
       res.status(200).send(success3(version3));
     });
@@ -243434,17 +244134,17 @@ var init_getVersion = __esm({
 });
 
 // src/routes/production/assets/batchGenerateAssetsImage.ts
-var import_express63, router63, batchGenerateAssetsImage_default;
+var import_express64, router64, batchGenerateAssetsImage_default;
 var init_batchGenerateAssetsImage = __esm({
   "src/routes/production/assets/batchGenerateAssetsImage.ts"() {
     "use strict";
-    import_express63 = __toESM(require_express2());
+    import_express64 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router63 = import_express63.default.Router();
-    batchGenerateAssetsImage_default = router63.post(
+    router64 = import_express64.default.Router();
+    batchGenerateAssetsImage_default = router64.post(
       "/",
       validateFields({
         assetIds: external_exports.array(external_exports.number()),
@@ -243558,17 +244258,17 @@ var init_batchGenerateAssetsImage = __esm({
 });
 
 // src/routes/production/assets/deleteAssetsDireve.ts
-var import_express64, router64, deleteAssetsDireve_default;
+var import_express65, router65, deleteAssetsDireve_default;
 var init_deleteAssetsDireve = __esm({
   "src/routes/production/assets/deleteAssetsDireve.ts"() {
     "use strict";
-    import_express64 = __toESM(require_express2());
+    import_express65 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router64 = import_express64.default.Router();
-    deleteAssetsDireve_default = router64.post(
+    router65 = import_express65.default.Router();
+    deleteAssetsDireve_default = router65.post(
       "/",
       validateFields({
         id: external_exports.number(),
@@ -243590,17 +244290,17 @@ var init_deleteAssetsDireve = __esm({
 });
 
 // src/routes/production/assets/pollingImage.ts
-var import_express65, router65, pollingImage_default;
+var import_express66, router66, pollingImage_default;
 var init_pollingImage = __esm({
   "src/routes/production/assets/pollingImage.ts"() {
     "use strict";
-    import_express65 = __toESM(require_express2());
+    import_express66 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router65 = import_express65.default.Router();
-    pollingImage_default = router65.post(
+    router66 = import_express66.default.Router();
+    pollingImage_default = router66.post(
       "/",
       validateFields({
         ids: external_exports.array(external_exports.number())
@@ -243621,17 +244321,17 @@ var init_pollingImage = __esm({
 });
 
 // src/routes/production/assets/updateAssetsUrl.ts
-var import_express66, router66, updateAssetsUrl_default;
+var import_express67, router67, updateAssetsUrl_default;
 var init_updateAssetsUrl = __esm({
   "src/routes/production/assets/updateAssetsUrl.ts"() {
     "use strict";
-    import_express66 = __toESM(require_express2());
+    import_express67 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router66 = import_express66.default.Router();
-    updateAssetsUrl_default = router66.post(
+    router67 = import_express67.default.Router();
+    updateAssetsUrl_default = router67.post(
       "/",
       validateFields({
         id: external_exports.number(),
@@ -243663,18 +244363,18 @@ async function urlToBase643(imageUrl) {
   const base644 = Buffer.from(response.data, "binary").toString("base64");
   return `data:${contentType};base64,${base644}`;
 }
-var import_express67, router67, generateFlowImage_default;
+var import_express68, router68, generateFlowImage_default;
 var init_generateFlowImage = __esm({
   "src/routes/production/editImage/generateFlowImage.ts"() {
     "use strict";
-    import_express67 = __toESM(require_express2());
+    import_express68 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
     init_axios2();
-    router67 = import_express67.default.Router();
-    generateFlowImage_default = router67.post(
+    router68 = import_express68.default.Router();
+    generateFlowImage_default = router68.post(
       "/",
       validateFields({
         model: external_exports.string(),
@@ -243720,17 +244420,17 @@ var init_generateFlowImage = __esm({
 });
 
 // src/routes/production/editImage/getImageDefaultModle.ts
-var import_express68, router68, getImageDefaultModle_default;
+var import_express69, router69, getImageDefaultModle_default;
 var init_getImageDefaultModle = __esm({
   "src/routes/production/editImage/getImageDefaultModle.ts"() {
     "use strict";
-    import_express68 = __toESM(require_express2());
+    import_express69 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router68 = import_express68.default.Router();
-    getImageDefaultModle_default = router68.post(
+    router69 = import_express69.default.Router();
+    getImageDefaultModle_default = router69.post(
       "/",
       validateFields({
         projectId: external_exports.number()
@@ -243745,17 +244445,17 @@ var init_getImageDefaultModle = __esm({
 });
 
 // src/routes/production/editImage/getImageFlow.ts
-var import_express69, router69, getImageFlow_default;
+var import_express70, router70, getImageFlow_default;
 var init_getImageFlow = __esm({
   "src/routes/production/editImage/getImageFlow.ts"() {
     "use strict";
-    import_express69 = __toESM(require_express2());
+    import_express70 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router69 = import_express69.default.Router();
-    getImageFlow_default = router69.post(
+    router70 = import_express70.default.Router();
+    getImageFlow_default = router70.post(
       "/",
       validateFields({
         id: external_exports.number()
@@ -243788,17 +244488,17 @@ var init_getImageFlow = __esm({
 });
 
 // src/routes/production/editImage/saveImageFlow.ts
-var import_express70, router70, saveImageFlow_default;
+var import_express71, router71, saveImageFlow_default;
 var init_saveImageFlow = __esm({
   "src/routes/production/editImage/saveImageFlow.ts"() {
     "use strict";
-    import_express70 = __toESM(require_express2());
+    import_express71 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router70 = import_express70.default.Router();
-    saveImageFlow_default = router70.post(
+    router71 = import_express71.default.Router();
+    saveImageFlow_default = router71.post(
       "/",
       validateFields({
         edges: external_exports.any(),
@@ -243827,17 +244527,17 @@ var init_saveImageFlow = __esm({
 });
 
 // src/routes/production/editImage/updateImageFlow.ts
-var import_express71, router71, updateImageFlow_default;
+var import_express72, router72, updateImageFlow_default;
 var init_updateImageFlow = __esm({
   "src/routes/production/editImage/updateImageFlow.ts"() {
     "use strict";
-    import_express71 = __toESM(require_express2());
+    import_express72 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router71 = import_express71.default.Router();
-    updateImageFlow_default = router71.post(
+    router72 = import_express72.default.Router();
+    updateImageFlow_default = router72.post(
       "/",
       validateFields({
         edges: external_exports.any(),
@@ -243867,18 +244567,18 @@ var init_updateImageFlow = __esm({
 });
 
 // src/routes/production/editImage/uploadImage.ts
-var import_express72, router72, uploadImage_default;
+var import_express73, router73, uploadImage_default;
 var init_uploadImage = __esm({
   "src/routes/production/editImage/uploadImage.ts"() {
     "use strict";
-    import_express72 = __toESM(require_express2());
+    import_express73 = __toESM(require_express2());
     init_utils3();
     init_responseFormat();
     init_middleware();
     init_zod();
     init_dist_node();
-    router72 = import_express72.default.Router();
-    uploadImage_default = router72.post(
+    router73 = import_express73.default.Router();
+    uploadImage_default = router73.post(
       "/",
       validateFields({
         projectId: external_exports.number(),
@@ -243918,17 +244618,17 @@ var init_uploadImage = __esm({
 });
 
 // src/routes/production/getFlowData.ts
-var import_express73, router73, getFlowData_default;
+var import_express74, router74, getFlowData_default;
 var init_getFlowData = __esm({
   "src/routes/production/getFlowData.ts"() {
     "use strict";
-    import_express73 = __toESM(require_express2());
+    import_express74 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router73 = import_express73.default.Router();
-    getFlowData_default = router73.post(
+    router74 = import_express74.default.Router();
+    getFlowData_default = router74.post(
       "/",
       validateFields({
         projectId: external_exports.number(),
@@ -244058,17 +244758,17 @@ var init_getFlowData = __esm({
 });
 
 // src/routes/production/getStoryboardData.ts
-var import_express74, router74, getStoryboardData_default;
+var import_express75, router75, getStoryboardData_default;
 var init_getStoryboardData = __esm({
   "src/routes/production/getStoryboardData.ts"() {
     "use strict";
-    import_express74 = __toESM(require_express2());
+    import_express75 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router74 = import_express74.default.Router();
-    getStoryboardData_default = router74.post(
+    router75 = import_express75.default.Router();
+    getStoryboardData_default = router75.post(
       "/",
       validateFields({
         scriptId: external_exports.number(),
@@ -244132,17 +244832,17 @@ var init_getStoryboardData = __esm({
 });
 
 // src/routes/production/saveFlowData.ts
-var import_express75, router75, saveFlowData_default;
+var import_express76, router76, saveFlowData_default;
 var init_saveFlowData = __esm({
   "src/routes/production/saveFlowData.ts"() {
     "use strict";
-    import_express75 = __toESM(require_express2());
+    import_express76 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router75 = import_express75.default.Router();
-    saveFlowData_default = router75.post(
+    router76 = import_express76.default.Router();
+    saveFlowData_default = router76.post(
       "/",
       validateFields({
         projectId: external_exports.number(),
@@ -244191,17 +244891,17 @@ var init_saveFlowData = __esm({
 });
 
 // src/routes/production/storyboard/addStoryboard.ts
-var import_express76, router76, addStoryboard_default;
+var import_express77, router77, addStoryboard_default;
 var init_addStoryboard = __esm({
   "src/routes/production/storyboard/addStoryboard.ts"() {
     "use strict";
-    import_express76 = __toESM(require_express2());
+    import_express77 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router76 = import_express76.default.Router();
-    addStoryboard_default = router76.post(
+    router77 = import_express77.default.Router();
+    addStoryboard_default = router77.post(
       "/",
       validateFields({
         prompt: external_exports.string(),
@@ -244239,17 +244939,17 @@ var init_addStoryboard = __esm({
 });
 
 // src/routes/production/storyboard/batchAddStoryboardInfo.ts
-var import_express77, router77, batchAddStoryboardInfo_default;
+var import_express78, router78, batchAddStoryboardInfo_default;
 var init_batchAddStoryboardInfo = __esm({
   "src/routes/production/storyboard/batchAddStoryboardInfo.ts"() {
     "use strict";
-    import_express77 = __toESM(require_express2());
+    import_express78 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router77 = import_express77.default.Router();
-    batchAddStoryboardInfo_default = router77.post(
+    router78 = import_express78.default.Router();
+    batchAddStoryboardInfo_default = router78.post(
       "/",
       validateFields({
         data: external_exports.array(
@@ -244344,17 +245044,17 @@ var init_batchAddStoryboardInfo = __esm({
 });
 
 // src/routes/production/storyboard/batchDelete.ts
-var import_express78, router78, batchDelete_default2;
+var import_express79, router79, batchDelete_default2;
 var init_batchDelete2 = __esm({
   "src/routes/production/storyboard/batchDelete.ts"() {
     "use strict";
-    import_express78 = __toESM(require_express2());
+    import_express79 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router78 = import_express78.default.Router();
-    batchDelete_default2 = router78.post(
+    router79 = import_express79.default.Router();
+    batchDelete_default2 = router79.post(
       "/",
       validateFields({
         ids: external_exports.array(external_exports.number()),
@@ -244400,17 +245100,17 @@ async function getAssetsImageBase64(imageIds) {
   );
   return imageUrls.filter(Boolean).map((url4) => ({ type: "image", base64: url4 }));
 }
-var import_express79, router79, batchGenerateImage_default;
+var import_express80, router80, batchGenerateImage_default;
 var init_batchGenerateImage = __esm({
   "src/routes/production/storyboard/batchGenerateImage.ts"() {
     "use strict";
-    import_express79 = __toESM(require_express2());
+    import_express80 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router79 = import_express79.default.Router();
-    batchGenerateImage_default = router79.post(
+    router80 = import_express80.default.Router();
+    batchGenerateImage_default = router80.post(
       "/",
       validateFields({
         storyboardIds: external_exports.array(external_exports.number()),
@@ -244521,17 +245221,17 @@ var init_batchGenerateImage = __esm({
 });
 
 // src/routes/production/storyboard/downPreviewImage.ts
-var import_express80, import_sharp3, router80, downPreviewImage_default;
+var import_express81, import_sharp3, router81, downPreviewImage_default;
 var init_downPreviewImage = __esm({
   "src/routes/production/storyboard/downPreviewImage.ts"() {
     "use strict";
-    import_express80 = __toESM(require_express2());
+    import_express81 = __toESM(require_express2());
     init_utils3();
     init_zod();
     import_sharp3 = __toESM(require("sharp"));
     init_middleware();
-    router80 = import_express80.default.Router();
-    downPreviewImage_default = router80.post(
+    router81 = import_express81.default.Router();
+    downPreviewImage_default = router81.post(
       "/",
       validateFields({
         storyboardIds: external_exports.array(external_exports.number())
@@ -244617,17 +245317,17 @@ var init_downPreviewImage = __esm({
 });
 
 // src/routes/production/storyboard/editStoryboardInfo.ts
-var import_express81, router81, editStoryboardInfo_default;
+var import_express82, router82, editStoryboardInfo_default;
 var init_editStoryboardInfo = __esm({
   "src/routes/production/storyboard/editStoryboardInfo.ts"() {
     "use strict";
-    import_express81 = __toESM(require_express2());
+    import_express82 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router81 = import_express81.default.Router();
-    editStoryboardInfo_default = router81.post(
+    router82 = import_express82.default.Router();
+    editStoryboardInfo_default = router82.post(
       "/",
       validateFields({
         id: external_exports.number(),
@@ -244647,17 +245347,17 @@ var init_editStoryboardInfo = __esm({
 });
 
 // src/routes/production/storyboard/getStoryboardData.ts
-var import_express82, router82, getStoryboardData_default2;
+var import_express83, router83, getStoryboardData_default2;
 var init_getStoryboardData2 = __esm({
   "src/routes/production/storyboard/getStoryboardData.ts"() {
     "use strict";
-    import_express82 = __toESM(require_express2());
+    import_express83 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router82 = import_express82.default.Router();
-    getStoryboardData_default2 = router82.post(
+    router83 = import_express83.default.Router();
+    getStoryboardData_default2 = router83.post(
       "/",
       validateFields({
         scriptId: external_exports.number(),
@@ -244695,17 +245395,17 @@ var init_getStoryboardData2 = __esm({
 });
 
 // src/routes/production/storyboard/pollingImage.ts
-var import_express83, router83, pollingImage_default2;
+var import_express84, router84, pollingImage_default2;
 var init_pollingImage2 = __esm({
   "src/routes/production/storyboard/pollingImage.ts"() {
     "use strict";
-    import_express83 = __toESM(require_express2());
+    import_express84 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router83 = import_express83.default.Router();
-    pollingImage_default2 = router83.post(
+    router84 = import_express84.default.Router();
+    pollingImage_default2 = router84.post(
       "/",
       validateFields({
         ids: external_exports.array(external_exports.number())
@@ -244726,18 +245426,18 @@ var init_pollingImage2 = __esm({
 });
 
 // src/routes/production/storyboard/previewImage.ts
-var import_express84, import_sharp4, router84, previewImage_default;
+var import_express85, import_sharp4, router85, previewImage_default;
 var init_previewImage = __esm({
   "src/routes/production/storyboard/previewImage.ts"() {
     "use strict";
-    import_express84 = __toESM(require_express2());
+    import_express85 = __toESM(require_express2());
     init_utils3();
     init_zod();
     import_sharp4 = __toESM(require("sharp"));
     init_responseFormat();
     init_middleware();
-    router84 = import_express84.default.Router();
-    previewImage_default = router84.post(
+    router85 = import_express85.default.Router();
+    previewImage_default = router85.post(
       "/",
       validateFields({
         storyboardIds: external_exports.array(external_exports.number())
@@ -244834,17 +245534,17 @@ var init_previewImage = __esm({
 });
 
 // src/routes/production/storyboard/removeFrame.ts
-var import_express85, router85, removeFrame_default;
+var import_express86, router86, removeFrame_default;
 var init_removeFrame = __esm({
   "src/routes/production/storyboard/removeFrame.ts"() {
     "use strict";
-    import_express85 = __toESM(require_express2());
+    import_express86 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router85 = import_express85.default.Router();
-    removeFrame_default = router85.post(
+    router86 = import_express86.default.Router();
+    removeFrame_default = router86.post(
       "/",
       validateFields({
         id: external_exports.number()
@@ -244865,17 +245565,17 @@ var init_removeFrame = __esm({
 });
 
 // src/routes/production/storyboard/updateStoryboardUrl.ts
-var import_express86, router86, updateStoryboardUrl_default;
+var import_express87, router87, updateStoryboardUrl_default;
 var init_updateStoryboardUrl = __esm({
   "src/routes/production/storyboard/updateStoryboardUrl.ts"() {
     "use strict";
-    import_express86 = __toESM(require_express2());
+    import_express87 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router86 = import_express86.default.Router();
-    updateStoryboardUrl_default = router86.post(
+    router87 = import_express87.default.Router();
+    updateStoryboardUrl_default = router87.post(
       "/",
       validateFields({
         id: external_exports.number(),
@@ -244897,17 +245597,17 @@ var init_updateStoryboardUrl = __esm({
 });
 
 // src/routes/production/workbench/addTrack.ts
-var import_express87, router87, addTrack_default;
+var import_express88, router88, addTrack_default;
 var init_addTrack = __esm({
   "src/routes/production/workbench/addTrack.ts"() {
     "use strict";
-    import_express87 = __toESM(require_express2());
+    import_express88 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router87 = import_express87.default.Router();
-    addTrack_default = router87.post(
+    router88 = import_express88.default.Router();
+    addTrack_default = router88.post(
       "/",
       validateFields({
         projectId: external_exports.number(),
@@ -244933,20 +245633,20 @@ var init_addTrack = __esm({
 });
 
 // src/routes/production/workbench/batchGeneratePrompt.ts
-var import_express88, import_promises13, import_path14, router88, batchGeneratePrompt_default;
+var import_express89, import_promises16, import_path14, router89, batchGeneratePrompt_default;
 var init_batchGeneratePrompt = __esm({
   "src/routes/production/workbench/batchGeneratePrompt.ts"() {
     "use strict";
-    import_express88 = __toESM(require_express2());
+    import_express89 = __toESM(require_express2());
     init_utils3();
     init_p_limit();
     init_zod();
     init_responseFormat();
     init_middleware();
-    import_promises13 = __toESM(require("fs/promises"));
+    import_promises16 = __toESM(require("fs/promises"));
     import_path14 = __toESM(require("path"));
-    router88 = import_express88.default.Router();
-    batchGeneratePrompt_default = router88.post(
+    router89 = import_express89.default.Router();
+    batchGeneratePrompt_default = router89.post(
       "/",
       validateFields({
         projectId: external_exports.number(),
@@ -244978,7 +245678,7 @@ var init_batchGeneratePrompt = __esm({
             const modelPromptRoot = utils_default.getPath(["modelPrompt"]);
             try {
               const fullPath = import_path14.default.join(modelPromptRoot, modelPromptData?.path);
-              const content = await import_promises13.default.readFile(fullPath, "utf-8");
+              const content = await import_promises16.default.readFile(fullPath, "utf-8");
               videoPromptGeneration = content ?? "";
             } catch {
             }
@@ -245000,7 +245700,7 @@ var init_batchGeneratePrompt = __esm({
             if (fileName) {
               try {
                 const fullPath = import_path14.default.join(videoPromptDir, fileName);
-                videoPromptGeneration = await import_promises13.default.readFile(fullPath, "utf-8");
+                videoPromptGeneration = await import_promises16.default.readFile(fullPath, "utf-8");
               } catch {
               }
             }
@@ -245108,18 +245808,18 @@ var init_batchGeneratePrompt = __esm({
 });
 
 // src/routes/production/workbench/batchGenerateVideo.ts
-var import_express89, router89, batchGenerateVideo_default;
+var import_express90, router90, batchGenerateVideo_default;
 var init_batchGenerateVideo = __esm({
   "src/routes/production/workbench/batchGenerateVideo.ts"() {
     "use strict";
-    import_express89 = __toESM(require_express2());
+    import_express90 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_dist_node();
     init_responseFormat();
     init_middleware();
-    router89 = import_express89.default.Router();
-    batchGenerateVideo_default = router89.post(
+    router90 = import_express90.default.Router();
+    batchGenerateVideo_default = router90.post(
       "/",
       validateFields({
         projectId: external_exports.number(),
@@ -245219,17 +245919,17 @@ var init_batchGenerateVideo = __esm({
 });
 
 // src/routes/production/workbench/checkVideoPrompt.ts
-var import_express90, router90, checkVideoPrompt_default;
+var import_express91, router91, checkVideoPrompt_default;
 var init_checkVideoPrompt = __esm({
   "src/routes/production/workbench/checkVideoPrompt.ts"() {
     "use strict";
-    import_express90 = __toESM(require_express2());
+    import_express91 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router90 = import_express90.default.Router();
-    checkVideoPrompt_default = router90.post(
+    router91 = import_express91.default.Router();
+    checkVideoPrompt_default = router91.post(
       "/",
       validateFields({
         projectId: external_exports.number(),
@@ -245246,17 +245946,17 @@ var init_checkVideoPrompt = __esm({
 });
 
 // src/routes/production/workbench/checkVideoStateList.ts
-var import_express91, router91, checkVideoStateList_default;
+var import_express92, router92, checkVideoStateList_default;
 var init_checkVideoStateList = __esm({
   "src/routes/production/workbench/checkVideoStateList.ts"() {
     "use strict";
-    import_express91 = __toESM(require_express2());
+    import_express92 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router91 = import_express91.default.Router();
-    checkVideoStateList_default = router91.post(
+    router92 = import_express92.default.Router();
+    checkVideoStateList_default = router92.post(
       "/",
       validateFields({
         projectId: external_exports.number(),
@@ -245282,17 +245982,17 @@ var init_checkVideoStateList = __esm({
 });
 
 // src/routes/production/workbench/deleteTrack.ts
-var import_express92, router92, deleteTrack_default;
+var import_express93, router93, deleteTrack_default;
 var init_deleteTrack = __esm({
   "src/routes/production/workbench/deleteTrack.ts"() {
     "use strict";
-    import_express92 = __toESM(require_express2());
+    import_express93 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router92 = import_express92.default.Router();
-    deleteTrack_default = router92.post(
+    router93 = import_express93.default.Router();
+    deleteTrack_default = router93.post(
       "/",
       validateFields({
         id: external_exports.number()
@@ -245310,17 +246010,17 @@ var init_deleteTrack = __esm({
 });
 
 // src/routes/production/workbench/delVideo.ts
-var import_express93, router93, delVideo_default;
+var import_express94, router94, delVideo_default;
 var init_delVideo = __esm({
   "src/routes/production/workbench/delVideo.ts"() {
     "use strict";
-    import_express93 = __toESM(require_express2());
+    import_express94 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router93 = import_express93.default.Router();
-    delVideo_default = router93.post(
+    router94 = import_express94.default.Router();
+    delVideo_default = router94.post(
       "/",
       validateFields({
         id: external_exports.number()
@@ -245338,18 +246038,18 @@ var init_delVideo = __esm({
 });
 
 // src/routes/production/workbench/generateVideo.ts
-var import_express94, router94, generateVideo_default;
+var import_express95, router95, generateVideo_default;
 var init_generateVideo = __esm({
   "src/routes/production/workbench/generateVideo.ts"() {
     "use strict";
-    import_express94 = __toESM(require_express2());
+    import_express95 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_dist_node();
     init_responseFormat();
     init_middleware();
-    router94 = import_express94.default.Router();
-    generateVideo_default = router94.post(
+    router95 = import_express95.default.Router();
+    generateVideo_default = router95.post(
       "/",
       validateFields({
         projectId: external_exports.number(),
@@ -245442,19 +246142,19 @@ var init_generateVideo = __esm({
 });
 
 // src/routes/production/workbench/generateVideoPrompt.ts
-var import_express95, import_promises14, import_path15, router95, generateVideoPrompt_default;
+var import_express96, import_promises17, import_path15, router96, generateVideoPrompt_default;
 var init_generateVideoPrompt = __esm({
   "src/routes/production/workbench/generateVideoPrompt.ts"() {
     "use strict";
-    import_express95 = __toESM(require_express2());
+    import_express96 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    import_promises14 = __toESM(require("fs/promises"));
+    import_promises17 = __toESM(require("fs/promises"));
     import_path15 = __toESM(require("path"));
-    router95 = import_express95.default.Router();
-    generateVideoPrompt_default = router95.post(
+    router96 = import_express96.default.Router();
+    generateVideoPrompt_default = router96.post(
       "/",
       validateFields({
         trackId: external_exports.number(),
@@ -245532,7 +246232,7 @@ var init_generateVideoPrompt = __esm({
           const modelPromptRoot = utils_default.getPath(["modelPrompt"]);
           try {
             const fullPath = import_path15.default.join(modelPromptRoot, modelPromptData?.path);
-            const content2 = await import_promises14.default.readFile(fullPath, "utf-8");
+            const content2 = await import_promises17.default.readFile(fullPath, "utf-8");
             videoPromptGeneration = content2 ?? "";
           } catch {
           }
@@ -245554,7 +246254,7 @@ var init_generateVideoPrompt = __esm({
           if (fileName) {
             try {
               const fullPath = import_path15.default.join(videoPromptDir, fileName);
-              videoPromptGeneration = await import_promises14.default.readFile(fullPath, "utf-8");
+              videoPromptGeneration = await import_promises17.default.readFile(fullPath, "utf-8");
             } catch {
             }
           }
@@ -245611,17 +246311,17 @@ var init_generateVideoPrompt = __esm({
 });
 
 // src/routes/production/workbench/getAudioBindAssetsList.ts
-var import_express96, router96, getAudioBindAssetsList_default;
+var import_express97, router97, getAudioBindAssetsList_default;
 var init_getAudioBindAssetsList = __esm({
   "src/routes/production/workbench/getAudioBindAssetsList.ts"() {
     "use strict";
-    import_express96 = __toESM(require_express2());
+    import_express97 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router96 = import_express96.default.Router();
-    getAudioBindAssetsList_default = router96.post(
+    router97 = import_express97.default.Router();
+    getAudioBindAssetsList_default = router97.post(
       "/",
       validateFields({
         assetsIds: external_exports.array(external_exports.number())
@@ -245655,17 +246355,17 @@ var init_getAudioBindAssetsList = __esm({
 });
 
 // src/routes/production/workbench/getFileUrl.ts
-var import_express97, router97, getFileUrl_default;
+var import_express98, router98, getFileUrl_default;
 var init_getFileUrl = __esm({
   "src/routes/production/workbench/getFileUrl.ts"() {
     "use strict";
-    import_express97 = __toESM(require_express2());
+    import_express98 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router97 = import_express97.default.Router();
-    getFileUrl_default = router97.post(
+    router98 = import_express98.default.Router();
+    getFileUrl_default = router98.post(
       "/",
       validateFields({
         items: external_exports.array(external_exports.object({
@@ -245699,17 +246399,17 @@ var init_getFileUrl = __esm({
 });
 
 // src/routes/production/workbench/getGenerateData.ts
-var import_express98, router98, getGenerateData_default;
+var import_express99, router99, getGenerateData_default;
 var init_getGenerateData = __esm({
   "src/routes/production/workbench/getGenerateData.ts"() {
     "use strict";
-    import_express98 = __toESM(require_express2());
+    import_express99 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router98 = import_express98.default.Router();
-    getGenerateData_default = router98.post(
+    router99 = import_express99.default.Router();
+    getGenerateData_default = router99.post(
       "/",
       validateFields({
         projectId: external_exports.number(),
@@ -245878,17 +246578,17 @@ var init_getGenerateData = __esm({
 });
 
 // src/routes/production/workbench/getVideoList.ts
-var import_express99, router99, getVideoList_default;
+var import_express100, router100, getVideoList_default;
 var init_getVideoList = __esm({
   "src/routes/production/workbench/getVideoList.ts"() {
     "use strict";
-    import_express99 = __toESM(require_express2());
+    import_express100 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router99 = import_express99.default.Router();
-    getVideoList_default = router99.post(
+    router100 = import_express100.default.Router();
+    getVideoList_default = router100.post(
       "/",
       validateFields({
         projectId: external_exports.number(),
@@ -245917,17 +246617,17 @@ var init_getVideoList = __esm({
 });
 
 // src/routes/production/workbench/selectVideo.ts
-var import_express100, router100, selectVideo_default;
+var import_express101, router101, selectVideo_default;
 var init_selectVideo = __esm({
   "src/routes/production/workbench/selectVideo.ts"() {
     "use strict";
-    import_express100 = __toESM(require_express2());
+    import_express101 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router100 = import_express100.default.Router();
-    selectVideo_default = router100.post(
+    router101 = import_express101.default.Router();
+    selectVideo_default = router101.post(
       "/",
       validateFields({
         trackId: external_exports.number(),
@@ -245945,17 +246645,17 @@ var init_selectVideo = __esm({
 });
 
 // src/routes/production/workbench/updateVideoDuration.ts
-var import_express101, router101, updateVideoDuration_default;
+var import_express102, router102, updateVideoDuration_default;
 var init_updateVideoDuration = __esm({
   "src/routes/production/workbench/updateVideoDuration.ts"() {
     "use strict";
-    import_express101 = __toESM(require_express2());
+    import_express102 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router101 = import_express101.default.Router();
-    updateVideoDuration_default = router101.post(
+    router102 = import_express102.default.Router();
+    updateVideoDuration_default = router102.post(
       "/",
       validateFields({
         id: external_exports.number(),
@@ -245973,17 +246673,17 @@ var init_updateVideoDuration = __esm({
 });
 
 // src/routes/production/workbench/updateVideoPrompt.ts
-var import_express102, router102, updateVideoPrompt_default;
+var import_express103, router103, updateVideoPrompt_default;
 var init_updateVideoPrompt = __esm({
   "src/routes/production/workbench/updateVideoPrompt.ts"() {
     "use strict";
-    import_express102 = __toESM(require_express2());
+    import_express103 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router102 = import_express102.default.Router();
-    updateVideoPrompt_default = router102.post(
+    router103 = import_express103.default.Router();
+    updateVideoPrompt_default = router103.post(
       "/",
       validateFields({
         id: external_exports.number(),
@@ -246001,19 +246701,19 @@ var init_updateVideoPrompt = __esm({
 });
 
 // src/routes/project/addDirectorManual.ts
-var import_express103, import_fs9, import_path16, router103, addDirectorManual_default;
+var import_express104, import_fs9, import_path16, router104, addDirectorManual_default;
 var init_addDirectorManual = __esm({
   "src/routes/project/addDirectorManual.ts"() {
     "use strict";
-    import_express103 = __toESM(require_express2());
+    import_express104 = __toESM(require_express2());
     init_utils3();
     init_responseFormat();
     import_fs9 = __toESM(require("fs"));
     import_path16 = __toESM(require("path"));
     init_middleware();
     init_zod();
-    router103 = import_express103.default.Router();
-    addDirectorManual_default = router103.post(
+    router104 = import_express104.default.Router();
+    addDirectorManual_default = router104.post(
       "/",
       validateFields({
         name: external_exports.string(),
@@ -246091,17 +246791,17 @@ var init_addDirectorManual = __esm({
 });
 
 // src/routes/project/addProject.ts
-var import_express104, router104, addProject_default;
+var import_express105, router105, addProject_default;
 var init_addProject = __esm({
   "src/routes/project/addProject.ts"() {
     "use strict";
-    import_express104 = __toESM(require_express2());
+    import_express105 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router104 = import_express104.default.Router();
-    addProject_default = router104.post(
+    router105 = import_express105.default.Router();
+    addProject_default = router105.post(
       "/",
       validateFields({
         projectType: external_exports.string(),
@@ -246141,19 +246841,19 @@ var init_addProject = __esm({
 });
 
 // src/routes/project/addVisualManual.ts
-var import_express105, import_fs10, import_path17, router105, addVisualManual_default;
+var import_express106, import_fs10, import_path17, router106, addVisualManual_default;
 var init_addVisualManual = __esm({
   "src/routes/project/addVisualManual.ts"() {
     "use strict";
-    import_express105 = __toESM(require_express2());
+    import_express106 = __toESM(require_express2());
     init_utils3();
     init_responseFormat();
     import_fs10 = __toESM(require("fs"));
     import_path17 = __toESM(require("path"));
     init_middleware();
     init_zod();
-    router105 = import_express105.default.Router();
-    addVisualManual_default = router105.post(
+    router106 = import_express106.default.Router();
+    addVisualManual_default = router106.post(
       "/",
       validateFields({
         name: external_exports.string(),
@@ -246240,18 +246940,18 @@ var init_addVisualManual = __esm({
 });
 
 // src/routes/project/deleteDirectorManual.ts
-var import_express106, import_promises15, router106, deleteDirectorManual_default;
+var import_express107, import_promises18, router107, deleteDirectorManual_default;
 var init_deleteDirectorManual = __esm({
   "src/routes/project/deleteDirectorManual.ts"() {
     "use strict";
-    import_express106 = __toESM(require_express2());
+    import_express107 = __toESM(require_express2());
     init_utils3();
-    import_promises15 = __toESM(require("node:fs/promises"));
+    import_promises18 = __toESM(require("node:fs/promises"));
     init_zod();
     init_responseFormat();
     init_middleware();
-    router106 = import_express106.default.Router();
-    deleteDirectorManual_default = router106.post(
+    router107 = import_express107.default.Router();
+    deleteDirectorManual_default = router107.post(
       "/",
       validateFields({
         name: external_exports.string()
@@ -246265,11 +246965,11 @@ var init_deleteDirectorManual = __esm({
           }
           const artPromptsDir = utils_default.getPath(["skills", "story_skills", name28]);
           try {
-            const stat = await import_promises15.default.stat(artPromptsDir);
+            const stat = await import_promises18.default.stat(artPromptsDir);
             if (!stat.isDirectory()) {
               throw new Error(`${artPromptsDir} \u4E0D\u662F\u6587\u4EF6\u5939`);
             }
-            await import_promises15.default.rm(artPromptsDir, { recursive: true, force: true });
+            await import_promises18.default.rm(artPromptsDir, { recursive: true, force: true });
           } catch (e) {
             console.error("[\u5220\u9664\u89C6\u89C9\u624B\u518C] \u5220\u9664\u5931\u8D25:", artPromptsDir, e);
           }
@@ -246283,18 +246983,18 @@ var init_deleteDirectorManual = __esm({
 });
 
 // src/routes/project/deleteVisualManual.ts
-var import_express107, import_promises16, router107, deleteVisualManual_default;
+var import_express108, import_promises19, router108, deleteVisualManual_default;
 var init_deleteVisualManual = __esm({
   "src/routes/project/deleteVisualManual.ts"() {
     "use strict";
-    import_express107 = __toESM(require_express2());
+    import_express108 = __toESM(require_express2());
     init_utils3();
-    import_promises16 = __toESM(require("node:fs/promises"));
+    import_promises19 = __toESM(require("node:fs/promises"));
     init_zod();
     init_responseFormat();
     init_middleware();
-    router107 = import_express107.default.Router();
-    deleteVisualManual_default = router107.post(
+    router108 = import_express108.default.Router();
+    deleteVisualManual_default = router108.post(
       "/",
       validateFields({
         name: external_exports.string()
@@ -246308,11 +247008,11 @@ var init_deleteVisualManual = __esm({
           }
           const artPromptsDir = utils_default.getPath(["skills", "art_skills", name28]);
           try {
-            const stat = await import_promises16.default.stat(artPromptsDir);
+            const stat = await import_promises19.default.stat(artPromptsDir);
             if (!stat.isDirectory()) {
               throw new Error(`${artPromptsDir} \u4E0D\u662F\u6587\u4EF6\u5939`);
             }
-            await import_promises16.default.rm(artPromptsDir, { recursive: true, force: true });
+            await import_promises19.default.rm(artPromptsDir, { recursive: true, force: true });
           } catch (e) {
             console.error("[\u5220\u9664\u89C6\u89C9\u624B\u518C] \u5220\u9664\u5931\u8D25:", artPromptsDir, e);
           }
@@ -246326,17 +247026,17 @@ var init_deleteVisualManual = __esm({
 });
 
 // src/routes/project/delProject.ts
-var import_express108, router108, delProject_default;
+var import_express109, router109, delProject_default;
 var init_delProject = __esm({
   "src/routes/project/delProject.ts"() {
     "use strict";
-    import_express108 = __toESM(require_express2());
+    import_express109 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router108 = import_express108.default.Router();
-    delProject_default = router108.post(
+    router109 = import_express109.default.Router();
+    delProject_default = router109.post(
       "/",
       validateFields({
         id: external_exports.number()
@@ -246382,19 +247082,19 @@ var init_delProject = __esm({
 });
 
 // src/routes/project/editDirectorlManual.ts
-var import_express109, import_fs11, import_path18, router109, editDirectorlManual_default;
+var import_express110, import_fs11, import_path18, router110, editDirectorlManual_default;
 var init_editDirectorlManual = __esm({
   "src/routes/project/editDirectorlManual.ts"() {
     "use strict";
-    import_express109 = __toESM(require_express2());
+    import_express110 = __toESM(require_express2());
     init_utils3();
     init_responseFormat();
     import_fs11 = __toESM(require("fs"));
     import_path18 = __toESM(require("path"));
     init_middleware();
     init_zod();
-    router109 = import_express109.default.Router();
-    editDirectorlManual_default = router109.post(
+    router110 = import_express110.default.Router();
+    editDirectorlManual_default = router110.post(
       "/",
       validateFields({
         name: external_exports.string(),
@@ -246474,17 +247174,17 @@ ${item.data}` : item.data;
 });
 
 // src/routes/project/editProject.ts
-var import_express110, router110, editProject_default;
+var import_express111, router111, editProject_default;
 var init_editProject = __esm({
   "src/routes/project/editProject.ts"() {
     "use strict";
-    import_express110 = __toESM(require_express2());
+    import_express111 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router110 = import_express110.default.Router();
-    editProject_default = router110.post(
+    router111 = import_express111.default.Router();
+    editProject_default = router111.post(
       "/",
       validateFields({
         id: external_exports.number(),
@@ -246522,19 +247222,19 @@ var init_editProject = __esm({
 });
 
 // src/routes/project/editVisualManual.ts
-var import_express111, import_fs12, import_path19, router111, editVisualManual_default;
+var import_express112, import_fs12, import_path19, router112, editVisualManual_default;
 var init_editVisualManual = __esm({
   "src/routes/project/editVisualManual.ts"() {
     "use strict";
-    import_express111 = __toESM(require_express2());
+    import_express112 = __toESM(require_express2());
     init_utils3();
     init_responseFormat();
     import_fs12 = __toESM(require("fs"));
     import_path19 = __toESM(require("path"));
     init_middleware();
     init_zod();
-    router111 = import_express111.default.Router();
-    editVisualManual_default = router111.post(
+    router112 = import_express112.default.Router();
+    editVisualManual_default = router112.post(
       "/",
       validateFields({
         name: external_exports.string(),
@@ -246623,17 +247323,17 @@ ${item.data}` : item.data;
 });
 
 // src/routes/project/getModelDetails.ts
-var import_express112, router112, getModelDetails_default;
+var import_express113, router113, getModelDetails_default;
 var init_getModelDetails = __esm({
   "src/routes/project/getModelDetails.ts"() {
     "use strict";
-    import_express112 = __toESM(require_express2());
+    import_express113 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
     init_zod();
     init_middleware();
-    router112 = import_express112.default.Router();
-    getModelDetails_default = router112.post(
+    router113 = import_express113.default.Router();
+    getModelDetails_default = router113.post(
       "/",
       validateFields({
         key: external_exports.enum(["scriptAgent", "productionAgent"])
@@ -246652,15 +247352,15 @@ var init_getModelDetails = __esm({
 });
 
 // src/routes/project/getProject.ts
-var import_express113, router113, getProject_default;
+var import_express114, router114, getProject_default;
 var init_getProject = __esm({
   "src/routes/project/getProject.ts"() {
     "use strict";
-    import_express113 = __toESM(require_express2());
+    import_express114 = __toESM(require_express2());
     init_utils3();
     init_responseFormat();
-    router113 = import_express113.default.Router();
-    getProject_default = router113.post("/", async (req, res) => {
+    router114 = import_express114.default.Router();
+    getProject_default = router114.post("/", async (req, res) => {
       const data = await utils_default.db("o_project").select("*");
       res.status(200).send(success3(data));
     });
@@ -246689,16 +247389,16 @@ async function readAllImages(imagesDir) {
     return [];
   }
 }
-var import_express114, import_fs13, import_path20, router114, DATA_MAP, getVisualManual_default;
+var import_express115, import_fs13, import_path20, router115, DATA_MAP, getVisualManual_default;
 var init_getVisualManual = __esm({
   "src/routes/project/getVisualManual.ts"() {
     "use strict";
-    import_express114 = __toESM(require_express2());
+    import_express115 = __toESM(require_express2());
     init_utils3();
     init_responseFormat();
     import_fs13 = __toESM(require("fs"));
     import_path20 = __toESM(require("path"));
-    router114 = import_express114.default.Router();
+    router115 = import_express115.default.Router();
     DATA_MAP = [
       { label: "README", value: "README" },
       { label: "\u524D\u7F00", value: "prefix" },
@@ -246713,7 +247413,7 @@ var init_getVisualManual = __esm({
       { label: "\u6280\u6CD5-\u5BFC\u6F14\u89C4\u5212", value: "director_planning_style", subDir: "driector_skills" },
       { label: "\u6280\u6CD5-\u5206\u955C\u8868\u8BBE\u8BA1", value: "director_storyboard_table_style", subDir: "driector_skills" }
     ];
-    getVisualManual_default = router114.post("/", async (req, res) => {
+    getVisualManual_default = router115.post("/", async (req, res) => {
       try {
         const artPromptsDir = utils_default.getPath(["skills", "art_skills"]);
         const styleDirs = import_fs13.default.readdirSync(artPromptsDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
@@ -246775,22 +247475,22 @@ async function readAllImages2(imagesDir) {
     return [];
   }
 }
-var import_express115, import_fs14, import_path21, router115, DATA_MAP2, queryDirectorManual_default;
+var import_express116, import_fs14, import_path21, router116, DATA_MAP2, queryDirectorManual_default;
 var init_queryDirectorManual = __esm({
   "src/routes/project/queryDirectorManual.ts"() {
     "use strict";
-    import_express115 = __toESM(require_express2());
+    import_express116 = __toESM(require_express2());
     init_utils3();
     init_responseFormat();
     import_fs14 = __toESM(require("fs"));
     import_path21 = __toESM(require("path"));
-    router115 = import_express115.default.Router();
+    router116 = import_express116.default.Router();
     DATA_MAP2 = [
       { label: "README", value: "README" },
       { label: "\u5BFC\u6F14\u89C4\u5212", value: "director_planning_narrative", subDir: "driector_skills" },
       { label: "\u5206\u955C\u8868", value: "director_storyboard_table_narrative", subDir: "driector_skills" }
     ];
-    queryDirectorManual_default = router115.post("/", async (req, res) => {
+    queryDirectorManual_default = router116.post("/", async (req, res) => {
       try {
         const artPromptsDir = utils_default.getPath(["skills", "story_skills"]);
         const styleDirs = import_fs14.default.readdirSync(artPromptsDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
@@ -246831,19 +247531,19 @@ var init_queryDirectorManual = __esm({
 });
 
 // src/routes/project/visualManual.ts
-var import_express116, import_fs15, import_path22, router116, visualManual_default;
+var import_express117, import_fs15, import_path22, router117, visualManual_default;
 var init_visualManual = __esm({
   "src/routes/project/visualManual.ts"() {
     "use strict";
-    import_express116 = __toESM(require_express2());
+    import_express117 = __toESM(require_express2());
     init_zod();
     init_responseFormat();
     init_middleware();
     init_getPath();
     import_fs15 = __toESM(require("fs"));
     import_path22 = __toESM(require("path"));
-    router116 = import_express116.default.Router();
-    visualManual_default = router116.post(
+    router117 = import_express117.default.Router();
+    visualManual_default = router117.post(
       "/",
       validateFields({
         type: external_exports.string()
@@ -246877,17 +247577,17 @@ var init_visualManual = __esm({
 });
 
 // src/routes/script/addScript.ts
-var import_express117, router117, addScript_default;
+var import_express118, router118, addScript_default;
 var init_addScript = __esm({
   "src/routes/script/addScript.ts"() {
     "use strict";
-    import_express117 = __toESM(require_express2());
+    import_express118 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router117 = import_express117.default.Router();
-    addScript_default = router117.post(
+    router118 = import_express118.default.Router();
+    addScript_default = router118.post(
       "/",
       validateFields({
         name: external_exports.string(),
@@ -246923,17 +247623,17 @@ var init_addScript = __esm({
 });
 
 // src/routes/script/batchAddScript.ts
-var import_express118, router118, batchAddScript_default;
+var import_express119, router119, batchAddScript_default;
 var init_batchAddScript = __esm({
   "src/routes/script/batchAddScript.ts"() {
     "use strict";
-    import_express118 = __toESM(require_express2());
+    import_express119 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router118 = import_express118.default.Router();
-    batchAddScript_default = router118.post(
+    router119 = import_express119.default.Router();
+    batchAddScript_default = router119.post(
       "/",
       validateFields({
         data: external_exports.array(
@@ -246963,17 +247663,17 @@ var init_batchAddScript = __esm({
 });
 
 // src/routes/script/delScript.ts
-var import_express119, router119, delScript_default;
+var import_express120, router120, delScript_default;
 var init_delScript = __esm({
   "src/routes/script/delScript.ts"() {
     "use strict";
-    import_express119 = __toESM(require_express2());
+    import_express120 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router119 = import_express119.default.Router();
-    delScript_default = router119.post(
+    router120 = import_express120.default.Router();
+    delScript_default = router120.post(
       "/",
       validateFields({
         ids: external_exports.array(external_exports.number())
@@ -247013,12 +247713,12 @@ var require_utils13 = __commonJS({
   "node_modules/compressing/lib/utils.js"(exports2) {
     "use strict";
     var fs38 = require("fs");
-    var path46 = require("path");
+    var path48 = require("path");
     var { pipeline: pump } = require("stream");
     function isPathWithinParent(childPath, parentPath) {
-      const normalizedChild = path46.resolve(childPath);
-      const normalizedParent = path46.resolve(parentPath);
-      const parentWithSep = normalizedParent.endsWith(path46.sep) ? normalizedParent : normalizedParent + path46.sep;
+      const normalizedChild = path48.resolve(childPath);
+      const normalizedParent = path48.resolve(parentPath);
+      const parentWithSep = normalizedParent.endsWith(path48.sep) ? normalizedParent : normalizedParent + path48.sep;
       return normalizedChild === normalizedParent || normalizedChild.startsWith(parentWithSep);
     }
     exports2.sourceType = (source) => {
@@ -247094,7 +247794,7 @@ var require_utils13 = __commonJS({
         return new Promise((resolve3, reject) => {
           fs38.mkdir(destDir, { recursive: true }, (err) => {
             if (err) return reject(err);
-            const resolvedDestDir = path46.resolve(destDir);
+            const resolvedDestDir = path48.resolve(destDir);
             let entryCount = 0;
             let successCount = 0;
             let isFinish = false;
@@ -247106,15 +247806,15 @@ var require_utils13 = __commonJS({
               done();
             }).on("error", reject).on("entry", (header, stream4, next) => {
               stream4.on("end", next);
-              const destFilePath = path46.join(resolvedDestDir, stripFileName(strip, header.name, header.type));
-              const resolvedDestPath = path46.resolve(destFilePath);
+              const destFilePath = path48.join(resolvedDestDir, stripFileName(strip, header.name, header.type));
+              const resolvedDestPath = path48.resolve(destFilePath);
               if (!isPathWithinParent(resolvedDestPath, resolvedDestDir)) {
                 console.warn(`[compressing] Skipping entry with path traversal: "${header.name}" -> "${resolvedDestPath}"`);
                 stream4.resume();
                 return;
               }
               if (header.type === "file") {
-                const dir = path46.dirname(destFilePath);
+                const dir = path48.dirname(destFilePath);
                 fs38.mkdir(dir, { recursive: true }, (err2) => {
                   if (err2) return reject(err2);
                   entryCount++;
@@ -247125,8 +247825,8 @@ var require_utils13 = __commonJS({
                   });
                 });
               } else if (header.type === "symlink") {
-                const dir = path46.dirname(destFilePath);
-                const target = path46.resolve(dir, header.linkname);
+                const dir = path48.dirname(destFilePath);
+                const target = path48.resolve(dir, header.linkname);
                 if (!isPathWithinParent(target, resolvedDestDir)) {
                   console.warn(`[compressing] Skipping symlink "${header.name}": target "${target}" escapes extraction directory`);
                   stream4.resume();
@@ -247135,7 +247835,7 @@ var require_utils13 = __commonJS({
                 entryCount++;
                 fs38.mkdir(dir, { recursive: true }, (err2) => {
                   if (err2) return reject(err2);
-                  const relativeTarget = path46.relative(dir, target);
+                  const relativeTarget = path48.relative(dir, target);
                   fs38.symlink(relativeTarget, destFilePath, (err3) => {
                     if (err3) return reject(err3);
                     successCount++;
@@ -247172,7 +247872,7 @@ var require_utils13 = __commonJS({
     }
     exports2.safePipe = safePipe;
     function normalizePath(fileName) {
-      fileName = path46.normalize(fileName);
+      fileName = path48.normalize(fileName);
       if (process.platform === "win32") fileName = fileName.replace(/\\+/g, "/");
       return fileName;
     }
@@ -251865,7 +252565,7 @@ var require_stream9 = __commonJS({
   "node_modules/compressing/lib/tar/stream.js"(exports2, module2) {
     "use strict";
     var fs38 = require("fs");
-    var path46 = require("path");
+    var path48 = require("path");
     var stream4 = require("stream");
     var tar = require_tar_stream();
     var utils = require_utils13();
@@ -251912,7 +252612,7 @@ var require_stream9 = __commonJS({
       _addFileEntry(entry, opts) {
         fs38.stat(entry, (err, stat) => {
           if (err) return this.emit("error", err);
-          const entryStream = this._pack.entry({ name: opts.relativePath || path46.basename(entry), size: stat.size, mode: stat.mode & 511 }, this._onEntryFinish.bind(this));
+          const entryStream = this._pack.entry({ name: opts.relativePath || path48.basename(entry), size: stat.size, mode: stat.mode & 511 }, this._onEntryFinish.bind(this));
           const stream5 = fs38.createReadStream(entry, opts.fs);
           stream5.on("error", (err2) => this.emit("error", err2));
           stream5.pipe(entryStream);
@@ -251925,12 +252625,12 @@ var require_stream9 = __commonJS({
           files.forEach((fileOrDir) => {
             const newOpts = utils.clone(opts);
             if (opts.ignoreBase) {
-              newOpts.relativePath = path46.posix.join(relativePath, fileOrDir);
+              newOpts.relativePath = path48.posix.join(relativePath, fileOrDir);
             } else {
-              newOpts.relativePath = path46.posix.join(relativePath, path46.basename(entry), fileOrDir);
+              newOpts.relativePath = path48.posix.join(relativePath, path48.basename(entry), fileOrDir);
             }
             newOpts.ignoreBase = true;
-            this.addEntry(path46.posix.join(entry, fileOrDir), newOpts);
+            this.addEntry(path48.posix.join(entry, fileOrDir), newOpts);
           });
           this._onEntryFinish();
         });
@@ -251987,7 +252687,7 @@ var require_stream9 = __commonJS({
 var require_stream10 = __commonJS({
   "node_modules/compressing/lib/zip/stream.js"(exports2, module2) {
     "use strict";
-    var path46 = require("path");
+    var path48 = require("path");
     var yazl = require_yazl();
     var TarStream = require_stream9();
     var ZipStream = class extends TarStream {
@@ -251999,7 +252699,7 @@ var require_stream10 = __commonJS({
         stream4.on("error", (err) => this.emit("error", err));
       }
       _addFileEntry(entry, opts) {
-        this._zipfile.addFile(entry, opts.relativePath || path46.basename(entry), opts);
+        this._zipfile.addFile(entry, opts.relativePath || path48.basename(entry), opts);
         this._onEntryFinish();
       }
       _addBufferEntry(entry, opts) {
@@ -252058,7 +252758,7 @@ var require_get_ready = __commonJS({
 var require_file_stream = __commonJS({
   "node_modules/compressing/lib/zip/file_stream.js"(exports2, module2) {
     "use strict";
-    var path46 = require("path");
+    var path48 = require("path");
     var yazl = require_yazl();
     var assert3 = require("assert");
     var stream4 = require("stream");
@@ -252080,7 +252780,7 @@ var require_file_stream = __commonJS({
           this.end();
         }
         if (sourceType === "file") {
-          zipfile.addFile(opts.source, opts.relativePath || path46.basename(opts.source), opts.yazl);
+          zipfile.addFile(opts.source, opts.relativePath || path48.basename(opts.source), opts.yazl);
         } else if (sourceType === "buffer") {
           zipfile.addBuffer(opts.source, opts.relativePath, opts.yazl);
         } else if (sourceType === "stream") {
@@ -252435,7 +253135,7 @@ var require_yauzl = __commonJS({
     exports2.ZipFile = ZipFile;
     exports2.Entry = Entry;
     exports2.RandomAccessReader = RandomAccessReader;
-    function open(path46, options, callback) {
+    function open(path48, options, callback) {
       if (typeof options === "function") {
         callback = options;
         options = null;
@@ -252447,7 +253147,7 @@ var require_yauzl = __commonJS({
       if (options.validateEntrySizes == null) options.validateEntrySizes = true;
       if (options.strictFileNames == null) options.strictFileNames = false;
       if (callback == null) callback = defaultCallback;
-      fs38.open(path46, "r", function(err, fd) {
+      fs38.open(path48, "r", function(err, fd) {
         if (err) return callback(err);
         fromFd(fd, options, function(err2, zipfile) {
           if (err2) fs38.close(fd, defaultCallback);
@@ -256873,7 +257573,7 @@ var require_file_stream3 = __commonJS({
   "node_modules/compressing/lib/tar/file_stream.js"(exports2, module2) {
     "use strict";
     var fs38 = require("fs");
-    var path46 = require("path");
+    var path48 = require("path");
     var stream4 = require("stream");
     var tar = require_tar_stream();
     var utils = require_utils13();
@@ -256888,7 +257588,7 @@ var require_file_stream3 = __commonJS({
         if (sourceType === "file") {
           fs38.stat(opts.source, (err, stat) => {
             if (err) return this.emit("error", err);
-            this.entry = pack.entry({ name: opts.relativePath || path46.basename(opts.source), size: stat.size, mode: stat.mode & 511 }, (err2) => {
+            this.entry = pack.entry({ name: opts.relativePath || path48.basename(opts.source), size: stat.size, mode: stat.mode & 511 }, (err2) => {
               if (err2) return this.emit("error", err2);
               pack.finalize();
             });
@@ -257180,17 +257880,17 @@ var require_compressing = __commonJS({
 });
 
 // src/routes/script/exportScript.ts
-var import_express120, import_compressing, router120, exportScript_default;
+var import_express121, import_compressing, router121, exportScript_default;
 var init_exportScript = __esm({
   "src/routes/script/exportScript.ts"() {
     "use strict";
-    import_express120 = __toESM(require_express2());
+    import_express121 = __toESM(require_express2());
     init_utils3();
     init_zod();
     import_compressing = __toESM(require_compressing());
     init_middleware();
-    router120 = import_express120.default.Router();
-    exportScript_default = router120.post(
+    router121 = import_express121.default.Router();
+    exportScript_default = router121.post(
       "/",
       validateFields({
         id: external_exports.array(external_exports.number())
@@ -257223,17 +257923,17 @@ function chunkArray(arr, groupSize) {
   }
   return groupChunks;
 }
-var import_express121, router121, NewAssetSchema, ExistingAssetRefSchema, AssetSchema, extractAssets_default;
+var import_express122, router122, NewAssetSchema, ExistingAssetRefSchema, AssetSchema, extractAssets_default;
 var init_extractAssets = __esm({
   "src/routes/script/extractAssets.ts"() {
     "use strict";
-    import_express121 = __toESM(require_express2());
+    import_express122 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
     init_dist22();
-    router121 = import_express121.default.Router();
+    router122 = import_express122.default.Router();
     NewAssetSchema = external_exports.object({
       name: external_exports.string().describe("\u8D44\u4EA7\u540D\u79F0,\u4EC5\u4E3A\u540D\u79F0\u4E0D\u505A\u5176\u4ED6\u4EFB\u4F55\u8868\u8FF0"),
       desc: external_exports.string().describe("\u8D44\u4EA7\u63CF\u8FF0"),
@@ -257249,7 +257949,7 @@ var init_extractAssets = __esm({
       desc: external_exports.string().describe("\u8D44\u4EA7\u63CF\u8FF0"),
       type: external_exports.enum(["role", "tool", "scene"]).describe("\u8D44\u4EA7\u7C7B\u578B")
     });
-    extractAssets_default = router121.post(
+    extractAssets_default = router122.post(
       "/",
       validateFields({
         scriptIds: external_exports.array(external_exports.number()),
@@ -257416,17 +258116,17 @@ ${scriptsContent}`
 });
 
 // src/routes/script/getAiRegex.ts
-var import_express122, router122, getAiRegex_default;
+var import_express123, router123, getAiRegex_default;
 var init_getAiRegex = __esm({
   "src/routes/script/getAiRegex.ts"() {
     "use strict";
-    import_express122 = __toESM(require_express2());
+    import_express123 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router122 = import_express122.default.Router();
-    getAiRegex_default = router122.post(
+    router123 = import_express123.default.Router();
+    getAiRegex_default = router123.post(
       "/",
       validateFields({
         content: external_exports.string()
@@ -257458,17 +258158,17 @@ var init_getAiRegex = __esm({
 });
 
 // src/routes/script/getScrptApi.ts
-var import_express123, router123, getScrptApi_default;
+var import_express124, router124, getScrptApi_default;
 var init_getScrptApi = __esm({
   "src/routes/script/getScrptApi.ts"() {
     "use strict";
-    import_express123 = __toESM(require_express2());
+    import_express124 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router123 = import_express123.default.Router();
-    getScrptApi_default = router123.post(
+    router124 = import_express124.default.Router();
+    getScrptApi_default = router124.post(
       "/",
       validateFields({
         projectId: external_exports.number(),
@@ -257509,17 +258209,17 @@ var init_getScrptApi = __esm({
 });
 
 // src/routes/script/pollScriptAssets.ts
-var import_express124, router124, pollScriptAssets_default;
+var import_express125, router125, pollScriptAssets_default;
 var init_pollScriptAssets = __esm({
   "src/routes/script/pollScriptAssets.ts"() {
     "use strict";
-    import_express124 = __toESM(require_express2());
+    import_express125 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router124 = import_express124.default.Router();
-    pollScriptAssets_default = router124.post(
+    router125 = import_express125.default.Router();
+    pollScriptAssets_default = router125.post(
       "/",
       validateFields({
         ids: external_exports.array(external_exports.number())
@@ -257534,17 +258234,17 @@ var init_pollScriptAssets = __esm({
 });
 
 // src/routes/script/updateScript.ts
-var import_express125, router125, updateScript_default;
+var import_express126, router126, updateScript_default;
 var init_updateScript = __esm({
   "src/routes/script/updateScript.ts"() {
     "use strict";
-    import_express125 = __toESM(require_express2());
+    import_express126 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router125 = import_express125.default.Router();
-    updateScript_default = router125.post(
+    router126 = import_express126.default.Router();
+    updateScript_default = router126.post(
       "/",
       validateFields({
         id: external_exports.number(),
@@ -257578,17 +258278,17 @@ var init_updateScript = __esm({
 });
 
 // src/routes/scriptAgent/getPlanData.ts
-var import_express126, router126, getPlanData_default;
+var import_express127, router127, getPlanData_default;
 var init_getPlanData = __esm({
   "src/routes/scriptAgent/getPlanData.ts"() {
     "use strict";
-    import_express126 = __toESM(require_express2());
+    import_express127 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
     init_zod();
     init_middleware();
-    router126 = import_express126.default.Router();
-    getPlanData_default = router126.post(
+    router127 = import_express127.default.Router();
+    getPlanData_default = router127.post(
       "/",
       validateFields({
         projectId: external_exports.number(),
@@ -257625,17 +258325,17 @@ var init_getPlanData = __esm({
 });
 
 // src/routes/scriptAgent/setPlanData.ts
-var import_express127, router127, setPlanData_default;
+var import_express128, router128, setPlanData_default;
 var init_setPlanData = __esm({
   "src/routes/scriptAgent/setPlanData.ts"() {
     "use strict";
-    import_express127 = __toESM(require_express2());
+    import_express128 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
     init_zod();
     init_middleware();
-    router127 = import_express127.default.Router();
-    setPlanData_default = router127.post(
+    router128 = import_express128.default.Router();
+    setPlanData_default = router128.post(
       "/",
       validateFields({
         projectId: external_exports.number(),
@@ -257668,17 +258368,17 @@ var init_setPlanData = __esm({
 });
 
 // src/routes/scriptAgent/updateData.ts
-var import_express128, router128, updateData_default;
+var import_express129, router129, updateData_default;
 var init_updateData = __esm({
   "src/routes/scriptAgent/updateData.ts"() {
     "use strict";
-    import_express128 = __toESM(require_express2());
+    import_express129 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
     init_zod();
     init_middleware();
-    router128 = import_express128.default.Router();
-    updateData_default = router128.post(
+    router129 = import_express129.default.Router();
+    updateData_default = router129.post(
       "/",
       validateFields({
         id: external_exports.number(),
@@ -257705,17 +258405,17 @@ var init_updateData = __esm({
 });
 
 // src/routes/setting/about/checkUpdate.ts
-var import_express129, import_fs16, import_path23, router129, APP_VERSION2, checkUpdate_default;
+var import_express130, import_fs16, import_path23, router130, APP_VERSION2, checkUpdate_default;
 var init_checkUpdate = __esm({
   "src/routes/setting/about/checkUpdate.ts"() {
     "use strict";
-    import_express129 = __toESM(require_express2());
+    import_express130 = __toESM(require_express2());
     init_responseFormat();
     init_middleware();
     init_zod();
     import_fs16 = __toESM(require("fs"));
     import_path23 = __toESM(require("path"));
-    router129 = import_express129.default.Router();
+    router130 = import_express130.default.Router();
     APP_VERSION2 = (() => {
       if (true) {
         return "1.1.8";
@@ -257724,7 +258424,7 @@ var init_checkUpdate = __esm({
       const pkg = JSON.parse(import_fs16.default.readFileSync(pkgPath, "utf8"));
       return pkg.version;
     })();
-    checkUpdate_default = router129.post(
+    checkUpdate_default = router130.post(
       "/",
       validateFields({
         source: external_exports.enum(["toonflow", "github", "gitee", "atomgit"]),
@@ -257766,11 +258466,11 @@ var init_checkUpdate = __esm({
 });
 
 // src/routes/setting/about/downloadApp.ts
-var import_express130, import_fs17, import_compressing2, router130, downloadApp_default;
+var import_express131, import_fs17, import_compressing2, router131, downloadApp_default;
 var init_downloadApp = __esm({
   "src/routes/setting/about/downloadApp.ts"() {
     "use strict";
-    import_express130 = __toESM(require_express2());
+    import_express131 = __toESM(require_express2());
     init_zod();
     init_middleware();
     init_utils3();
@@ -257778,8 +258478,8 @@ var init_downloadApp = __esm({
     init_axios2();
     import_compressing2 = __toESM(require_compressing());
     init_responseFormat();
-    router130 = import_express130.default.Router();
-    downloadApp_default = router130.post(
+    router131 = import_express131.default.Router();
+    downloadApp_default = router131.post(
       "/",
       validateFields({
         url: zod_default.url(),
@@ -257807,17 +258507,17 @@ var init_downloadApp = __esm({
 });
 
 // src/routes/setting/agentDeploy/agentSetKey.ts
-var import_express131, router131, agentSetKey_default;
+var import_express132, router132, agentSetKey_default;
 var init_agentSetKey = __esm({
   "src/routes/setting/agentDeploy/agentSetKey.ts"() {
     "use strict";
-    import_express131 = __toESM(require_express2());
+    import_express132 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
     init_zod();
     init_middleware();
-    router131 = import_express131.default.Router();
-    agentSetKey_default = router131.post(
+    router132 = import_express132.default.Router();
+    agentSetKey_default = router132.post(
       "/",
       validateFields({
         key: external_exports.string().optional()
@@ -257866,17 +258566,17 @@ var init_agentSetKey = __esm({
 });
 
 // src/routes/setting/agentDeploy/deployAgentModel.ts
-var import_express132, router132, deployAgentModel_default;
+var import_express133, router133, deployAgentModel_default;
 var init_deployAgentModel = __esm({
   "src/routes/setting/agentDeploy/deployAgentModel.ts"() {
     "use strict";
-    import_express132 = __toESM(require_express2());
+    import_express133 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
     init_zod();
     init_middleware();
-    router132 = import_express132.default.Router();
-    deployAgentModel_default = router132.post(
+    router133 = import_express133.default.Router();
+    deployAgentModel_default = router133.post(
       "/",
       validateFields({
         items: external_exports.array(
@@ -257905,15 +258605,15 @@ var init_deployAgentModel = __esm({
 });
 
 // src/routes/setting/agentDeploy/getAgentDeploy.ts
-var import_express133, router133, getAgentDeploy_default;
+var import_express134, router134, getAgentDeploy_default;
 var init_getAgentDeploy = __esm({
   "src/routes/setting/agentDeploy/getAgentDeploy.ts"() {
     "use strict";
-    import_express133 = __toESM(require_express2());
+    import_express134 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
-    router133 = import_express133.default.Router();
-    getAgentDeploy_default = router133.post("/", async (req, res) => {
+    router134 = import_express134.default.Router();
+    getAgentDeploy_default = router134.post("/", async (req, res) => {
       const allData = await utils_default.db("o_agentDeploy").leftJoin("o_vendorConfig", "o_vendorConfig.id", "o_agentDeploy.vendorId").select("o_agentDeploy.*");
       const qrdinaryData = allData.filter((item) => !item.key?.includes(":"));
       const advancedData = allData.filter((item) => item.key?.includes(":") || item.key == "universalAi");
@@ -257923,15 +258623,15 @@ var init_getAgentDeploy = __esm({
 });
 
 // src/routes/setting/agentDeploy/getAgentUseMode.ts
-var import_express134, router134, getAgentUseMode_default;
+var import_express135, router135, getAgentUseMode_default;
 var init_getAgentUseMode = __esm({
   "src/routes/setting/agentDeploy/getAgentUseMode.ts"() {
     "use strict";
-    import_express134 = __toESM(require_express2());
+    import_express135 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
-    router134 = import_express134.default.Router();
-    getAgentUseMode_default = router134.get("/", async (req, res) => {
+    router135 = import_express135.default.Router();
+    getAgentUseMode_default = router135.get("/", async (req, res) => {
       const useMode = await utils_default.db("o_setting").where("key", "agentUseMode").first();
       console.log("%c Line:9 \u{1F353} useMode", "background:#33a5ff", useMode);
       res.status(200).send(success3(useMode?.value || "0"));
@@ -257940,17 +258640,17 @@ var init_getAgentUseMode = __esm({
 });
 
 // src/routes/setting/agentDeploy/updateAgentModel.ts
-var import_express135, router135, updateAgentModel_default;
+var import_express136, router136, updateAgentModel_default;
 var init_updateAgentModel = __esm({
   "src/routes/setting/agentDeploy/updateAgentModel.ts"() {
     "use strict";
-    import_express135 = __toESM(require_express2());
+    import_express136 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
     init_zod();
     init_middleware();
-    router135 = import_express135.default.Router();
-    updateAgentModel_default = router135.post(
+    router136 = import_express136.default.Router();
+    updateAgentModel_default = router136.post(
       "/",
       validateFields({
         id: external_exports.number(),
@@ -257972,17 +258672,17 @@ var init_updateAgentModel = __esm({
 });
 
 // src/routes/setting/agentDeploy/updateUseMode.ts
-var import_express136, router136, updateUseMode_default;
+var import_express137, router137, updateUseMode_default;
 var init_updateUseMode = __esm({
   "src/routes/setting/agentDeploy/updateUseMode.ts"() {
     "use strict";
-    import_express136 = __toESM(require_express2());
+    import_express137 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router136 = import_express136.default.Router();
-    updateUseMode_default = router136.post(
+    router137 = import_express137.default.Router();
+    updateUseMode_default = router137.post(
       "/",
       validateFields({
         agentUseMode: external_exports.string()
@@ -257999,16 +258699,16 @@ var init_updateUseMode = __esm({
 });
 
 // src/routes/setting/dbConfig/clearData.ts
-var import_express137, router137, clearData_default;
+var import_express138, router138, clearData_default;
 var init_clearData = __esm({
   "src/routes/setting/dbConfig/clearData.ts"() {
     "use strict";
-    import_express137 = __toESM(require_express2());
+    import_express138 = __toESM(require_express2());
     init_responseFormat();
     init_db();
     init_initDB();
-    router137 = import_express137.default.Router();
-    clearData_default = router137.get("/", async (req, res) => {
+    router138 = import_express138.default.Router();
+    clearData_default = router138.get("/", async (req, res) => {
       try {
         const tables = await db.raw(
           `SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'knex_%'`
@@ -258028,15 +258728,15 @@ var init_clearData = __esm({
 });
 
 // src/routes/setting/dbConfig/clearTable.ts
-var import_express138, router138, clearTable_default;
+var import_express139, router139, clearTable_default;
 var init_clearTable = __esm({
   "src/routes/setting/dbConfig/clearTable.ts"() {
     "use strict";
-    import_express138 = __toESM(require_express2());
+    import_express139 = __toESM(require_express2());
     init_responseFormat();
     init_db();
-    router138 = import_express138.default.Router();
-    clearTable_default = router138.post("/", async (req, res) => {
+    router139 = import_express139.default.Router();
+    clearTable_default = router139.post("/", async (req, res) => {
       try {
         const { tableName } = req.body;
         if (!tableName || typeof tableName !== "string") {
@@ -258059,15 +258759,15 @@ var init_clearTable = __esm({
 });
 
 // src/routes/setting/dbConfig/dbInfo.ts
-var import_express139, router139, dbInfo_default;
+var import_express140, router140, dbInfo_default;
 var init_dbInfo = __esm({
   "src/routes/setting/dbConfig/dbInfo.ts"() {
     "use strict";
-    import_express139 = __toESM(require_express2());
+    import_express140 = __toESM(require_express2());
     init_responseFormat();
     init_db();
-    router139 = import_express139.default.Router();
-    dbInfo_default = router139.get("/", async (req, res) => {
+    router140 = import_express140.default.Router();
+    dbInfo_default = router140.get("/", async (req, res) => {
       try {
         const tables = await db.raw(
           `SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'knex_%'`
@@ -258089,15 +258789,15 @@ var init_dbInfo = __esm({
 });
 
 // src/routes/setting/dbConfig/exportData.ts
-var import_express140, router140, exportData_default;
+var import_express141, router141, exportData_default;
 var init_exportData = __esm({
   "src/routes/setting/dbConfig/exportData.ts"() {
     "use strict";
-    import_express140 = __toESM(require_express2());
+    import_express141 = __toESM(require_express2());
     init_responseFormat();
     init_db();
-    router140 = import_express140.default.Router();
-    exportData_default = router140.get("/", async (req, res) => {
+    router141 = import_express141.default.Router();
+    exportData_default = router141.get("/", async (req, res) => {
       try {
         const tables = await db.raw(
           `SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'knex_%'`
@@ -258121,16 +258821,16 @@ var init_exportData = __esm({
 });
 
 // src/routes/setting/dbConfig/importData.ts
-var import_express141, router141, importData_default;
+var import_express142, router142, importData_default;
 var init_importData = __esm({
   "src/routes/setting/dbConfig/importData.ts"() {
     "use strict";
-    import_express141 = __toESM(require_express2());
+    import_express142 = __toESM(require_express2());
     init_responseFormat();
     init_db();
     init_initDB();
-    router141 = import_express141.default.Router();
-    importData_default = router141.post("/", async (req, res) => {
+    router142 = import_express142.default.Router();
+    importData_default = router142.post("/", async (req, res) => {
       try {
         const { tables: importTables } = req.body;
         if (!importTables || typeof importTables !== "object") {
@@ -258169,15 +258869,15 @@ var init_importData = __esm({
 });
 
 // src/routes/setting/dev/getSwitchAiDevTool.ts
-var import_express142, router142, getSwitchAiDevTool_default;
+var import_express143, router143, getSwitchAiDevTool_default;
 var init_getSwitchAiDevTool = __esm({
   "src/routes/setting/dev/getSwitchAiDevTool.ts"() {
     "use strict";
-    import_express142 = __toESM(require_express2());
+    import_express143 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
-    router142 = import_express142.default.Router();
-    getSwitchAiDevTool_default = router142.get("/", async (req, res) => {
+    router143 = import_express143.default.Router();
+    getSwitchAiDevTool_default = router143.get("/", async (req, res) => {
       const switchAiDevTool = await utils_default.db("o_setting").where("key", "switchAiDevTool").first();
       res.status(200).send(success3(switchAiDevTool?.value || "0"));
     });
@@ -258185,17 +258885,17 @@ var init_getSwitchAiDevTool = __esm({
 });
 
 // src/routes/setting/dev/updateSwitchAiDevTool.ts
-var import_express143, router143, updateSwitchAiDevTool_default;
+var import_express144, router144, updateSwitchAiDevTool_default;
 var init_updateSwitchAiDevTool = __esm({
   "src/routes/setting/dev/updateSwitchAiDevTool.ts"() {
     "use strict";
-    import_express143 = __toESM(require_express2());
+    import_express144 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router143 = import_express143.default.Router();
-    updateSwitchAiDevTool_default = router143.post(
+    router144 = import_express144.default.Router();
+    updateSwitchAiDevTool_default = router144.post(
       "/",
       validateFields({
         switchAiDevTool: external_exports.string()
@@ -258212,19 +258912,19 @@ var init_updateSwitchAiDevTool = __esm({
 });
 
 // src/routes/setting/fileManagement/openFolder.ts
-var import_express144, import_child_process, router144, openFolder_default;
+var import_express145, import_child_process, router145, openFolder_default;
 var init_openFolder = __esm({
   "src/routes/setting/fileManagement/openFolder.ts"() {
     "use strict";
-    import_express144 = __toESM(require_express2());
+    import_express145 = __toESM(require_express2());
     init_zod();
     import_child_process = require("child_process");
     init_responseFormat();
     init_middleware();
     init_getPath();
     init_utils3();
-    router144 = import_express144.default.Router();
-    openFolder_default = router144.post(
+    router145 = import_express145.default.Router();
+    openFolder_default = router145.post(
       "/",
       validateFields({
         path: external_exports.string()
@@ -258249,14 +258949,14 @@ var init_openFolder = __esm({
 });
 
 // src/routes/setting/getTextModel.ts
-var import_express145, router145, getTextModel_default;
+var import_express146, router146, getTextModel_default;
 var init_getTextModel = __esm({
   "src/routes/setting/getTextModel.ts"() {
     "use strict";
-    import_express145 = __toESM(require_express2());
+    import_express146 = __toESM(require_express2());
     init_responseFormat();
-    router145 = import_express145.default.Router();
-    getTextModel_default = router145.post(
+    router146 = import_express146.default.Router();
+    getTextModel_default = router146.post(
       "/",
       async (req, res) => {
         res.status(200).send(success3("123"));
@@ -258266,15 +258966,15 @@ var init_getTextModel = __esm({
 });
 
 // src/routes/setting/loginConfig/getUser.ts
-var import_express146, router146, getUser_default;
+var import_express147, router147, getUser_default;
 var init_getUser = __esm({
   "src/routes/setting/loginConfig/getUser.ts"() {
     "use strict";
-    import_express146 = __toESM(require_express2());
+    import_express147 = __toESM(require_express2());
     init_utils3();
     init_responseFormat();
-    router146 = import_express146.default.Router();
-    getUser_default = router146.get("/", async (req, res) => {
+    router147 = import_express147.default.Router();
+    getUser_default = router147.get("/", async (req, res) => {
       const data = await utils_default.db("o_user").select("*").first();
       res.status(200).send(success3(data));
     });
@@ -258282,17 +258982,17 @@ var init_getUser = __esm({
 });
 
 // src/routes/setting/loginConfig/updateUserPwd.ts
-var import_express147, router147, updateUserPwd_default;
+var import_express148, router148, updateUserPwd_default;
 var init_updateUserPwd = __esm({
   "src/routes/setting/loginConfig/updateUserPwd.ts"() {
     "use strict";
-    import_express147 = __toESM(require_express2());
+    import_express148 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router147 = import_express147.default.Router();
-    updateUserPwd_default = router147.post(
+    router148 = import_express148.default.Router();
+    updateUserPwd_default = router148.post(
       "/",
       validateFields({
         name: external_exports.string(),
@@ -258312,15 +259012,15 @@ var init_updateUserPwd = __esm({
 });
 
 // src/routes/setting/memoryConfig/delAllMemory.ts
-var import_express148, router148, delAllMemory_default;
+var import_express149, router149, delAllMemory_default;
 var init_delAllMemory = __esm({
   "src/routes/setting/memoryConfig/delAllMemory.ts"() {
     "use strict";
-    import_express148 = __toESM(require_express2());
+    import_express149 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
-    router148 = import_express148.default.Router();
-    delAllMemory_default = router148.post("/", async (req, res) => {
+    router149 = import_express149.default.Router();
+    delAllMemory_default = router149.post("/", async (req, res) => {
       await utils_default.db("memories").del();
       res.status(200).send(success3(true));
     });
@@ -258328,15 +259028,15 @@ var init_delAllMemory = __esm({
 });
 
 // src/routes/setting/memoryConfig/getMemory.ts
-var import_express149, router149, getMemory_default2;
+var import_express150, router150, getMemory_default2;
 var init_getMemory2 = __esm({
   "src/routes/setting/memoryConfig/getMemory.ts"() {
     "use strict";
-    import_express149 = __toESM(require_express2());
+    import_express150 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
-    router149 = import_express149.default.Router();
-    getMemory_default2 = router149.get("/", async (req, res) => {
+    router150 = import_express150.default.Router();
+    getMemory_default2 = router150.get("/", async (req, res) => {
       const settingData = await utils_default.db("o_setting").whereIn("key", [
         "messagesPerSummary",
         "shortTermLimit",
@@ -258366,17 +259066,17 @@ var init_getMemory2 = __esm({
 });
 
 // src/routes/setting/memoryConfig/sureMemory.ts
-var import_express150, router150, sureMemory_default;
+var import_express151, router151, sureMemory_default;
 var init_sureMemory = __esm({
   "src/routes/setting/memoryConfig/sureMemory.ts"() {
     "use strict";
-    import_express150 = __toESM(require_express2());
+    import_express151 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router150 = import_express150.default.Router();
-    sureMemory_default = router150.post(
+    router151 = import_express151.default.Router();
+    sureMemory_default = router151.post(
       "/",
       validateFields({
         messagesPerSummary: external_exports.number(),
@@ -258413,17 +259113,17 @@ var init_sureMemory = __esm({
 });
 
 // src/routes/setting/modelMap/bindingPrompt.ts
-var import_express151, router151, bindingPrompt_default;
+var import_express152, router152, bindingPrompt_default;
 var init_bindingPrompt = __esm({
   "src/routes/setting/modelMap/bindingPrompt.ts"() {
     "use strict";
-    import_express151 = __toESM(require_express2());
+    import_express152 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
     init_zod();
     init_middleware();
-    router151 = import_express151.default.Router();
-    bindingPrompt_default = router151.post(
+    router152 = import_express152.default.Router();
+    bindingPrompt_default = router152.post(
       "/",
       validateFields({
         vendorId: external_exports.string(),
@@ -258432,13 +259132,13 @@ var init_bindingPrompt = __esm({
         fileName: external_exports.string()
       }),
       async (req, res) => {
-        const { vendorId, model, path: path46, fileName } = req.body;
+        const { vendorId, model, path: path48, fileName } = req.body;
         const data = await utils_default.db("o_modelPrompt").where("model", model).andWhere("vendorId", vendorId).select("*").first();
         if (data) {
-          await utils_default.db("o_modelPrompt").where("model", model).andWhere("vendorId", vendorId).update({ fileName, path: path46 });
+          await utils_default.db("o_modelPrompt").where("model", model).andWhere("vendorId", vendorId).update({ fileName, path: path48 });
           res.status(200).send(success3("\u7ED1\u5B9A\u6210\u529F"));
         } else {
-          await utils_default.db("o_modelPrompt").insert({ vendorId, model, path: path46, fileName });
+          await utils_default.db("o_modelPrompt").insert({ vendorId, model, path: path48, fileName });
           res.status(200).send(success3("\u7ED1\u5B9A\u6210\u529F"));
         }
       }
@@ -258447,19 +259147,19 @@ var init_bindingPrompt = __esm({
 });
 
 // src/routes/setting/modelMap/deletePrompt.ts
-var import_express152, import_promises17, import_path24, router152, deletePrompt_default;
+var import_express153, import_promises20, import_path24, router153, deletePrompt_default;
 var init_deletePrompt = __esm({
   "src/routes/setting/modelMap/deletePrompt.ts"() {
     "use strict";
-    import_express152 = __toESM(require_express2());
+    import_express153 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
     init_zod();
     init_middleware();
-    import_promises17 = __toESM(require("fs/promises"));
+    import_promises20 = __toESM(require("fs/promises"));
     import_path24 = __toESM(require("path"));
-    router152 = import_express152.default.Router();
-    deletePrompt_default = router152.post(
+    router153 = import_express153.default.Router();
+    deletePrompt_default = router153.post(
       "/",
       validateFields({
         path: external_exports.string()
@@ -258473,11 +259173,11 @@ var init_deletePrompt = __esm({
           return res.status(400).send(error50("\u975E\u6CD5\u8DEF\u5F84"));
         }
         try {
-          await import_promises17.default.access(resolvedFile);
+          await import_promises20.default.access(resolvedFile);
         } catch {
           return res.status(404).send(error50("\u6587\u4EF6\u4E0D\u5B58\u5728"));
         }
-        await import_promises17.default.unlink(resolvedFile);
+        await import_promises20.default.unlink(resolvedFile);
         res.status(200).send(success3("\u5220\u9664\u6210\u529F"));
       }
     );
@@ -258485,15 +259185,15 @@ var init_deletePrompt = __esm({
 });
 
 // src/routes/setting/modelMap/getImageAndVideoModel.ts
-var import_express153, router153, getImageAndVideoModel_default;
+var import_express154, router154, getImageAndVideoModel_default;
 var init_getImageAndVideoModel = __esm({
   "src/routes/setting/modelMap/getImageAndVideoModel.ts"() {
     "use strict";
-    import_express153 = __toESM(require_express2());
+    import_express154 = __toESM(require_express2());
     init_utils3();
     init_responseFormat();
-    router153 = import_express153.default.Router();
-    getImageAndVideoModel_default = router153.post("/", async (req, res) => {
+    router154 = import_express154.default.Router();
+    getImageAndVideoModel_default = router154.post("/", async (req, res) => {
       const dataList = await utils_default.db("o_vendorConfig").select("id").where("enable", 1);
       if (!dataList || dataList.length === 0) {
         return res.status(404).send({ error: "\u6A21\u578B\u672A\u627E\u5230" });
@@ -258523,18 +259223,18 @@ var init_getImageAndVideoModel = __esm({
 });
 
 // src/routes/setting/modelMap/getPromptList.ts
-var import_express154, import_fast_glob4, import_promises18, import_path25, router154, getPromptList_default;
+var import_express155, import_fast_glob4, import_promises21, import_path25, router155, getPromptList_default;
 var init_getPromptList = __esm({
   "src/routes/setting/modelMap/getPromptList.ts"() {
     "use strict";
-    import_express154 = __toESM(require_express2());
+    import_express155 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
     import_fast_glob4 = __toESM(require_out4());
-    import_promises18 = __toESM(require("fs/promises"));
+    import_promises21 = __toESM(require("fs/promises"));
     import_path25 = __toESM(require("path"));
-    router154 = import_express154.default.Router();
-    getPromptList_default = router154.get("/", async (req, res) => {
+    router155 = import_express155.default.Router();
+    getPromptList_default = router155.get("/", async (req, res) => {
       const modelPromptRoot = utils_default.getPath(["modelPrompt"]);
       const entries = await (0, import_fast_glob4.default)("**/*.md", {
         cwd: modelPromptRoot.replace(/\\/g, "/"),
@@ -258543,7 +259243,7 @@ var init_getPromptList = __esm({
       const result = await Promise.all(
         entries.map(async (entry) => {
           const fullPath = import_path25.default.join(modelPromptRoot, entry);
-          const content = await import_promises18.default.readFile(fullPath, "utf-8");
+          const content = await import_promises21.default.readFile(fullPath, "utf-8");
           const name28 = import_path25.default.basename(entry, ".md");
           const type = entry.includes("/") ? entry.split("/")[0] : "";
           return { path: entry, name: name28, type, data: content };
@@ -258555,19 +259255,19 @@ var init_getPromptList = __esm({
 });
 
 // src/routes/setting/modelMap/savePrompt.ts
-var import_express155, import_promises19, import_path26, router155, savePrompt_default;
+var import_express156, import_promises22, import_path26, router156, savePrompt_default;
 var init_savePrompt = __esm({
   "src/routes/setting/modelMap/savePrompt.ts"() {
     "use strict";
-    import_express155 = __toESM(require_express2());
+    import_express156 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
     init_zod();
     init_middleware();
-    import_promises19 = __toESM(require("fs/promises"));
+    import_promises22 = __toESM(require("fs/promises"));
     import_path26 = __toESM(require("path"));
-    router155 = import_express155.default.Router();
-    savePrompt_default = router155.post(
+    router156 = import_express156.default.Router();
+    savePrompt_default = router156.post(
       "/",
       validateFields({
         name: external_exports.string().min(1),
@@ -258578,9 +259278,9 @@ var init_savePrompt = __esm({
         const { name: name28, data, type } = req.body;
         const modelPromptRoot = utils_default.getPath(["modelPrompt"]);
         const dir = import_path26.default.join(modelPromptRoot, type);
-        await import_promises19.default.mkdir(dir, { recursive: true });
+        await import_promises22.default.mkdir(dir, { recursive: true });
         const filePath = import_path26.default.join(dir, `${name28}.md`);
-        await import_promises19.default.writeFile(filePath, data, "utf-8");
+        await import_promises22.default.writeFile(filePath, data, "utf-8");
         res.status(200).send(success3("\u4FDD\u5B58\u6210\u529F"));
       }
     );
@@ -258588,19 +259288,19 @@ var init_savePrompt = __esm({
 });
 
 // src/routes/setting/modelMap/updatePrompt.ts
-var import_express156, import_promises20, import_path27, router156, updatePrompt_default;
+var import_express157, import_promises23, import_path27, router157, updatePrompt_default;
 var init_updatePrompt = __esm({
   "src/routes/setting/modelMap/updatePrompt.ts"() {
     "use strict";
-    import_express156 = __toESM(require_express2());
+    import_express157 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
     init_zod();
     init_middleware();
-    import_promises20 = __toESM(require("fs/promises"));
+    import_promises23 = __toESM(require("fs/promises"));
     import_path27 = __toESM(require("path"));
-    router156 = import_express156.default.Router();
-    updatePrompt_default = router156.post(
+    router157 = import_express157.default.Router();
+    updatePrompt_default = router157.post(
       "/",
       validateFields({
         name: external_exports.string().min(1),
@@ -258617,11 +259317,11 @@ var init_updatePrompt = __esm({
           return res.status(400).send(error50("\u975E\u6CD5\u8DEF\u5F84"));
         }
         try {
-          await import_promises20.default.access(resolvedFile);
+          await import_promises23.default.access(resolvedFile);
         } catch {
           return res.status(404).send(error50("\u6587\u4EF6\u4E0D\u5B58\u5728"));
         }
-        await import_promises20.default.writeFile(resolvedFile, data, "utf-8");
+        await import_promises23.default.writeFile(resolvedFile, data, "utf-8");
         res.status(200).send(success3("\u66F4\u65B0\u6210\u529F"));
       }
     );
@@ -258629,15 +259329,15 @@ var init_updatePrompt = __esm({
 });
 
 // src/routes/setting/promptManage/getPrompt.ts
-var import_express157, router157, getPrompt_default;
+var import_express158, router158, getPrompt_default;
 var init_getPrompt = __esm({
   "src/routes/setting/promptManage/getPrompt.ts"() {
     "use strict";
-    import_express157 = __toESM(require_express2());
+    import_express158 = __toESM(require_express2());
     init_utils3();
     init_responseFormat();
-    router157 = import_express157.default.Router();
-    getPrompt_default = router157.post("/", async (req, res) => {
+    router158 = import_express158.default.Router();
+    getPrompt_default = router158.post("/", async (req, res) => {
       const list2 = await utils_default.db("o_prompt").select("*");
       const data = await Promise.all(
         list2.map(async (item) => {
@@ -258653,17 +259353,17 @@ var init_getPrompt = __esm({
 });
 
 // src/routes/setting/promptManage/updatePrompt.ts
-var import_express158, router158, updatePrompt_default2;
+var import_express159, router159, updatePrompt_default2;
 var init_updatePrompt2 = __esm({
   "src/routes/setting/promptManage/updatePrompt.ts"() {
     "use strict";
-    import_express158 = __toESM(require_express2());
+    import_express159 = __toESM(require_express2());
     init_utils3();
     init_zod();
     init_responseFormat();
     init_middleware();
-    router158 = import_express158.default.Router();
-    updatePrompt_default2 = router158.post(
+    router159 = import_express159.default.Router();
+    updatePrompt_default2 = router159.post(
       "/",
       validateFields({
         id: external_exports.number()
@@ -258680,11 +259380,11 @@ var init_updatePrompt2 = __esm({
 });
 
 // src/routes/setting/skillManagement/getSkillContent.ts
-var import_express159, import_path28, fs33, router159, getSkillContent_default;
+var import_express160, import_path28, fs33, router160, getSkillContent_default;
 var init_getSkillContent = __esm({
   "src/routes/setting/skillManagement/getSkillContent.ts"() {
     "use strict";
-    import_express159 = __toESM(require_express2());
+    import_express160 = __toESM(require_express2());
     init_responseFormat();
     init_middleware();
     init_zod();
@@ -258692,16 +259392,16 @@ var init_getSkillContent = __esm({
     init_utils3();
     import_path28 = __toESM(require("path"));
     fs33 = __toESM(require("fs"));
-    router159 = import_express159.default.Router();
-    getSkillContent_default = router159.post(
+    router160 = import_express160.default.Router();
+    getSkillContent_default = router160.post(
       "/",
       validateFields({
         path: external_exports.string()
       }),
       async (req, res) => {
-        const { path: path46 } = req.body;
+        const { path: path48 } = req.body;
         const skillsRoot = utils_default.getPath(["skills"]);
-        const filePath = import_path28.default.join(skillsRoot, path46);
+        const filePath = import_path28.default.join(skillsRoot, path48);
         if (!isPathInside(filePath, skillsRoot)) {
           return res.status(400).send(error50("\u65E0\u6548\u7684\u8DEF\u5F84"));
         }
@@ -258713,16 +259413,16 @@ var init_getSkillContent = __esm({
 });
 
 // src/routes/setting/skillManagement/getSkillList.ts
-var import_express160, import_fast_glob5, router160, getSkillList_default;
+var import_express161, import_fast_glob5, router161, getSkillList_default;
 var init_getSkillList = __esm({
   "src/routes/setting/skillManagement/getSkillList.ts"() {
     "use strict";
-    import_express160 = __toESM(require_express2());
+    import_express161 = __toESM(require_express2());
     init_responseFormat();
     import_fast_glob5 = __toESM(require_out4());
     init_utils3();
-    router160 = import_express160.default.Router();
-    getSkillList_default = router160.post("/", async (req, res) => {
+    router161 = import_express161.default.Router();
+    getSkillList_default = router161.post("/", async (req, res) => {
       const skillsRoot = utils_default.getPath(["skills"]);
       const entries = await (0, import_fast_glob5.default)("**/*.md", {
         cwd: skillsRoot.replace(/\\/g, "/"),
@@ -258734,11 +259434,11 @@ var init_getSkillList = __esm({
 });
 
 // src/routes/setting/skillManagement/saveSkillContent.ts
-var import_express161, import_path29, fs34, router161, saveSkillContent_default;
+var import_express162, import_path29, fs34, router162, saveSkillContent_default;
 var init_saveSkillContent = __esm({
   "src/routes/setting/skillManagement/saveSkillContent.ts"() {
     "use strict";
-    import_express161 = __toESM(require_express2());
+    import_express162 = __toESM(require_express2());
     init_responseFormat();
     init_middleware();
     init_zod();
@@ -258746,17 +259446,17 @@ var init_saveSkillContent = __esm({
     init_utils3();
     import_path29 = __toESM(require("path"));
     fs34 = __toESM(require("fs"));
-    router161 = import_express161.default.Router();
-    saveSkillContent_default = router161.post(
+    router162 = import_express162.default.Router();
+    saveSkillContent_default = router162.post(
       "/",
       validateFields({
         path: external_exports.string(),
         content: external_exports.string()
       }),
       async (req, res) => {
-        const { path: path46, content } = req.body;
+        const { path: path48, content } = req.body;
         const skillsRoot = utils_default.getPath(["skills"]);
-        const filePath = import_path29.default.join(skillsRoot, path46);
+        const filePath = import_path29.default.join(skillsRoot, path48);
         if (!isPathInside(filePath, skillsRoot)) {
           return res.status(400).send(error50("\u65E0\u6548\u7684\u8DEF\u5F84"));
         }
@@ -258771,17 +259471,17 @@ var init_saveSkillContent = __esm({
 });
 
 // src/routes/setting/vendorConfig/addVendor.ts
-var import_express162, import_sucrase4, router162, vendorConfigSchema, addVendor_default;
+var import_express163, import_sucrase4, router163, vendorConfigSchema, addVendor_default;
 var init_addVendor = __esm({
   "src/routes/setting/vendorConfig/addVendor.ts"() {
     "use strict";
-    import_express162 = __toESM(require_express2());
+    import_express163 = __toESM(require_express2());
     init_responseFormat();
     init_middleware();
     init_utils3();
     init_zod();
     import_sucrase4 = __toESM(require_dist5());
-    router162 = import_express162.default.Router();
+    router163 = import_express163.default.Router();
     vendorConfigSchema = external_exports.object({
       id: external_exports.string(),
       author: external_exports.string(),
@@ -258833,7 +259533,7 @@ var init_addVendor = __esm({
         ])
       )
     });
-    addVendor_default = router162.post(
+    addVendor_default = router163.post(
       "/",
       validateFields({
         tsCode: external_exports.string()
@@ -258851,7 +259551,7 @@ var init_addVendor = __esm({
         const result = vendorConfigSchema.safeParse(vendor);
         if (!result.success) {
           const issueLines = result.error.issues.map((issue3, index) => {
-            const path46 = issue3.path.length ? issue3.path.join(".") : "root";
+            const path48 = issue3.path.length ? issue3.path.join(".") : "root";
             let detail = issue3.message;
             if (issue3.code === "invalid_union") {
               const unionDetails = [
@@ -258863,7 +259563,7 @@ var init_addVendor = __esm({
                 detail = `${issue3.message}\uFF08${unionDetails.join("\uFF1B")}\uFF09`;
               }
             }
-            return `${index + 1}. ${path46}: ${detail}`;
+            return `${index + 1}. ${path48}: ${detail}`;
           });
           return res.status(400).send(error50(`vendor\u914D\u7F6E\u6821\u9A8C\u5931\u8D25\uFF0C\u5171 ${issueLines.length} \u5904:
 ${issueLines.join("\n")}`));
@@ -258885,17 +259585,17 @@ ${issueLines.join("\n")}`));
 });
 
 // src/routes/setting/vendorConfig/addVendorModel.ts
-var import_express163, router163, addVendorModel_default;
+var import_express164, router164, addVendorModel_default;
 var init_addVendorModel = __esm({
   "src/routes/setting/vendorConfig/addVendorModel.ts"() {
     "use strict";
-    import_express163 = __toESM(require_express2());
+    import_express164 = __toESM(require_express2());
     init_responseFormat();
     init_middleware();
     init_utils3();
     init_zod();
-    router163 = import_express163.default.Router();
-    addVendorModel_default = router163.post(
+    router164 = import_express164.default.Router();
+    addVendorModel_default = router164.post(
       "/",
       validateFields({
         id: external_exports.string(),
@@ -258949,19 +259649,19 @@ var init_addVendorModel = __esm({
 });
 
 // src/routes/setting/vendorConfig/deleteVendor.ts
-var import_express164, import_path30, import_fs18, router164, deleteVendor_default;
+var import_express165, import_path30, import_fs18, router165, deleteVendor_default;
 var init_deleteVendor = __esm({
   "src/routes/setting/vendorConfig/deleteVendor.ts"() {
     "use strict";
-    import_express164 = __toESM(require_express2());
+    import_express165 = __toESM(require_express2());
     init_responseFormat();
     init_middleware();
     import_path30 = __toESM(require("path"));
     import_fs18 = __toESM(require("fs"));
     init_utils3();
     init_zod();
-    router164 = import_express164.default.Router();
-    deleteVendor_default = router164.post(
+    router165 = import_express165.default.Router();
+    deleteVendor_default = router165.post(
       "/",
       validateFields({
         id: external_exports.string()
@@ -258981,17 +259681,17 @@ var init_deleteVendor = __esm({
 });
 
 // src/routes/setting/vendorConfig/delVendorModel.ts
-var import_express165, router165, delVendorModel_default;
+var import_express166, router166, delVendorModel_default;
 var init_delVendorModel = __esm({
   "src/routes/setting/vendorConfig/delVendorModel.ts"() {
     "use strict";
-    import_express165 = __toESM(require_express2());
+    import_express166 = __toESM(require_express2());
     init_responseFormat();
     init_middleware();
     init_utils3();
     init_zod();
-    router165 = import_express165.default.Router();
-    delVendorModel_default = router165.post(
+    router166 = import_express166.default.Router();
+    delVendorModel_default = router166.post(
       "/",
       validateFields({
         id: external_exports.string(),
@@ -259017,17 +259717,17 @@ var init_delVendorModel = __esm({
 });
 
 // src/routes/setting/vendorConfig/enableVendor.ts
-var import_express166, router166, enableVendor_default;
+var import_express167, router167, enableVendor_default;
 var init_enableVendor = __esm({
   "src/routes/setting/vendorConfig/enableVendor.ts"() {
     "use strict";
-    import_express166 = __toESM(require_express2());
+    import_express167 = __toESM(require_express2());
     init_responseFormat();
     init_middleware();
     init_utils3();
     init_zod();
-    router166 = import_express166.default.Router();
-    enableVendor_default = router166.post(
+    router167 = import_express167.default.Router();
+    enableVendor_default = router167.post(
       "/",
       validateFields({
         id: external_exports.string(),
@@ -259043,16 +259743,16 @@ var init_enableVendor = __esm({
 });
 
 // src/routes/setting/vendorConfig/getCodeByLink.ts
-var import_express167, router167, getCodeByLink_default;
+var import_express168, router168, getCodeByLink_default;
 var init_getCodeByLink = __esm({
   "src/routes/setting/vendorConfig/getCodeByLink.ts"() {
     "use strict";
-    import_express167 = __toESM(require_express2());
+    import_express168 = __toESM(require_express2());
     init_responseFormat();
     init_middleware();
     init_zod();
-    router167 = import_express167.default.Router();
-    getCodeByLink_default = router167.post(
+    router168 = import_express168.default.Router();
+    getCodeByLink_default = router168.post(
       "/",
       validateFields({
         link: external_exports.string()
@@ -259067,15 +259767,15 @@ var init_getCodeByLink = __esm({
 });
 
 // src/routes/setting/vendorConfig/getVendorList.ts
-var import_express168, router168, getVendorList_default;
+var import_express169, router169, getVendorList_default;
 var init_getVendorList = __esm({
   "src/routes/setting/vendorConfig/getVendorList.ts"() {
     "use strict";
-    import_express168 = __toESM(require_express2());
+    import_express169 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
-    router168 = import_express168.default.Router();
-    getVendorList_default = router168.post("/", async (req, res) => {
+    router169 = import_express169.default.Router();
+    getVendorList_default = router169.post("/", async (req, res) => {
       const data = await utils_default.db("o_vendorConfig").select("*");
       const list2 = (await Promise.all(
         data.map(async (item) => {
@@ -259105,18 +259805,18 @@ var init_getVendorList = __esm({
 });
 
 // src/routes/setting/vendorConfig/modelTest.ts
-var import_express169, router169, modelTest_default;
+var import_express170, router170, modelTest_default;
 var init_modelTest = __esm({
   "src/routes/setting/vendorConfig/modelTest.ts"() {
     "use strict";
-    import_express169 = __toESM(require_express2());
+    import_express170 = __toESM(require_express2());
     init_responseFormat();
     init_middleware();
     init_utils3();
     init_zod();
     init_dist22();
-    router169 = import_express169.default.Router();
-    modelTest_default = router169.post(
+    router170 = import_express170.default.Router();
+    modelTest_default = router170.post(
       "/",
       validateFields({
         modelName: external_exports.string(),
@@ -259209,17 +259909,17 @@ var init_modelTest = __esm({
 });
 
 // src/routes/setting/vendorConfig/modelTest/imageTest.ts
-var import_express170, router170, imageTest_default;
+var import_express171, router171, imageTest_default;
 var init_imageTest = __esm({
   "src/routes/setting/vendorConfig/modelTest/imageTest.ts"() {
     "use strict";
-    import_express170 = __toESM(require_express2());
+    import_express171 = __toESM(require_express2());
     init_responseFormat();
     init_middleware();
     init_utils3();
     init_zod();
-    router170 = import_express170.default.Router();
-    imageTest_default = router170.post(
+    router171 = import_express171.default.Router();
+    imageTest_default = router171.post(
       "/",
       validateFields({
         modelName: external_exports.string(),
@@ -259256,18 +259956,18 @@ var init_imageTest = __esm({
 });
 
 // src/routes/setting/vendorConfig/modelTest/textTest.ts
-var import_express171, router171, textTest_default;
+var import_express172, router172, textTest_default;
 var init_textTest = __esm({
   "src/routes/setting/vendorConfig/modelTest/textTest.ts"() {
     "use strict";
-    import_express171 = __toESM(require_express2());
+    import_express172 = __toESM(require_express2());
     init_responseFormat();
     init_middleware();
     init_utils3();
     init_zod();
     init_dist22();
-    router171 = import_express171.default.Router();
-    textTest_default = router171.post(
+    router172 = import_express172.default.Router();
+    textTest_default = router172.post(
       "/",
       validateFields({
         modelName: external_exports.string(),
@@ -259319,17 +260019,17 @@ var init_textTest = __esm({
 });
 
 // src/routes/setting/vendorConfig/modelTest/videoTest.ts
-var import_express172, router172, videoTest_default;
+var import_express173, router173, videoTest_default;
 var init_videoTest = __esm({
   "src/routes/setting/vendorConfig/modelTest/videoTest.ts"() {
     "use strict";
-    import_express172 = __toESM(require_express2());
+    import_express173 = __toESM(require_express2());
     init_responseFormat();
     init_middleware();
     init_utils3();
     init_zod();
-    router172 = import_express172.default.Router();
-    videoTest_default = router172.post(
+    router173 = import_express173.default.Router();
+    videoTest_default = router173.post(
       "/",
       validateFields({
         modelName: external_exports.string(),
@@ -259395,18 +260095,18 @@ var init_videoTest = __esm({
 });
 
 // src/routes/setting/vendorConfig/updateCode.ts
-var import_express173, import_sucrase5, router173, vendorConfigSchema2, updateCode_default;
+var import_express174, import_sucrase5, router174, vendorConfigSchema2, updateCode_default;
 var init_updateCode = __esm({
   "src/routes/setting/vendorConfig/updateCode.ts"() {
     "use strict";
-    import_express173 = __toESM(require_express2());
+    import_express174 = __toESM(require_express2());
     init_serialize_error();
     init_responseFormat();
     init_middleware();
     init_utils3();
     init_zod();
     import_sucrase5 = __toESM(require_dist5());
-    router173 = import_express173.default.Router();
+    router174 = import_express174.default.Router();
     vendorConfigSchema2 = external_exports.object({
       id: external_exports.string(),
       author: external_exports.string(),
@@ -259458,7 +260158,7 @@ var init_updateCode = __esm({
         ])
       )
     });
-    updateCode_default = router173.post(
+    updateCode_default = router174.post(
       "/",
       validateFields({
         id: external_exports.string(),
@@ -259495,17 +260195,17 @@ var init_updateCode = __esm({
 });
 
 // src/routes/setting/vendorConfig/updateVendorInputs.ts
-var import_express174, router174, updateVendorInputs_default;
+var import_express175, router175, updateVendorInputs_default;
 var init_updateVendorInputs = __esm({
   "src/routes/setting/vendorConfig/updateVendorInputs.ts"() {
     "use strict";
-    import_express174 = __toESM(require_express2());
+    import_express175 = __toESM(require_express2());
     init_responseFormat();
     init_middleware();
     init_utils3();
     init_zod();
-    router174 = import_express174.default.Router();
-    updateVendorInputs_default = router174.post(
+    router175 = import_express175.default.Router();
+    updateVendorInputs_default = router175.post(
       "/",
       validateFields({
         id: external_exports.string(),
@@ -259523,17 +260223,17 @@ var init_updateVendorInputs = __esm({
 });
 
 // src/routes/setting/vendorConfig/upVendorModel.ts
-var import_express175, router175, upVendorModel_default;
+var import_express176, router176, upVendorModel_default;
 var init_upVendorModel = __esm({
   "src/routes/setting/vendorConfig/upVendorModel.ts"() {
     "use strict";
-    import_express175 = __toESM(require_express2());
+    import_express176 = __toESM(require_express2());
     init_responseFormat();
     init_middleware();
     init_utils3();
     init_zod();
-    router175 = import_express175.default.Router();
-    upVendorModel_default = router175.post(
+    router176 = import_express176.default.Router();
+    upVendorModel_default = router176.post(
       "/",
       validateFields({
         id: external_exports.string(),
@@ -259592,15 +260292,15 @@ var init_upVendorModel = __esm({
 });
 
 // src/routes/task/getProject.ts
-var import_express176, router176, getProject_default2;
+var import_express177, router177, getProject_default2;
 var init_getProject2 = __esm({
   "src/routes/task/getProject.ts"() {
     "use strict";
-    import_express176 = __toESM(require_express2());
+    import_express177 = __toESM(require_express2());
     init_utils3();
     init_responseFormat();
-    router176 = import_express176.default.Router();
-    getProject_default2 = router176.post("/", async (req, res) => {
+    router177 = import_express177.default.Router();
+    getProject_default2 = router177.post("/", async (req, res) => {
       const list2 = await utils_default.db("o_project").select("id", "name").groupBy("name");
       const data = list2.filter((item) => item.name);
       res.status(200).send(success3(data));
@@ -259609,17 +260309,17 @@ var init_getProject2 = __esm({
 });
 
 // src/routes/task/getTaskApi.ts
-var import_express177, router177, getTaskApi_default;
+var import_express178, router178, getTaskApi_default;
 var init_getTaskApi = __esm({
   "src/routes/task/getTaskApi.ts"() {
     "use strict";
-    import_express177 = __toESM(require_express2());
+    import_express178 = __toESM(require_express2());
     init_utils3();
     init_responseFormat();
     init_middleware();
     init_zod();
-    router177 = import_express177.default.Router();
-    getTaskApi_default = router177.post(
+    router178 = import_express178.default.Router();
+    getTaskApi_default = router178.post(
       "/",
       validateFields({
         state: external_exports.string().optional().nullable(),
@@ -259660,15 +260360,15 @@ var init_getTaskApi = __esm({
 });
 
 // src/routes/task/getTaskCategories.ts
-var import_express178, router178, getTaskCategories_default;
+var import_express179, router179, getTaskCategories_default;
 var init_getTaskCategories = __esm({
   "src/routes/task/getTaskCategories.ts"() {
     "use strict";
-    import_express178 = __toESM(require_express2());
+    import_express179 = __toESM(require_express2());
     init_utils3();
     init_responseFormat();
-    router178 = import_express178.default.Router();
-    getTaskCategories_default = router178.post("/", async (req, res) => {
+    router179 = import_express179.default.Router();
+    getTaskCategories_default = router179.post("/", async (req, res) => {
       const list2 = await utils_default.db("o_tasks").select("taskClass").groupBy("taskClass");
       const data = list2.filter((item) => item.taskClass);
       res.status(200).send(success3(data));
@@ -259677,17 +260377,17 @@ var init_getTaskCategories = __esm({
 });
 
 // src/routes/task/taskDetails.ts
-var import_express179, router179, taskDetails_default;
+var import_express180, router180, taskDetails_default;
 var init_taskDetails = __esm({
   "src/routes/task/taskDetails.ts"() {
     "use strict";
-    import_express179 = __toESM(require_express2());
+    import_express180 = __toESM(require_express2());
     init_utils3();
     init_responseFormat();
     init_middleware();
     init_zod();
-    router179 = import_express179.default.Router();
-    taskDetails_default = router179.post(
+    router180 = import_express180.default.Router();
+    taskDetails_default = router180.post(
       "/",
       validateFields({
         taskId: external_exports.number()
@@ -259702,15 +260402,15 @@ var init_taskDetails = __esm({
 });
 
 // src/routes/test/test.ts
-var import_express180, import_fs19, router180, test_default;
+var import_express181, import_fs19, router181, test_default;
 var init_test = __esm({
   "src/routes/test/test.ts"() {
     "use strict";
-    import_express180 = __toESM(require_express2());
+    import_express181 = __toESM(require_express2());
     init_utils3();
     import_fs19 = __toESM(require("fs"));
-    router180 = import_express180.default.Router();
-    test_default = router180.get("/", async (req, res) => {
+    router181 = import_express181.default.Router();
+    test_default = router181.get("/", async (req, res) => {
       return res.send("ok");
       const test2 = await utils_default.db("o_vendorConfig").select("*");
       import_fs19.default.writeFileSync("test.json", JSON.stringify(test2, null, 2));
@@ -259768,6 +260468,7 @@ var init_router = __esm({
     init_createProductionVoicePreview();
     init_createVoicePreview();
     init_exportDialogues();
+    init_generateTtsSegments();
     init_getJob();
     init_listJobs();
     init_listProductionVoices();
@@ -259949,6 +260650,7 @@ var init_router = __esm({
       app2.use("/api/localization/createProductionVoicePreview", createProductionVoicePreview_default);
       app2.use("/api/localization/createVoicePreview", createVoicePreview_default);
       app2.use("/api/localization/exportDialogues", exportDialogues_default);
+      app2.use("/api/localization/generateTtsSegments", generateTtsSegments_default);
       app2.use("/api/localization/getJob", getJob_default);
       app2.use("/api/localization/listJobs", listJobs_default);
       app2.use("/api/localization/listProductionVoices", listProductionVoices_default);
@@ -260144,7 +260846,7 @@ if (!env) {
 }
 
 // src/app.ts
-var import_express181 = __toESM(require_express2());
+var import_express182 = __toESM(require_express2());
 
 // node_modules/socket.io/wrapper.mjs
 var import_dist = __toESM(require_dist3(), 1);
@@ -260511,8 +261213,8 @@ function createSkillTools(skills, skillPaths, rootDir = getPath_default("skills"
         content += "\u4F7F\u7528 read_skill_file \u5DE5\u5177\u8BFB\u53D6\u8D44\u6E90\u6587\u4EF6\u3002\n";
         if (skillPaths.secondarySkills.length > 0) {
           content += "\n<skill_resources>\n";
-          for (const path46 of skillPaths.secondarySkills) {
-            content += `  <file>${path46}</file>
+          for (const path48 of skillPaths.secondarySkills) {
+            content += `  <file>${path48}</file>
 `;
           }
           content += "</skill_resources>\n";
@@ -260555,8 +261257,8 @@ function createSkillTools(skills, skillPaths, rootDir = getPath_default("skills"
         content += "\u53EF\u4EE5\u4F7F\u7528 read_skill_file \u5DE5\u5177\u8BFB\u53D6\u8D44\u6E90\u6587\u4EF6\u3002\n";
         if (skillPaths.tertiarySkills.length > 0) {
           content += "\n<skill_resources>\n";
-          for (const path46 of skillPaths.tertiarySkills) {
-            content += `  <file>${path46}</file>
+          for (const path48 of skillPaths.tertiarySkills) {
+            content += `  <file>${path48}</file>
 `;
           }
           content += "</skill_resources>\n";
@@ -262374,7 +263076,7 @@ async function ensureThumbnail(originalPath, thumbnailPath, size) {
 }
 
 // src/app.ts
-var app = (0, import_express181.default)();
+var app = (0, import_express182.default)();
 var server = import_node_http.default.createServer(app);
 async function checkPermissions() {
   if (!isEletron()) return true;
@@ -262411,8 +263113,8 @@ async function startServe(randomPort = false) {
   (0, import_express_ws.default)(app);
   app.use((0, import_morgan.default)("dev"));
   app.use((0, import_cors.default)({ origin: "*" }));
-  app.use(import_express181.default.json({ limit: "100mb" }));
-  app.use(import_express181.default.urlencoded({ extended: true, limit: "100mb" }));
+  app.use(import_express182.default.json({ limit: "100mb" }));
+  app.use(import_express182.default.urlencoded({ extended: true, limit: "100mb" }));
   const ossDir = utils_default.getPath("oss");
   if (!import_fs20.default.existsSync(ossDir)) {
     import_fs20.default.mkdirSync(ossDir, { recursive: true });
@@ -262439,7 +263141,7 @@ async function startServe(randomPort = false) {
           sizeSubDir = `${percentMatch[1]}p`;
           sizeOpts = { type: "percentage", value: pct };
         } else {
-          import_express181.default.static(ossDir, { acceptRanges: false })(req, res, next);
+          import_express182.default.static(ossDir, { acceptRanges: false })(req, res, next);
           return;
         }
         const ext = import_path31.default.extname(req.path);
@@ -262450,14 +263152,14 @@ async function startServe(randomPort = false) {
           if (thumbnailPath) {
             res.sendFile(thumbnailPath);
           } else {
-            import_express181.default.static(ossDir, { acceptRanges: false })(req, res, next);
+            import_express182.default.static(ossDir, { acceptRanges: false })(req, res, next);
           }
         });
         return;
       }
       next();
     },
-    import_express181.default.static(ossDir, { acceptRanges: false })
+    import_express182.default.static(ossDir, { acceptRanges: false })
   );
   const skillsDir = utils_default.getPath("skills");
   if (!import_fs20.default.existsSync(skillsDir)) {
@@ -262469,18 +263171,18 @@ async function startServe(randomPort = false) {
     (req, res, next) => {
       /\.(jpe?g|png|gif|webp|svg|ico|bmp)$/i.test(req.path) ? next() : res.status(403).end();
     },
-    import_express181.default.static(skillsDir, { acceptRanges: false })
+    import_express182.default.static(skillsDir, { acceptRanges: false })
   );
   const assetsDir = utils_default.getPath("assets");
   if (!import_fs20.default.existsSync(assetsDir)) {
     import_fs20.default.mkdirSync(assetsDir, { recursive: true });
   }
   console.log("\u6587\u4EF6\u76EE\u5F55:", assetsDir);
-  app.use("/assets", import_express181.default.static(assetsDir, { acceptRanges: false }));
+  app.use("/assets", import_express182.default.static(assetsDir, { acceptRanges: false }));
   const webDir = utils_default.getPath("web");
   if (import_fs20.default.existsSync(webDir)) {
     console.log("\u9759\u6001\u7F51\u7AD9\u76EE\u5F55:", webDir);
-    app.use(import_express181.default.static(webDir, { acceptRanges: false }));
+    app.use(import_express182.default.static(webDir, { acceptRanges: false }));
   } else {
     console.warn("\u9759\u6001\u7F51\u7AD9\u76EE\u5F55\u4E0D\u5B58\u5728:", webDir);
   }
@@ -262500,8 +263202,8 @@ async function startServe(randomPort = false) {
       return res.status(401).send({ message: "\u65E0\u6548\u7684token" });
     }
   });
-  const router181 = await Promise.resolve().then(() => (init_router(), router_exports));
-  await router181.default(app);
+  const router182 = await Promise.resolve().then(() => (init_router(), router_exports));
+  await router182.default(app);
   app.use((_, res, next) => {
     return res.status(404).send({ message: "API 404 Not Found" });
   });

@@ -1,3 +1,5 @@
+import type { SpeakerType } from "@/services/localization/dialogue/types";
+
 export type StructuredTtsLocale = "en-US";
 export type StructuredTtsProviderId = "azure-speech" | "siliconflow";
 export type StructuredTtsResponseFormat = "wav" | "mp3" | "opus" | "pcm";
@@ -34,6 +36,7 @@ export interface StructuredTtsResult {
   providerTraceId: string | null;
   requestParameters: StructuredTtsPublicRequestParameters;
   cacheHit: boolean;
+  retryCount: number;
 }
 
 export interface ProductionVoiceOutputFormat {
@@ -109,6 +112,113 @@ export interface ProviderSynthesisArtifact {
   rawOutputPath: string;
   traceId: string | null;
   requestParameters: StructuredTtsPublicRequestParameters;
+  retryCount?: number;
+}
+
+export type TtsDurationFitStatus =
+  | "fits"
+  | "slightly-over"
+  | "materially-over"
+  | "severely-over"
+  | "missing-timing";
+
+export interface TtsSegmentError {
+  code: string;
+  message: string;
+  retryable: boolean;
+}
+
+export interface TtsSegmentManifestEntry {
+  status: "completed" | "failed";
+  sequence: number;
+  dialogueId: string;
+  shotId: number;
+  characterId: number | null;
+  characterName: string | null;
+  characterAssetId: number | null;
+  speakerType: SpeakerType;
+  provider: "siliconflow";
+  model: string;
+  voiceId: string;
+  voiceSource:
+    | "character"
+    | "group-fallback"
+    | "narrator-fallback"
+    | "unknown-fallback";
+  targetLanguage: "en-US";
+  translatedText: string;
+  speed: number;
+  gain: number;
+  rawAudioPath: string | null;
+  normalizedAudioPath: string | null;
+  rawAudioSha256: string | null;
+  normalizedAudioSha256: string | null;
+  audioDuration: number | null;
+  mediaShotStart: number | null;
+  mediaShotEnd: number | null;
+  allocatedDialogueStart: number | null;
+  allocatedDialogueEnd: number | null;
+  availableDuration: number | null;
+  durationDifference: number | null;
+  durationRatio: number | null;
+  fitStatus: TtsDurationFitStatus | null;
+  rawFfprobe: AudioProbeResult | null;
+  ffprobe: AudioProbeResult | null;
+  providerTraceId: string | null;
+  requestParameters: StructuredTtsPublicRequestParameters | null;
+  cacheKey: string;
+  cacheHit: boolean;
+  retryCount: number;
+  error: TtsSegmentError | null;
+  whisperxUsed: false;
+  asrUsed: false;
+  demucsUsed: false;
+  warnings: string[];
+}
+
+export interface TtsSegmentManifest {
+  schemaVersion: "1.0";
+  projectId: number;
+  episodeId: number;
+  targetLanguage: "en-US";
+  provider: "siliconflow";
+  model: string;
+  generatedAt: string;
+  inputDialogueCount: number;
+  segments: TtsSegmentManifestEntry[];
+  summary: {
+    completed: number;
+    failed: number;
+    cacheHits: number;
+    providerCalls: number;
+    ffprobeVerified: number;
+  };
+  warnings: string[];
+}
+
+export interface TtsDurationFitReport {
+  schemaVersion: "1.0";
+  projectId: number;
+  episodeId: number;
+  generatedAt: string;
+  totalDialogues: number;
+  completed: number;
+  failed: number;
+  fits: number;
+  slightlyOver: number;
+  materiallyOver: number;
+  severelyOver: number;
+  missingTiming: number;
+  totalTtsDuration: number;
+  totalAvailableDuration: number;
+  longestOverrun: {
+    dialogueId: string;
+    seconds: number;
+    ratio: number;
+  } | null;
+  averageDurationRatio: number | null;
+  dialoguesRequiringRewrite: string[];
+  dialoguesSuitableForMinorSpeedAdjustment: string[];
 }
 
 export interface ProductionVoicePreviewRequest extends StructuredTtsRequest {
