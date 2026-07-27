@@ -1,6 +1,5 @@
 import { Knex } from "knex";
 import { v4 as uuid } from "uuid";
-import { getEmbedding } from "@/utils/agent/embedding";
 
 interface TableSchema {
   name: string;
@@ -927,6 +926,7 @@ export default async (knex: Knex, forceInit: boolean = false): Promise<void> => 
             state: 1,
           },
         ];
+        const { getEmbedding } = await import("@/utils/agent/embedding");
         await Promise.all(
           list.map(async (item) => {
             const embedding = await getEmbedding(item.description);
@@ -1033,18 +1033,54 @@ export default async (knex: Knex, forceInit: boolean = false): Promise<void> => 
         table.unique(["assetsAudioId", "assetsRoleId"]);
       },
     },
+    // ToonFlow <-> VideoLingo localization jobs.
+    {
+      name: "o_localization_job",
+      builder: (table) => {
+        table.text("jobId").notNullable();
+        table.integer("projectId").notNullable();
+        table.integer("videoId");
+        table.text("status").notNullable().defaultTo("queued");
+        table.text("stage");
+        table.integer("progress").defaultTo(0);
+        table.text("sourceLanguage").defaultTo("zh-CN");
+        table.text("targetLanguage");
+        table.integer("enableSubtitle").defaultTo(1);
+        table.integer("enableDubbing").defaultTo(0);
+        table.text("inputVideo");
+        table.text("outputVideo");
+        table.text("subtitleFile");
+        table.text("audioFile");
+        table.text("errorCode");
+        table.text("errorMessage");
+        table.integer("createdAt").notNullable();
+        table.integer("updatedAt").notNullable();
+        table.primary(["jobId"]);
+        table.index(["projectId"]);
+        table.index(["status"]);
+      },
+    },
   ];
 
+  const existingTableRows = await knex("sqlite_master")
+    .where({ type: "table" })
+    .select("name");
+  const existingTables = new Set<string>(
+    existingTableRows.map((row: { name: string }) => row.name),
+  );
+
   for (const t of tables) {
-    const tableExists = await knex.schema.hasTable(t.name);
+    const tableExists = existingTables.has(t.name);
     if (!tableExists || forceInit) {
       if (tableExists && forceInit) {
         await knex.schema.dropTable(t.name);
+        existingTables.delete(t.name);
         console.log("[初始化数据库] 已存在表删除并重建:", t.name);
       } else {
         console.log("[初始化数据库] 创建数据表:", t.name);
       }
       await knex.schema.createTable(t.name, t.builder);
+      existingTables.add(t.name);
       if (t.initData) {
         await t.initData(knex);
         console.log("[初始化数据库] 表数据初始化:", t.name);

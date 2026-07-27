@@ -34,9 +34,13 @@ const db = knex({
   useNullAsDefault: true,
 });
 
-(async () => {
-  await initDB(db);
-  await fixDB(db);
+export const schemaReady = initDB(db);
+
+export const dbReady = (async () => {
+  await schemaReady;
+  if (process.env.TOONFLOW_SKIP_FIX_DB !== "1") {
+    await fixDB(db);
+  }
   if (process.env.NODE_ENV == "dev") initKnexType(db);
 })();
 

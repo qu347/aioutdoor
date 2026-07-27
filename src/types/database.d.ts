@@ -1,6 +1,27 @@
 // @db-hash f5d050145d03a52b5b502043bc559ec0
 //该文件由脚本自动生成，请勿手动修改
 
+export interface o_localization_job {
+  'audioFile'?: string | null;
+  'createdAt': number;
+  'enableDubbing'?: number | null;
+  'enableSubtitle'?: number | null;
+  'errorCode'?: string | null;
+  'errorMessage'?: string | null;
+  'inputVideo'?: string | null;
+  'jobId': string;
+  'outputVideo'?: string | null;
+  'progress'?: number | null;
+  'projectId': number;
+  'sourceLanguage'?: string | null;
+  'stage'?: string | null;
+  'status': string;
+  'subtitleFile'?: string | null;
+  'targetLanguage'?: string | null;
+  'updatedAt': number;
+  'videoId'?: number | null;
+}
+
 export interface memories {
   'content': string;
   'createTime': number;
@@ -241,6 +262,7 @@ export interface DB {
   "o_eventChapter": o_eventChapter;
   "o_image": o_image;
   "o_imageFlow": o_imageFlow;
+  "o_localization_job": o_localization_job;
   "o_modelPrompt": o_modelPrompt;
   "o_novel": o_novel;
   "o_project": o_project;
